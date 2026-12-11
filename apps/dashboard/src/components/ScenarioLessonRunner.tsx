@@ -133,7 +133,6 @@ export function ScenarioLessonRunner({
   const [beat, setBeat] = useState<Beat>('look');
   const [referenceOpen, setReferenceOpen] = useState(false);
   const [machineOpen, setMachineOpen] = useState(false);
-  const [showEvidence, setShowEvidence] = useState(false);
   const [activeStepId, setActiveStepId] = useState(lesson.steps[0]?.id ?? '');
   const [verified, setVerified] = useState<Record<string, boolean>>({});
   const [captures, setCaptures] = useState<Record<string, unknown>>({});
@@ -513,7 +512,7 @@ export function ScenarioLessonRunner({
       ? 'Operate the lab. The rule editor stays on Blue.'
       : role === 'blue'
         ? 'Start from the capture. You do not have to reinstall.'
-        : 'Full path. On Catch, the guard is the job once a beacon exists.';
+        : 'Full path. Catch shows the beacon. The guard sits under it once that beacon exists.';
 
   return (
     <div className="space-y-4">
@@ -566,7 +565,6 @@ export function ScenarioLessonRunner({
                 type="button"
                 onClick={() => {
                   setRole(id);
-                  setShowEvidence(false);
                   if (id === 'red') setBeat(captureReady ? 'run' : 'look');
                   else setBeat('catch');
                 }}
@@ -897,42 +895,36 @@ export function ScenarioLessonRunner({
           {role === 'red' && (
             <Alert variant="info">This beat is the evidence. Switch to Blue when you want to write the detection.</Alert>
           )}
-          {role === 'purple' && reversalReady && lesson.reversal && !showEvidence ? (
-            <div className="space-y-4">
-              <PurpleReversal
-                scenarioId={scenarioId}
-                blockedPackage={lesson.reversal.blockedPackage}
-                polymorphic={Boolean(lesson.reversal.variant)}
-              />
-              <Btn variant="ghost" onClick={() => setShowEvidence(true)}>
-                Show the beacon and the rule
-              </Btn>
+          <div className={`grid grid-cols-1 items-start gap-4 ${role === 'red' ? '' : 'lg:grid-cols-2'}`}>
+            <div className="space-y-4 min-w-0">
+              <CaptureTimeline captures={captures} />
+              {captureReady && <BreachPanel captures={captures} />}
             </div>
-          ) : (
-            <div className={`grid grid-cols-1 items-start gap-4 ${role === 'red' ? '' : 'lg:grid-cols-2'}`}>
-              <div className="space-y-4 min-w-0">
-                <CaptureTimeline captures={captures} />
-                {captureReady && <BreachPanel captures={captures} />}
+            {role !== 'red' && (
+              <div className="min-w-0">
+                {captureReady ? (
+                  <RuleChallengeCard scenarioId={scenarioId} layout="bench" />
+                ) : (
+                  <Card title="Write the detection" subtitle="It opens once a beacon lands">
+                    <p className="text-sm leading-relaxed text-ink-secondary">
+                      Run the install first. The rule editor uses the capture you just made, so there is something real to match.
+                    </p>
+                    <div className="mt-4">
+                      <Btn variant="secondary" onClick={() => setBeat('run')}>
+                        Back to Run
+                      </Btn>
+                    </div>
+                  </Card>
+                )}
               </div>
-              {role !== 'red' && (
-                <div className="min-w-0">
-                  {captureReady ? (
-                    <RuleChallengeCard scenarioId={scenarioId} layout="bench" />
-                  ) : (
-                    <Card title="Write the detection" subtitle="It opens once a beacon lands">
-                      <p className="text-sm leading-relaxed text-ink-secondary">
-                        Run the install first. The rule editor uses the capture you just made, so there is something real to match.
-                      </p>
-                      <div className="mt-4">
-                        <Btn variant="secondary" onClick={() => setBeat('run')}>
-                          Back to Run
-                        </Btn>
-                      </div>
-                    </Card>
-                  )}
-                </div>
-              )}
-            </div>
+            )}
+          </div>
+          {role === 'purple' && reversalReady && lesson.reversal && (
+            <PurpleReversal
+              scenarioId={scenarioId}
+              blockedPackage={lesson.reversal.blockedPackage}
+              polymorphic={Boolean(lesson.reversal.variant)}
+            />
           )}
         </div>
       )}
