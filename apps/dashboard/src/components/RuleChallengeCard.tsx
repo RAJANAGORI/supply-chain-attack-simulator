@@ -33,10 +33,13 @@ function remaining(deadline: string | null, now: number): string | null {
 export function RuleChallengeCard({
   scenarioId,
   instructor = false,
+  layout = 'stack',
 }: {
   scenarioId: string;
   /** Show the timer controls (classroom page). */
   instructor?: boolean;
+  /** Bench puts the cases beside the editor. Stack is the classroom card. */
+  layout?: 'stack' | 'bench';
 }) {
   const [challenge, setChallenge] = useState<RuleChallenge | null>(null);
   const [missing, setMissing] = useState(false);
@@ -119,6 +122,7 @@ export function RuleChallengeCard({
   // Editor stays closed while the timer is expired; Clear timer reopens practice.
   const editorLocked = classroomFrozen || deadlinePassed;
   const counts = challenge.caseCounts[format];
+  const bench = layout === 'bench';
 
   return (
     <Card
@@ -128,7 +132,7 @@ export function RuleChallengeCard({
     >
       <p className="text-sm leading-relaxed text-ink-secondary">{challenge.brief}</p>
 
-      {challenge.sampleLog && (
+      {!bench && challenge.sampleLog && (
         <pre className="mt-3 max-h-28 overflow-auto whitespace-pre-wrap rounded-xl border border-line bg-[#0c0b14] p-3 font-mono text-[11px] text-white/80">
           {JSON.stringify(challenge.sampleLog)}
         </pre>
@@ -148,14 +152,55 @@ export function RuleChallengeCard({
         ))}
       </div>
 
+      <div
+        className={
+          bench
+            ? 'mt-3 grid items-stretch gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))]'
+            : ''
+        }
+      >
       <textarea
         value={rule}
         onChange={(e) => setRule(e.target.value)}
         spellCheck={false}
-        rows={12}
+        rows={bench ? 16 : 12}
         disabled={editorLocked}
-        className="focus-ring mt-3 w-full rounded-xl border border-line bg-canvas px-3 py-2 font-mono text-xs leading-relaxed text-ink-primary disabled:opacity-60"
+        className={`focus-ring w-full resize-y rounded-xl border border-line bg-canvas px-3 py-2 font-mono text-xs leading-relaxed text-ink-primary disabled:opacity-60 ${
+          bench ? 'mt-0 h-full min-h-[18rem]' : 'mt-3'
+        }`}
       />
+      {bench && (
+        <div className="flex h-full min-h-[18rem] flex-col rounded-xl border border-line bg-canvas-elevated/40 p-3">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-faint">Cases</p>
+          <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+            {counts.tp} to catch, {counts.benign} to leave alone. They light up when you submit.
+          </p>
+          {result?.valid && result.cases && result.cases.length > 0 ? (
+            <ul className="mt-3 flex-1 space-y-1.5 overflow-auto">
+              {result.cases.map((c) => (
+                <li
+                  key={c.id}
+                  className={`flex items-start gap-2 rounded-lg px-2.5 py-2 text-xs ${
+                    !c.ok
+                      ? 'bg-state-error/10 text-state-error'
+                      : c.kind === 'tp'
+                        ? 'bg-state-ok/10 text-ink-primary'
+                        : 'bg-canvas-hover text-ink-muted'
+                  }`}
+                >
+                  <span className={`mt-0.5 shrink-0 font-semibold ${c.ok && c.kind === 'tp' ? 'text-state-ok' : ''}`}>
+                    {!c.ok ? (c.kind === 'tp' ? 'miss' : 'noise') : c.kind === 'tp' ? 'catch' : 'quiet'}
+                  </span>
+                  <code className="break-all font-mono text-[11px]">{c.input}</code>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-4 flex-1 text-sm text-ink-secondary">Submit the rule and this column fills in.</p>
+          )}
+        </div>
+      )}
+      </div>
 
       {challenge.hints?.[format] && (
         <div className="mt-3">
@@ -202,7 +247,7 @@ export function RuleChallengeCard({
         )}
       </div>
 
-      {result && <ResultPanel result={result} />}
+      {result && <ResultPanel result={result} hideCases={bench} />}
 
       {challenge.reference && (challenge.reference.sigma || challenge.reference.semgrep) && (
         <div className="mt-4 rounded-xl border border-line bg-canvas-hover/50 px-4 py-3">
@@ -254,7 +299,7 @@ export function RuleChallengeCard({
   );
 }
 
-function ResultPanel({ result }: { result: RuleSubmitResult }) {
+function ResultPanel({ result, hideCases = false }: { result: RuleSubmitResult; hideCases?: boolean }) {
   if (!result.valid) {
     return (
       <div className="mt-4">
@@ -286,7 +331,7 @@ function ResultPanel({ result }: { result: RuleSubmitResult }) {
       {result.warnings.length > 0 && (
         <p className="text-[11px] text-ink-faint">Notes: {result.warnings.join('; ')}</p>
       )}
-      <ul className="space-y-1.5">
+      {!hideCases && <ul className="space-y-1.5">
         {result.cases?.map((c) => (
           <li
             key={c.id}
@@ -300,7 +345,7 @@ function ResultPanel({ result }: { result: RuleSubmitResult }) {
             <code className="break-all font-mono text-[11px] text-ink-muted">{c.input}</code>
           </li>
         ))}
-      </ul>
+      </ul>}
     </div>
   );
 }

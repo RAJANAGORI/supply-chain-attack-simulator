@@ -3,8 +3,10 @@
 import { use, useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ActRunnerCard } from '@/components/ActRunnerCard';
+import { ArchifyPackCard } from '@/components/ArchifyPackCard';
+import { LabTour } from '@/components/LabTour';
 import { FlociRunnerCard } from '@/components/FlociRunnerCard';
-import { Alert, Btn, Card, LevelBadge, PageHeader, StatusPill, WorkflowTabs } from '@/components/ui';
+import { Alert, Btn, Card, LevelBadge, StatusPill, WorkflowTabs } from '@/components/ui';
 import { useLabSession } from '@/components/LabSessionContext';
 import { ScenarioLessonRunner } from '@/components/ScenarioLessonRunner';
 import { cp, waitForSession, type ActionResult, type ScenarioDetail } from '@/lib/api';
@@ -136,22 +138,26 @@ export default function ScenarioDetailPage({ params }: { params: Promise<{ id: s
         ← All labs
       </Link>
 
-      <PageHeader
-        eyebrow={`Lab ${scenario.id}`}
-        title={scenario.title}
-        description={
-          lesson
-            ? `${scenario.level} · ~${lesson.etaMinutes} min · ${lesson.category} · live output in the dock`
-            : `${scenario.level} · ports ${scenario.ports.join(', ')} · live output beside the lab`
-        }
-        action={
-          <div className="flex flex-wrap gap-2">
+      <header className="mb-8 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,26rem)]">
+        <div>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-ink-muted">Lab {scenario.id}</p>
+          <h1 className="text-2xl font-semibold tracking-tight text-ink-primary sm:text-3xl">{scenario.title}</h1>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-secondary">
+            {lesson
+              ? `${scenario.level} · ~${lesson.etaMinutes} min · ${lesson.category} · live output in the dock`
+              : `${scenario.level} · ports ${scenario.ports.join(', ')} · live output beside the lab`}
+          </p>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
             {busy ? <StatusPill status="busy" label={busy} /> : null}
             {activeCount > 0 && <StatusPill status="busy" label={`${activeCount} running`} />}
             <LevelBadge level={scenario.level} />
+            {lesson ? <LabTour /> : null}
           </div>
-        }
-      />
+        </div>
+        <div data-tour="map">
+          <ArchifyPackCard scenarioId={id} />
+        </div>
+      </header>
 
       {error && (
         <div className="mb-4">
