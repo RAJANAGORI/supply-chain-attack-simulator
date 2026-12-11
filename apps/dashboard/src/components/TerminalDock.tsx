@@ -70,6 +70,8 @@ export function LabsWorkspace({ children }: { children: ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
   const [narrow, setNarrow] = useState(false);
   const [dragging, setDragging] = useState(false);
+  const [paneWidth, setPaneWidth] = useState(DEFAULT_W);
+  const asideRef = useRef<HTMLElement>(null);
   const dragRef = useRef<{ start: number; size: number } | null>(null);
   const useVerticalRef = useRef(true);
   const activeSession = followAll ? undefined : sessionId;
@@ -113,6 +115,16 @@ export function LabsWorkspace({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (sessionId) setCollapsed(false);
   }, [sessionId]);
+
+  useEffect(() => {
+    const el = asideRef.current;
+    if (!el) return;
+    const measure = () => setPaneWidth(el.getBoundingClientRect().width);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   useEffect(() => {
     const prev = document.body.style.overflow;
@@ -179,6 +191,10 @@ export function LabsWorkspace({ children }: { children: ReactNode }) {
       ? COLLAPSED_H
       : height;
 
+  // The dock is often ~360px while the window is wide. Viewport breakpoints
+  // were stuffing Side/Bottom/sizes/Clear/Reset into that strip and crushing the title.
+  const wideBar = paneWidth >= 720;
+
   const statusLabel = (() => {
     const lab = labId ? `Lab ${labId}` : 'Labs';
     if (sessionId && !followAll) return `${lab} · ${sessionId.slice(0, 8)}`;
@@ -195,6 +211,63 @@ export function LabsWorkspace({ children }: { children: ReactNode }) {
       setHeight(clamp(map[kind], MIN_H, maxHeight()));
     }
   };
+
+  const dockTools = (
+    <>
+      {!narrow && (
+        <div className="flex items-center rounded-md bg-canvas-hover p-0.5" role="group" aria-label="Split direction">
+          <button
+            type="button"
+            onClick={() => setOrient('vertical')}
+            className={`rounded px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
+              orient === 'vertical' ? 'bg-canvas-overlay text-ink-primary' : 'text-ink-faint hover:text-ink-primary'
+            }`}
+            aria-pressed={orient === 'vertical'}
+          >
+            Side
+          </button>
+          <button
+            type="button"
+            onClick={() => setOrient('bottom')}
+            className={`rounded px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
+              orient === 'bottom' ? 'bg-canvas-overlay text-ink-primary' : 'text-ink-faint hover:text-ink-primary'
+            }`}
+            aria-pressed={orient === 'bottom'}
+          >
+            Bottom
+          </button>
+        </div>
+      )}
+      <div className="flex items-center rounded-md bg-canvas-hover p-0.5" role="group" aria-label="Pane size presets">
+        {(['sm', 'md', 'lg'] as const).map((s) => (
+          <button
+            key={s}
+            type="button"
+            onClick={() => setPreset(s)}
+            className="rounded px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-ink-faint hover:text-ink-primary"
+          >
+            {s}
+          </button>
+        ))}
+      </div>
+      <button
+        type="button"
+        onClick={() => {
+          void cp.clearLogs().catch(() => undefined);
+          setClearKey((k) => k + 1);
+        }}
+        className="rounded-md px-2 py-1 text-[11px] text-ink-faint transition hover:bg-canvas-hover hover:text-ink-primary"
+      >
+        Clear
+      </button>
+      <Link
+        href="/teardown"
+        className="rounded-md px-2 py-1 text-[11px] text-ink-faint transition hover:bg-canvas-hover hover:text-state-error"
+      >
+        Reset
+      </Link>
+    </>
+  );
 
   return (
     <div
@@ -250,6 +323,7 @@ export function LabsWorkspace({ children }: { children: ReactNode }) {
       )}
 
       <aside
+        ref={asideRef}
         className={`z-30 flex shrink-0 flex-col bg-canvas-elevated ${
           useVertical ? 'h-full border-l border-line' : 'w-full border-t border-line'
         } ${dragging ? '' : 'transition-[width,height] duration-150 ease-out'}`}
@@ -258,15 +332,13 @@ export function LabsWorkspace({ children }: { children: ReactNode }) {
       >
         <div
           data-tour="dock"
-          className={`flex shrink-0 items-center justify-between gap-2 border-b border-line px-3 sm:px-4 ${
-            useVertical && collapsed ? 'h-full flex-col py-3' : 'h-11'
-          }`}
+          className={`shrink-0 border-b border-line ${useVertical && collapsed ? 'h-full' : ''}`}
         >
           {useVertical && collapsed ? (
             <button
               type="button"
               onClick={() => setCollapsed(false)}
-              className="flex h-full w-full flex-col items-center gap-3 rounded-lg py-2 text-ink-muted hover:bg-canvas-hover hover:text-ink-primary"
+              className="flex h-full w-full flex-col items-center gap-3 rounded-lg py-3 text-ink-muted hover:bg-canvas-hover hover:text-ink-primary"
               aria-expanded={false}
               title="Expand live output"
             >
@@ -282,124 +354,72 @@ export function LabsWorkspace({ children }: { children: ReactNode }) {
             </button>
           ) : (
             <>
-              <button
-                type="button"
-                onClick={() => setCollapsed((c) => !c)}
-                className="flex min-w-0 items-center gap-2.5 rounded-lg px-1 py-1 text-left hover:bg-canvas-hover"
-                aria-expanded={!collapsed}
-              >
-                <span className="relative flex h-2 w-2 shrink-0">
-                  {sessionId ? (
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-state-ok/50 opacity-75" />
-                  ) : null}
-                  <span
-                    className={`relative inline-flex h-2 w-2 rounded-full ${
-                      sessionId ? 'bg-state-ok' : 'bg-ink-faint'
-                    }`}
-                  />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-[10px] font-semibold uppercase tracking-widest text-ink-faint">
-                    Live output
-                  </span>
-                  <span className="block truncate text-xs text-ink-muted">{statusLabel}</span>
-                </span>
-              </button>
-
-              <div className="flex shrink-0 items-center gap-1">
-                {!collapsed && (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => setFollowAll(true)}
-                      className={`rounded-md px-2 py-1 text-[11px] font-medium transition ${
-                        followAll ? 'bg-brand text-white' : 'text-ink-muted hover:bg-canvas-hover hover:text-ink-primary'
-                      }`}
-                    >
-                      All
-                    </button>
-                    {sessionId ? (
-                      <button
-                        type="button"
-                        onClick={() => setFollowAll(false)}
-                        className={`rounded-md px-2 py-1 text-[11px] font-medium transition ${
-                          !followAll ? 'bg-brand text-white' : 'text-ink-muted hover:bg-canvas-hover hover:text-ink-primary'
-                        }`}
-                      >
-                        Run
-                      </button>
-                    ) : null}
-                    {!narrow && (
-                      <div
-                        className="hidden items-center rounded-md bg-canvas-hover p-0.5 lg:flex"
-                        role="group"
-                        aria-label="Split direction"
-                      >
-                        <button
-                          type="button"
-                          onClick={() => setOrient('vertical')}
-                          className={`rounded px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
-                            orient === 'vertical'
-                              ? 'bg-canvas-overlay text-ink-primary'
-                              : 'text-ink-faint hover:text-ink-primary'
-                          }`}
-                          aria-pressed={orient === 'vertical'}
-                        >
-                          Side
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setOrient('bottom')}
-                          className={`rounded px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
-                            orient === 'bottom'
-                              ? 'bg-canvas-overlay text-ink-primary'
-                              : 'text-ink-faint hover:text-ink-primary'
-                          }`}
-                          aria-pressed={orient === 'bottom'}
-                        >
-                          Bottom
-                        </button>
-                      </div>
-                    )}
-                    <div className="hidden items-center rounded-md bg-canvas-hover p-0.5 sm:flex" role="group" aria-label="Pane size presets">
-                      {(['sm', 'md', 'lg'] as const).map((s) => (
-                        <button
-                          key={s}
-                          type="button"
-                          onClick={() => setPreset(s)}
-                          className="rounded px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-ink-faint hover:text-ink-primary"
-                        >
-                          {s}
-                        </button>
-                      ))}
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        void cp.clearLogs().catch(() => undefined);
-                        setClearKey((k) => k + 1);
-                      }}
-                      className="hidden rounded-md px-2 py-1 text-[11px] text-ink-faint transition hover:bg-canvas-hover hover:text-ink-primary sm:inline"
-                    >
-                      Clear
-                    </button>
-                    <Link
-                      href="/teardown"
-                      className="hidden rounded-md px-2 py-1 text-[11px] text-ink-faint transition hover:bg-canvas-hover hover:text-state-error sm:inline"
-                    >
-                      Reset
-                    </Link>
-                  </>
-                )}
+              <div className="flex h-11 items-center gap-2 overflow-hidden px-3">
                 <button
                   type="button"
                   onClick={() => setCollapsed((c) => !c)}
-                  className="rounded-md px-2.5 py-1 text-[11px] font-medium text-ink-secondary transition hover:bg-canvas-hover hover:text-ink-primary"
+                  className="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg px-1 py-1 text-left hover:bg-canvas-hover"
                   aria-expanded={!collapsed}
                 >
-                  {collapsed ? 'Expand' : 'Collapse'}
+                  <span className="relative flex h-2 w-2 shrink-0">
+                    {sessionId ? (
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-state-ok/50 opacity-75" />
+                    ) : null}
+                    <span
+                      className={`relative inline-flex h-2 w-2 rounded-full ${
+                        sessionId ? 'bg-state-ok' : 'bg-ink-faint'
+                      }`}
+                    />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block truncate whitespace-nowrap text-[10px] font-semibold uppercase tracking-widest text-ink-faint">
+                      Live output
+                    </span>
+                    <span className="block truncate whitespace-nowrap text-xs text-ink-muted">{statusLabel}</span>
+                  </span>
                 </button>
+
+                <div className="flex shrink-0 items-center gap-1">
+                  {!collapsed && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => setFollowAll(true)}
+                        className={`rounded-md px-2 py-1 text-[11px] font-medium transition ${
+                          followAll ? 'bg-brand text-white' : 'text-ink-muted hover:bg-canvas-hover hover:text-ink-primary'
+                        }`}
+                      >
+                        All
+                      </button>
+                      {sessionId ? (
+                        <button
+                          type="button"
+                          onClick={() => setFollowAll(false)}
+                          className={`rounded-md px-2 py-1 text-[11px] font-medium transition ${
+                            !followAll ? 'bg-brand text-white' : 'text-ink-muted hover:bg-canvas-hover hover:text-ink-primary'
+                          }`}
+                        >
+                          Run
+                        </button>
+                      ) : null}
+                    </>
+                  )}
+                  {!collapsed && wideBar && dockTools}
+                  <button
+                    type="button"
+                    onClick={() => setCollapsed((c) => !c)}
+                    className="rounded-md px-2.5 py-1 text-[11px] font-medium text-ink-secondary transition hover:bg-canvas-hover hover:text-ink-primary"
+                    aria-expanded={!collapsed}
+                  >
+                    {collapsed ? 'Expand' : 'Collapse'}
+                  </button>
+                </div>
               </div>
+              {!collapsed && !wideBar && (
+                <div className="flex items-center gap-1 overflow-x-auto border-t border-line px-3 py-1.5">
+                  {dockTools}
+                </div>
+              )}
             </>
           )}
         </div>

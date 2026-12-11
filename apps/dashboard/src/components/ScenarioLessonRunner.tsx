@@ -6,6 +6,7 @@ import { FlociRunnerCard } from '@/components/FlociRunnerCard';
 import { Alert, Btn, Card, StatusPill } from '@/components/ui';
 import { useLabSession } from '@/components/LabSessionContext';
 import { LabAssistant } from '@/components/LabAssistant';
+import { LabCompleteGate } from '@/components/LabCompleteGate';
 import { BreachPanel } from '@/components/BreachPanel';
 import { CaptureTimeline } from '@/components/CaptureTimeline';
 import { DrillCard } from '@/components/DrillCard';
@@ -961,6 +962,13 @@ export function ScenarioLessonRunner({
           </div>
         </div>
       )}
+      <LabCompleteGate
+        scenarioId={scenarioId}
+        lesson={lesson}
+        verified={verified}
+        progressSteps={progressSteps}
+        onGo={setBeat}
+      />
     </div>
   );
 }
