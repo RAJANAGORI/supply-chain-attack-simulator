@@ -144,8 +144,6 @@ export function RuleChallengeCard({
         {challenge.scoring.indicators}. Rules are checked as text against local fixtures; nothing is executed or sent anywhere.
       </p>
 
-      <div className={bench ? 'mt-4 grid items-start gap-4 lg:grid-cols-2' : ''}>
-      <div>
       <div className="mt-4 flex flex-wrap gap-2">
         {challenge.formats.map((f) => (
           <Btn key={f} size="sm" variant={f === format ? 'primary' : 'secondary'} onClick={() => pickFormat(f)}>
@@ -154,14 +152,55 @@ export function RuleChallengeCard({
         ))}
       </div>
 
+      <div
+        className={
+          bench
+            ? 'mt-3 grid items-stretch gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))]'
+            : ''
+        }
+      >
       <textarea
         value={rule}
         onChange={(e) => setRule(e.target.value)}
         spellCheck={false}
-        rows={bench ? 14 : 12}
+        rows={bench ? 16 : 12}
         disabled={editorLocked}
-        className="focus-ring mt-3 w-full rounded-xl border border-line bg-canvas px-3 py-2 font-mono text-xs leading-relaxed text-ink-primary disabled:opacity-60"
+        className={`focus-ring w-full resize-y rounded-xl border border-line bg-canvas px-3 py-2 font-mono text-xs leading-relaxed text-ink-primary disabled:opacity-60 ${
+          bench ? 'mt-0 h-full min-h-[18rem]' : 'mt-3'
+        }`}
       />
+      {bench && (
+        <div className="flex h-full min-h-[18rem] flex-col rounded-xl border border-line bg-canvas-elevated/40 p-3">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-faint">Cases</p>
+          <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+            {counts.tp} to catch, {counts.benign} to leave alone. They light up when you submit.
+          </p>
+          {result?.valid && result.cases && result.cases.length > 0 ? (
+            <ul className="mt-3 flex-1 space-y-1.5 overflow-auto">
+              {result.cases.map((c) => (
+                <li
+                  key={c.id}
+                  className={`flex items-start gap-2 rounded-lg px-2.5 py-2 text-xs ${
+                    !c.ok
+                      ? 'bg-state-error/10 text-state-error'
+                      : c.kind === 'tp'
+                        ? 'bg-state-ok/10 text-ink-primary'
+                        : 'bg-canvas-hover text-ink-muted'
+                  }`}
+                >
+                  <span className={`mt-0.5 shrink-0 font-semibold ${c.ok && c.kind === 'tp' ? 'text-state-ok' : ''}`}>
+                    {!c.ok ? (c.kind === 'tp' ? 'miss' : 'noise') : c.kind === 'tp' ? 'catch' : 'quiet'}
+                  </span>
+                  <code className="break-all font-mono text-[11px]">{c.input}</code>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-4 flex-1 text-sm text-ink-secondary">Submit the rule and this column fills in.</p>
+          )}
+        </div>
+      )}
+      </div>
 
       {challenge.hints?.[format] && (
         <div className="mt-3">
@@ -209,39 +248,6 @@ export function RuleChallengeCard({
       </div>
 
       {result && <ResultPanel result={result} hideCases={bench} />}
-      </div>
-      {bench && (
-        <div className="rounded-xl border border-line bg-canvas-elevated/40 p-3">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-faint">Cases</p>
-          <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-            {counts.tp} to catch, {counts.benign} to leave alone. They light up when you submit.
-          </p>
-          {result?.valid && result.cases && result.cases.length > 0 ? (
-            <ul className="mt-3 space-y-1.5">
-              {result.cases.map((c) => (
-                <li
-                  key={c.id}
-                  className={`flex items-start gap-2 rounded-lg px-2.5 py-2 text-xs ${
-                    !c.ok
-                      ? 'bg-state-error/10 text-state-error'
-                      : c.kind === 'tp'
-                        ? 'bg-state-ok/10 text-ink-primary'
-                        : 'bg-canvas-hover text-ink-muted'
-                  }`}
-                >
-                  <span className={`mt-0.5 shrink-0 font-semibold ${c.ok && c.kind === 'tp' ? 'text-state-ok' : ''}`}>
-                    {!c.ok ? (c.kind === 'tp' ? 'miss' : 'noise') : c.kind === 'tp' ? 'catch' : 'quiet'}
-                  </span>
-                  <code className="break-all font-mono text-[11px]">{c.input}</code>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="mt-4 text-sm text-ink-secondary">Submit the rule and this column fills in.</p>
-          )}
-        </div>
-      )}
-      </div>
 
       {challenge.reference && (challenge.reference.sigma || challenge.reference.semgrep) && (
         <div className="mt-4 rounded-xl border border-line bg-canvas-hover/50 px-4 py-3">
