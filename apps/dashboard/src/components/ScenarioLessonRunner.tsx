@@ -2,12 +2,12 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActRunnerCard } from '@/components/ActRunnerCard';
-import { ArchifyPackCard } from '@/components/ArchifyPackCard';
 import { FlociRunnerCard } from '@/components/FlociRunnerCard';
 import { Alert, Btn, Card, StatusPill } from '@/components/ui';
 import { useLabSession } from '@/components/LabSessionContext';
 import { LabAssistant } from '@/components/LabAssistant';
 import { BreachPanel } from '@/components/BreachPanel';
+import { CaptureTimeline } from '@/components/CaptureTimeline';
 import { DrillCard } from '@/components/DrillCard';
 import { RuleChallengeCard } from '@/components/RuleChallengeCard';
 import { QuizGate } from '@/components/QuizGate';
@@ -28,6 +28,7 @@ import { PRInbox } from '@/components/PRInbox';
 const STUDENT_KEY = 'scas-classroom-student';
 
 type RoleMode = 'purple' | 'red' | 'blue';
+type Beat = 'look' | 'run' | 'catch';
 
 function roleAllows(audience: LessonAudience, mode: RoleMode): boolean {
   if (mode === 'purple') return true;
@@ -129,7 +130,10 @@ export function ScenarioLessonRunner({
 }) {
   const { setSessionId, setFollowAll } = useLabSession();
   const [role, setRole] = useState<RoleMode>('purple');
-  const [section, setSection] = useState<'labs' | 'reference'>('labs');
+  const [beat, setBeat] = useState<Beat>('look');
+  const [referenceOpen, setReferenceOpen] = useState(false);
+  const [machineOpen, setMachineOpen] = useState(false);
+  const [showEvidence, setShowEvidence] = useState(false);
   const [activeStepId, setActiveStepId] = useState(lesson.steps[0]?.id ?? '');
   const [verified, setVerified] = useState<Record<string, boolean>>({});
   const [captures, setCaptures] = useState<Record<string, unknown>>({});
@@ -285,7 +289,10 @@ export function ScenarioLessonRunner({
   }, [activeStepId, role]);
 
   const scrollToInspector = () => {
-    document.getElementById('live-inspector')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setBeat('catch');
+    requestAnimationFrame(() => {
+      document.getElementById('live-inspector')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
   };
 
   useEffect(() => {
@@ -366,11 +373,12 @@ export function ScenarioLessonRunner({
         if (ok) {
           syncedVerifiedRef.current.add(activeStep.id);
           await persistProgress({ completedSteps: [activeStep.id], currentStepId: activeStep.id });
+          setBeat('catch');
           advanceAfterStep(activeStep.id, {
             noteOnAdvance:
               visibleSteps[activeIndex + 1]
                 ? 'Capture looks good. Moved you to the next step.'
-                : 'Inspector is up to date. Review the JSON below, then open DETECT.md for hardening.',
+                : 'Inspector is up to date. Catch has the beacon. Write the detection from there.',
           });
         } else {
           setError('No capture data yet. Run the attack steps first, then come back.');
@@ -489,470 +497,454 @@ export function ScenarioLessonRunner({
     return servicePort ?? scenario.ports[0] ?? null;
   }, [scenario.ports, scenario.services]);
 
+  const reversalReady = Boolean(
+    lesson.reversal && (captureReady || stepClaimed('run') || stepClaimed('run-ci') || pathComplete),
+  );
+  const servicesRunning = scenario.services.some((svc) =>
+    scenario.processes?.some((p) => p.serviceId === svc.id && p.status === 'running'),
+  );
+  const diffNow =
+    !!lesson.diffWorkbench &&
+    (!lesson.diffWorkbench.afterStep ||
+      stepClaimed(lesson.diffWorkbench.afterStep) ||
+      activeStep?.id === lesson.diffWorkbench.afterStep);
+  const roleNote =
+    role === 'red'
+      ? 'Operate the lab. The rule editor stays on Blue.'
+      : role === 'blue'
+        ? 'Start from the capture. You do not have to reinstall.'
+        : 'Full path. On Catch, the guard is the job once a beacon exists.';
+
   return (
     <div className="space-y-4">
       {error && <Alert variant="error">{error}</Alert>}
       {inspectorNote && !error && <Alert variant="info">{inspectorNote}</Alert>}
       {busy && (
         <Alert variant="info">
-          <span className="font-medium">{busy}</span> running - watch the live terminal.
+          <span className="font-medium">{busy}</span> running. Watch the live terminal.
         </Alert>
       )}
 
-      <div className="flex flex-wrap gap-2 rounded-full liquid-glass p-1" role="tablist" aria-label="Lab sections">
-        {(
-          [
-            { id: 'labs', label: 'Labs' },
-            { id: 'reference', label: 'Quick reference' },
-          ] as const
-        ).map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            role="tab"
-            aria-selected={section === tab.id}
-            onClick={() => setSection(tab.id)}
-            className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
-              section === tab.id
-                ? 'bg-brand text-white shadow-glow'
-                : 'text-ink-muted hover:bg-canvas-hover hover:text-ink-primary'
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
-
-      {section === 'labs' && (
-      <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-2 rounded-full liquid-glass p-1">
+        <div data-tour="beats" className="flex flex-wrap gap-2 rounded-full liquid-glass p-1" role="tablist" aria-label="Lab beats">
           {(
             [
-              { id: 'purple', label: 'Purple' },
-              { id: 'red', label: 'Red' },
-              { id: 'blue', label: 'Blue' },
+              ['look', 'Look'],
+              ['run', 'Run'],
+              ['catch', 'Catch'],
             ] as const
-          ).map((opt) => (
+          ).map(([id, label]) => (
             <button
-              key={opt.id}
+              key={id}
               type="button"
-              onClick={() => setRole(opt.id)}
-              className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
-                role === opt.id
+              role="tab"
+              aria-selected={beat === id}
+              onClick={() => setBeat(id)}
+              className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
+                beat === id
                   ? 'bg-brand text-white shadow-glow'
                   : 'text-ink-muted hover:bg-canvas-hover hover:text-ink-primary'
               }`}
             >
-              {opt.label}
+              {label}
             </button>
           ))}
         </div>
-        <div className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
-          <span>
-            Step {Math.max(activeIndex, 0) + 1}/{Math.max(visibleSteps.length, 1)}
-          </span>
-          <span>·</span>
-          <span>
-            {doneCount}/{needCount || visibleSteps.length} verified · ~{lesson.etaMinutes} min ·{' '}
-            {lesson.category}
+        <div className="flex flex-wrap items-center gap-2">
+          <div data-tour="roles" className="flex items-center gap-2">
+            <span className="text-xs text-ink-faint">You are</span>
+            <div className="flex gap-1 rounded-full liquid-glass p-1">
+            {(
+              [
+                ['red', 'Red'],
+                ['blue', 'Blue'],
+                ['purple', 'Purple'],
+              ] as const
+            ).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => {
+                  setRole(id);
+                  setShowEvidence(false);
+                  if (id === 'red') setBeat(captureReady ? 'run' : 'look');
+                  else setBeat('catch');
+                }}
+                className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
+                  role === id
+                    ? 'bg-brand text-white shadow-glow'
+                    : 'text-ink-muted hover:bg-canvas-hover hover:text-ink-primary'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+            </div>
+          </div>
+          <span data-tour="reference">
+            <Btn size="sm" variant={referenceOpen ? 'secondary' : 'ghost'} onClick={() => setReferenceOpen((v) => !v)}>
+              {referenceOpen ? 'Hide reference' : 'Reference'}
+            </Btn>
           </span>
         </div>
       </div>
+      <p className="text-sm text-ink-secondary">{roleNote}</p>
 
-      <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2">
-        <div className="space-y-4 min-w-0">
-          {lesson.objectives.length > 0 && (
-            <Card title="Objectives" subtitle="What you should walk away with">
-              <ul className="space-y-2 text-sm text-ink-secondary">
-                {lesson.objectives.map((o) => (
-                  <li key={o} className="flex gap-2">
-                    <span className="text-ink-faint">·</span>
-                    <span>{o}</span>
-                  </li>
-                ))}
-              </ul>
+      {beat === 'look' && (
+        <div className="space-y-4">
+          {lesson.drill ? (
+            <DrillCard drill={lesson.drill} scenarioId={scenarioId} />
+          ) : (
+            <Card title="Before you run anything" subtitle="Read the job, then move to Run">
+              {lesson.objectives.length > 0 && (
+                <ul className="space-y-2 text-sm text-ink-secondary">
+                  {lesson.objectives.map((o) => (
+                    <li key={o}>{o}</li>
+                  ))}
+                </ul>
+              )}
+              {lesson.caseStudy && (
+                <p className={`text-sm leading-relaxed text-ink-secondary ${lesson.objectives.length ? 'mt-4' : ''}`}>
+                  {lesson.caseStudy}
+                </p>
+              )}
             </Card>
           )}
+          <Btn onClick={() => setBeat('run')}>Continue to Run</Btn>
+        </div>
+      )}
 
-          <ArchifyPackCard scenarioId={scenarioId} />
-
-          <Card title="Storyboard" subtitle="Guided steps for this lab">
-            <ol className="space-y-1">
-              {visibleSteps.map((step, i) => {
-                const done = stepClaimed(step.id);
-                const current = step.id === activeStepId;
-                const locked = !stepUnlocked(i);
-                return (
-                  <li key={step.id}>
-                    <button
-                      type="button"
-                      disabled={locked}
-                      onClick={() => setActiveStepId(step.id)}
-                      className={`flex w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left transition ${
-                        current
-                          ? 'bg-brand/10 ring-1 ring-brand/30'
-                          : locked
-                            ? 'opacity-40'
-                            : 'hover:bg-canvas-hover'
-                      }`}
-                    >
-                      <span
-                        className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[11px] font-semibold ${
-                          done
-                            ? 'bg-state-ok/15 text-state-ok'
-                            : current
-                              ? 'bg-brand text-white'
-                              : 'bg-canvas-hover text-ink-muted'
+      {beat === 'run' && (
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
+            <span>
+              Step {Math.max(activeIndex, 0) + 1}/{Math.max(visibleSteps.length, 1)}
+            </span>
+            <span>
+              {doneCount}/{needCount || visibleSteps.length} verified
+            </span>
+            {decisionScore !== 0 && (
+              <span>
+                Call score {decisionScore > 0 ? '+' : ''}
+                {decisionScore}
+              </span>
+            )}
+          </div>
+          <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[280px_minmax(0,1fr)]">
+            <Card title="Storyboard" subtitle="One step at a time">
+              <ol className="space-y-1">
+                {visibleSteps.map((step, i) => {
+                  const done = stepClaimed(step.id);
+                  const current = step.id === activeStepId;
+                  const locked = !stepUnlocked(i);
+                  return (
+                    <li key={step.id}>
+                      <button
+                        type="button"
+                        disabled={locked}
+                        onClick={() => setActiveStepId(step.id)}
+                        className={`flex w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left transition ${
+                          current ? 'bg-brand/10 ring-1 ring-brand/30' : locked ? 'opacity-40' : 'hover:bg-canvas-hover'
                         }`}
                       >
-                        {done ? '✓' : i + 1}
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block text-sm font-medium text-ink-primary">{step.title}</span>
-                        <span className="mt-0.5 block text-[11px] text-ink-faint">
-                          {step.audience}
-                          {step.registry ? ` · ${step.registry}` : ' · inspect'}
-                          {locked ? ' · locked' : ''}
+                        <span
+                          className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[11px] font-semibold ${
+                            done
+                              ? 'bg-state-ok/15 text-state-ok'
+                              : current
+                                ? 'bg-brand text-white'
+                                : 'bg-canvas-hover text-ink-muted'
+                          }`}
+                        >
+                          {done ? 'ok' : i + 1}
                         </span>
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ol>
-          </Card>
+                        <span className="min-w-0">
+                          <span className="block text-sm font-medium text-ink-primary">{step.title}</span>
+                          <span className="mt-0.5 block text-[11px] text-ink-faint">
+                            {step.audience}
+                            {locked ? ' · locked' : ''}
+                          </span>
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ol>
+            </Card>
 
-          {scenario.act &&
-            activeStep &&
-            (activeStep.registry === 'run' || activeStep.registry === 'run-ci') && (
-              <ActRunnerCard act={scenario.act} runtime={scenario.actRuntime} />
-            )}
-
-          {activeStep && (
-            <Card title={activeStep.title} subtitle="Context for this step">
-              <p className="text-sm leading-relaxed text-ink-secondary">{activeStep.teaching}</p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                <Btn
-                  disabled={!!busy || !stepUnlocked(activeIndex)}
-                  onClick={() => void runLessonStep()}
-                >
-                  {busy === activeStep.id
-                    ? 'Checking…'
-                    : activeStep.registry === null
-                      ? 'Check inspector'
-                      : activeStep.registry === 'services'
-                        ? 'Start services'
-                        : 'Run step'}
-                </Btn>
-                {activeStep.hint && (
-                  <Btn variant="ghost" size="sm" onClick={openHint}>
-                    {hintOpen ? 'Hide hint' : 'Hint'}
-                  </Btn>
+            <div className="space-y-4 min-w-0">
+              {diffNow && lesson.diffWorkbench && activeStep?.id === lesson.diffWorkbench.afterStep && (
+                <DiffWorkbench scenarioId={scenarioId} config={lesson.diffWorkbench} />
+              )}
+              {scenario.act &&
+                activeStep &&
+                (activeStep.registry === 'run' || activeStep.registry === 'run-ci') && (
+                  <ActRunnerCard act={scenario.act} runtime={scenario.actRuntime} />
                 )}
-                {activeStep.registry === 'services' && (
+              {activeStep && (
+                <Card title={activeStep.title} subtitle="This is the only action on this beat">
+                  <p className="text-sm leading-relaxed text-ink-secondary">{activeStep.teaching}</p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <Btn disabled={!!busy || !stepUnlocked(activeIndex)} onClick={() => void runLessonStep()}>
+                      {busy === activeStep.id
+                        ? 'Checking...'
+                        : activeStep.registry === null
+                          ? 'Check the capture'
+                          : activeStep.registry === 'services'
+                            ? 'Start services'
+                            : 'Run step'}
+                    </Btn>
+                    {activeStep.hint && (
+                      <Btn variant="ghost" size="sm" onClick={openHint}>
+                        {hintOpen ? 'Hide hint' : 'Hint'}
+                      </Btn>
+                    )}
+                  </div>
+                  {hintOpen && activeStep.hint && (
+                    <div className="mt-4 rounded-xl border border-line bg-canvas-hover/60 px-4 py-3 text-sm text-ink-muted">
+                      {activeStep.hint}
+                    </div>
+                  )}
+                  {stepClaimed(activeStep.id) && (
+                    <div className="mt-4">
+                      <StatusPill
+                        status="online"
+                        label={verified[activeStep.id] ? 'Step verified' : 'Step completed'}
+                      />
+                    </div>
+                  )}
+                </Card>
+              )}
+
+              {activeStep &&
+                stepClaimed(activeStep.id) &&
+                (() => {
+                  const decision = findDecisionAfter(visibleSteps, lesson.decisions, activeStep.id);
+                  if (!decision) return null;
+                  if (answeredDecisions.has(decision.id) && justAnsweredId !== decision.id) return null;
+                  return (
+                    <DecisionCard
+                      key={decision.id}
+                      scenarioId={scenarioId}
+                      decision={decision}
+                      onPathChosen={(gotoStepId) => {
+                        setBranchGotos((prev) => ({ ...prev, [decision.id]: gotoStepId }));
+                      }}
+                      onNavigate={(gotoStepId) => {
+                        setBranchGotos((prev) => ({ ...prev, [decision.id]: gotoStepId }));
+                        setActiveStepId(gotoStepId);
+                      }}
+                      onScoreChange={(delta) => {
+                        setDecisionScore((prev) => prev + delta);
+                        setAnsweredDecisions((prev) => new Set(prev).add(decision.id));
+                        setJustAnsweredId(decision.id);
+                      }}
+                    />
+                  );
+                })()}
+
+              {lesson.prTriage &&
+                stepClaimed(
+                  lesson.prTriage.afterStep ||
+                    visibleSteps.find((s) => s.id.startsWith('install') || s.id.startsWith('run'))?.id ||
+                    '',
+                ) && (
+                  <PRInbox scenarioId={scenarioId} prs={lesson.prTriage.prs} onDone={() => void refreshVerify()} />
+                )}
+
+              {lesson.quiz && lesson.quiz.length > 0 && pathComplete && (
+                <QuizGate scenarioId={scenarioId} questions={lesson.quiz} onPassed={() => void refreshVerify()} />
+              )}
+            </div>
+          </div>
+
+          {diffNow && lesson.diffWorkbench && activeStep?.id !== lesson.diffWorkbench.afterStep && (
+            <DiffWorkbench scenarioId={scenarioId} config={lesson.diffWorkbench} />
+          )}
+
+          <div className="rounded-2xl border border-line bg-canvas-surface">
+            <button
+              type="button"
+              onClick={() => setMachineOpen((v) => !v)}
+              className="flex w-full items-center justify-between px-4 py-3 text-left"
+            >
+              <span>
+                <span className="block text-sm font-medium text-ink-primary">Lab machine</span>
+                <span className="mt-0.5 block text-xs text-ink-faint">
+                  {servicesRunning ? 'Services are running.' : 'Services are stopped.'}
+                  {freePortTarget != null ? ` Port :${freePortTarget}.` : ''} Stop and free-port live here, not beside the lesson.
+                </span>
+              </span>
+              <span className="text-xs text-ink-muted">{machineOpen ? 'Hide' : 'Open'}</span>
+            </button>
+            {machineOpen && (
+              <div className="space-y-4 border-t border-line px-4 py-4">
+                <ul className="space-y-2 text-sm text-ink-muted">
+                  {scenario.services.map((svc) => {
+                    const running = scenario.processes?.some(
+                      (p) => p.serviceId === svc.id && p.status === 'running',
+                    );
+                    return (
+                      <li key={svc.id} className="flex items-center justify-between gap-2">
+                        <span>{svc.label}</span>
+                        <StatusPill status={running ? 'online' : 'offline'} label={running ? 'Running' : 'Stopped'} />
+                      </li>
+                    );
+                  })}
+                </ul>
+                <div className="flex flex-wrap gap-2">
                   <Btn
                     variant="danger"
                     size="sm"
-                    disabled={!!busy}
+                    disabled={!!busy || !servicesRunning}
                     onClick={() =>
                       void (async () => {
                         setBusy('stop');
+                        setError('');
                         try {
                           await cp.stopServices(scenarioId);
                           await onReload();
                           await refreshVerify();
+                        } catch (e) {
+                          setError(e instanceof Error ? e.message : 'Stop services failed');
                         } finally {
                           setBusy('');
                         }
                       })()
                     }
                   >
-                    Stop services
+                    {busy === 'stop' ? 'Stopping...' : 'Stop services'}
                   </Btn>
-                )}
-              </div>
-              {hintOpen && activeStep.hint && (
-                <div className="mt-4 rounded-xl border border-line bg-canvas-hover/60 px-4 py-3 text-sm text-ink-muted">
-                  {activeStep.hint}
-                </div>
-              )}
-              {stepClaimed(activeStep.id) && (
-                <div className="mt-4">
-                  <StatusPill
-                    status="online"
-                    label={verified[activeStep.id] ? 'Step verified' : 'Step completed'}
-                  />
-                </div>
-              )}
-            </Card>
-          )}
-
-          {/* Phase 1: Branching decision after a completed step */}
-          {activeStep && stepClaimed(activeStep.id) && (() => {
-            const decision = findDecisionAfter(visibleSteps, lesson.decisions, activeStep.id);
-            if (!decision) return null;
-            // Keep the card up after answering so the learner can read feedback.
-            if (answeredDecisions.has(decision.id) && justAnsweredId !== decision.id) return null;
-            return (
-              <DecisionCard
-                key={decision.id}
-                scenarioId={scenarioId}
-                decision={decision}
-                onPathChosen={(gotoStepId) => {
-                  setBranchGotos((prev) => ({ ...prev, [decision.id]: gotoStepId }));
-                }}
-                onNavigate={(gotoStepId) => {
-                  setBranchGotos((prev) => ({ ...prev, [decision.id]: gotoStepId }));
-                  setActiveStepId(gotoStepId);
-                }}
-                onScoreChange={(delta) => {
-                  setDecisionScore((prev) => prev + delta);
-                  setAnsweredDecisions((prev) => new Set(prev).add(decision.id));
-                  setJustAnsweredId(decision.id);
-                }}
-              />
-            );
-          })()}
-
-          {/* PR Triage Inbox: unlock once afterStep is claimed (progress or live verify). */}
-          {lesson.prTriage &&
-            stepClaimed(
-              lesson.prTriage.afterStep ||
-                visibleSteps.find((s) => s.id.startsWith('install') || s.id.startsWith('run'))?.id ||
-                '',
-            ) && (
-              <PRInbox
-                scenarioId={scenarioId}
-                prs={lesson.prTriage.prs}
-                onDone={() => void refreshVerify()}
-              />
-            )}
-
-          {lesson.quiz && lesson.quiz.length > 0 && pathComplete && (
-            <QuizGate
-              scenarioId={scenarioId}
-              questions={lesson.quiz}
-              onPassed={() => void refreshVerify()}
-            />
-          )}
-        </div>
-
-        <div className="space-y-4 min-w-0">
-          {scenario.flociRuntime && (
-            <FlociRunnerCard
-              runtime={scenario.flociRuntime}
-              busy={busy}
-              onSeed={
-                scenario.floci?.seed
-                  ? () =>
-                      void (async () => {
-                        setBusy('floci-seed');
-                        setError('');
-                        try {
-                          const res = await cp.floci(scenarioId, 'seed');
-                          if (res.sessionId) setSessionId(res.sessionId, { followAll: true });
-                          if (res.sessionId) await waitForSession(res.sessionId);
-                          await onReload();
-                        } catch (e) {
-                          setError(e instanceof Error ? e.message : 'Floci seed failed');
-                        } finally {
-                          setBusy('');
-                        }
-                      })()
-                  : undefined
-              }
-              onVerify={
-                scenario.floci?.verify
-                  ? () =>
-                      void (async () => {
-                        setBusy('floci-verify');
-                        setError('');
-                        try {
-                          const res = await cp.floci(scenarioId, 'verify');
-                          if (res.sessionId) setSessionId(res.sessionId, { followAll: true });
-                          if (res.sessionId) await waitForSession(res.sessionId);
-                          await onReload();
-                        } catch (e) {
-                          setError(e instanceof Error ? e.message : 'Floci verify failed');
-                        } finally {
-                          setBusy('');
-                        }
-                      })()
-                  : undefined
-              }
-            />
-          )}
-          <div id="live-inspector" className="scroll-mt-4">
-            <Card
-              title="Live inspector"
-              subtitle={
-                captureReady
-                  ? 'Mock collector data for this lab'
-                  : 'Captures appear here after the attack steps fire'
-              }
-              action={
-                <Btn
-                  variant="ghost"
-                  size="sm"
-                  disabled={!!busy}
-                  onClick={() =>
-                    void (async () => {
-                      setBusy('clear');
-                      try {
-                        await cp.clearCaptures(scenarioId);
-                        await refreshVerify();
-                      } finally {
-                        setBusy('');
-                      }
-                    })()
-                  }
-                >
-                  Clear
-                </Btn>
-              }
-            >
-              <pre className="max-h-[min(28rem,50vh)] min-h-[12rem] overflow-auto rounded-xl border border-line bg-[#0c0b14] p-4 font-mono text-[11px] leading-relaxed text-white/70">
-                {JSON.stringify(captures, null, 2)}
-              </pre>
-              {captureReady && (
-                <div className="mt-4">
-                  <BreachPanel captures={captures} />
-                </div>
-              )}
-            </Card>
-          </div>
-
-          <Card
-            title="Services"
-            subtitle="Mock collectors and registries for this lab"
-          >
-            <ul className="space-y-2 text-sm text-ink-muted">
-              {scenario.services.map((svc) => {
-                const running = scenario.processes?.some(
-                  (p) => p.serviceId === svc.id && p.status === 'running',
-                );
-                return (
-                  <li key={svc.id} className="flex items-center justify-between gap-2">
-                    <span>{svc.label}</span>
-                    <StatusPill
-                      status={running ? 'online' : 'offline'}
-                      label={running ? 'Running' : 'Stopped'}
-                    />
-                  </li>
-                );
-              })}
-            </ul>
-            {(() => {
-              const anyRunning = scenario.services.some((svc) =>
-                scenario.processes?.some((p) => p.serviceId === svc.id && p.status === 'running'),
-              );
-              return (
-                <div className="mt-4 space-y-3">
-                  <div className="flex flex-wrap gap-2">
+                  {freePortTarget != null && (
                     <Btn
-                      variant="danger"
+                      variant="secondary"
                       size="sm"
-                      disabled={!!busy || !anyRunning}
+                      disabled={!!busy}
                       onClick={() =>
                         void (async () => {
-                          setBusy('stop');
+                          setBusy('free-port');
                           setError('');
                           try {
-                            await cp.stopServices(scenarioId);
+                            const res = await cp.freePort(freePortTarget);
+                            if (res.sessionId) await waitForSession(res.sessionId);
+                            if (res.ok === false) setError(res.message || `Port :${freePortTarget} still busy`);
                             await onReload();
                             await refreshVerify();
                           } catch (e) {
-                            setError(e instanceof Error ? e.message : 'Stop services failed');
+                            setError(e instanceof Error ? e.message : `Failed to free :${freePortTarget}`);
                           } finally {
                             setBusy('');
                           }
                         })()
                       }
                     >
-                      {busy === 'stop' ? 'Stopping…' : 'Stop services'}
+                      {busy === 'free-port' ? 'Freeing...' : `Free port :${freePortTarget}`}
                     </Btn>
-                    {freePortTarget != null && (
-                      <Btn
-                        variant={anyRunning ? 'secondary' : 'primary'}
-                        size="sm"
-                        disabled={!!busy}
-                        onClick={() =>
-                          void (async () => {
-                            setBusy('free-port');
-                            setError('');
-                            try {
-                              const res = await cp.freePort(freePortTarget);
-                              if (res.sessionId) await waitForSession(res.sessionId);
-                              if (res.ok === false) {
-                                setError(res.message || `Port :${freePortTarget} still busy`);
-                              }
-                              await onReload();
-                              await refreshVerify();
-                            } catch (e) {
-                              setError(
-                                e instanceof Error
-                                  ? e.message
-                                  : `Failed to free :${freePortTarget}`,
-                              );
-                            } finally {
-                              setBusy('');
-                            }
-                          })()
-                        }
-                      >
-                        {busy === 'free-port'
-                          ? 'Freeing…'
-                          : `Free port :${freePortTarget}`}
-                      </Btn>
-                    )}
-                  </div>
-                  <p className="text-[11px] leading-relaxed text-ink-faint">
-                    {anyRunning
-                      ? 'Lab done? Stop services releases the mock. Free port also kills orphans on that port.'
-                      : freePortTarget === 3000
-                        ? 'Labs 01-05 and 07-12 share :3000. Free port if Start services hits EADDRINUSE.'
-                        : `If Start services fails with EADDRINUSE, Free port clears :${freePortTarget}.`}
-                  </p>
+                  )}
                 </div>
-              );
-            })()}
-          </Card>
-
-          {lesson.reversal && (captureReady || stepClaimed('run') || stepClaimed('run-ci') || pathComplete) && (
-            <PurpleReversal
-              scenarioId={scenarioId}
-              blockedPackage={lesson.reversal.blockedPackage}
-              polymorphic={Boolean(lesson.reversal.variant)}
-            />
-          )}
-
-          {/* CTF rule challenge lives on the Labs tab so Semgrep/Sigma is not buried in Quick reference. */}
-          <RuleChallengeCard scenarioId={scenarioId} />
+                {scenario.flociRuntime && (
+                  <FlociRunnerCard
+                    runtime={scenario.flociRuntime}
+                    busy={busy}
+                    onSeed={
+                      scenario.floci?.seed
+                        ? () =>
+                            void (async () => {
+                              setBusy('floci-seed');
+                              setError('');
+                              try {
+                                const res = await cp.floci(scenarioId, 'seed');
+                                if (res.sessionId) setSessionId(res.sessionId, { followAll: true });
+                                if (res.sessionId) await waitForSession(res.sessionId);
+                                await onReload();
+                              } catch (e) {
+                                setError(e instanceof Error ? e.message : 'Floci seed failed');
+                              } finally {
+                                setBusy('');
+                              }
+                            })()
+                        : undefined
+                    }
+                    onVerify={
+                      scenario.floci?.verify
+                        ? () =>
+                            void (async () => {
+                              setBusy('floci-verify');
+                              setError('');
+                              try {
+                                const res = await cp.floci(scenarioId, 'verify');
+                                if (res.sessionId) setSessionId(res.sessionId, { followAll: true });
+                                if (res.sessionId) await waitForSession(res.sessionId);
+                                await onReload();
+                              } catch (e) {
+                                setError(e instanceof Error ? e.message : 'Floci verify failed');
+                              } finally {
+                                setBusy('');
+                              }
+                            })()
+                        : undefined
+                    }
+                  />
+                )}
+              </div>
+            )}
+          </div>
         </div>
-      </div>
-
-      {lesson.diffWorkbench &&
-        (!lesson.diffWorkbench.afterStep ||
-          stepClaimed(lesson.diffWorkbench.afterStep) ||
-          activeStep?.id === lesson.diffWorkbench.afterStep) && (
-          <DiffWorkbench scenarioId={scenarioId} config={lesson.diffWorkbench} />
-        )}
-      </div>
       )}
 
-      {section === 'reference' && (
-        <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2">
+      {beat === 'catch' && (
+        <div className="space-y-4">
+          {role === 'red' && (
+            <Alert variant="info">This beat is the evidence. Switch to Blue when you want to write the detection.</Alert>
+          )}
+          {role === 'purple' && reversalReady && lesson.reversal && !showEvidence ? (
+            <div className="space-y-4">
+              <PurpleReversal
+                scenarioId={scenarioId}
+                blockedPackage={lesson.reversal.blockedPackage}
+                polymorphic={Boolean(lesson.reversal.variant)}
+              />
+              <Btn variant="ghost" onClick={() => setShowEvidence(true)}>
+                Show the beacon and the rule
+              </Btn>
+            </div>
+          ) : (
+            <div className={`grid grid-cols-1 items-start gap-4 ${role === 'red' ? '' : 'lg:grid-cols-2'}`}>
+              <div className="space-y-4 min-w-0">
+                <CaptureTimeline captures={captures} />
+                {captureReady && <BreachPanel captures={captures} />}
+              </div>
+              {role !== 'red' && (
+                <div className="min-w-0">
+                  {captureReady ? (
+                    <RuleChallengeCard scenarioId={scenarioId} layout="bench" />
+                  ) : (
+                    <Card title="Write the detection" subtitle="It opens once a beacon lands">
+                      <p className="text-sm leading-relaxed text-ink-secondary">
+                        Run the install first. The rule editor uses the capture you just made, so there is something real to match.
+                      </p>
+                      <div className="mt-4">
+                        <Btn variant="secondary" onClick={() => setBeat('run')}>
+                          Back to Run
+                        </Btn>
+                      </div>
+                    </Card>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
+      {referenceOpen && (
+        <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
           <div className="space-y-4 min-w-0">
-            {lesson.drill && <DrillCard drill={lesson.drill} scenarioId={scenarioId} />}
             {lesson.mitigation && lesson.mitigation.length > 0 && (
               <Card title="Mitigation" subtitle="Full runbook in DETECT.md">
                 <ul className="space-y-2 text-sm text-ink-secondary">
                   {lesson.mitigation.map((m) => (
-                    <li key={m} className="flex gap-2">
-                      <span className="text-ink-faint">·</span>
-                      <span>{m}</span>
-                    </li>
+                    <li key={m}>{m}</li>
                   ))}
                 </ul>
               </Card>
@@ -960,26 +952,12 @@ export function ScenarioLessonRunner({
           </div>
           <div className="space-y-4 min-w-0">
             {(lesson.caseStudy || lesson.incidents.length > 0) && (
-              <Card
-                title="Real-world case"
-                subtitle={
-                  lesson.incidents.length > 0
-                    ? 'Where this showed up in the wild, plus named incidents'
-                    : 'Where this pattern showed up in the wild'
-                }
-              >
-                {lesson.caseStudy && (
-                  <p className="text-sm leading-relaxed text-ink-secondary">{lesson.caseStudy}</p>
-                )}
+              <Card title="Real-world case" subtitle="Where this pattern showed up">
+                {lesson.caseStudy && <p className="text-sm leading-relaxed text-ink-secondary">{lesson.caseStudy}</p>}
                 {lesson.incidents.length > 0 && (
-                  <ul
-                    className={`flex flex-wrap gap-2 ${lesson.caseStudy ? 'mt-4 border-t border-line pt-4' : ''}`}
-                  >
+                  <ul className={`flex flex-wrap gap-2 ${lesson.caseStudy ? 'mt-4 border-t border-line pt-4' : ''}`}>
                     {lesson.incidents.map((inc) => (
-                      <li
-                        key={inc}
-                        className="rounded-lg border border-line bg-canvas-hover/50 px-2.5 py-1 text-xs text-ink-secondary"
-                      >
+                      <li key={inc} className="rounded-lg border border-line bg-canvas-hover/50 px-2.5 py-1 text-xs text-ink-secondary">
                         {inc}
                       </li>
                     ))}

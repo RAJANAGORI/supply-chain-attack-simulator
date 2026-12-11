@@ -257,6 +257,7 @@ export function LabsWorkspace({ children }: { children: ReactNode }) {
         aria-label="Live lab output"
       >
         <div
+          data-tour="dock"
           className={`flex shrink-0 items-center justify-between gap-2 border-b border-line px-3 sm:px-4 ${
             useVertical && collapsed ? 'h-full flex-col py-3' : 'h-11'
           }`}
