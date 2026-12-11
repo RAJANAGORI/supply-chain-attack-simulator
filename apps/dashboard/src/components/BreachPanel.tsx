@@ -97,30 +97,26 @@ export function BreachPanel({ captures, onNodeSelect }: BreachPanelProps) {
         )}
 
         {/* Timeline hint */}
-        <div className="mt-4 rounded-lg border border-line/50 bg-canvas-hover/30 px-3 py-2">
-          <p className="font-mono text-[10px] uppercase tracking-widest text-white/30">
-            event timeline (from captures)
-          </p>
-          {(() => {
-            const combined: Record<string, unknown> = {};
-            for (const v of Object.values(captures)) {
-              if (typeof v === 'object' && v !== null) Object.assign(combined, v);
-            }
-            const timeline = reconstructTimeline(combined, 'combined');
-            if (timeline.length === 0) return null;
-            return (
+        {(() => {
+          const timeline = reconstructTimeline(captures, 'this lab');
+          if (timeline.length === 0) return null;
+          return (
+            <div className="mt-4 rounded-lg border border-white/10 bg-black/20 px-3 py-2">
+              <p className="font-mono text-[10px] uppercase tracking-widest text-white/40">
+                event timeline (from captures)
+              </p>
               <ul className="mt-2 space-y-1">
                 {timeline.slice(0, 6).map((ev, i) => (
                   <li key={i} className="flex items-start gap-2 text-[11px]">
-                    <span className={`mt-0.5 h-1.5 w-1.5 rounded-full shrink-0 ${SEVERITY_DOT[ev.severity]}`} />
-                    <span className="text-[11px] text-white/50">{ev.what}</span>
-                    <span className="ml-auto text-[10px] text-white/30">{ev.source}</span>
+                    <span className={`mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full ${SEVERITY_DOT[ev.severity]}`} />
+                    <span className="text-[11px] text-white/70">{ev.what}</span>
+                    <span className="ml-auto shrink-0 text-[10px] text-white/40">{ev.source}</span>
                   </li>
                 ))}
               </ul>
-            );
-          })()}
-        </div>
+            </div>
+          );
+        })()}
       </div>
 
       <p className="border-t border-white/10 px-4 py-2 font-mono text-[10px] leading-relaxed text-white/30">

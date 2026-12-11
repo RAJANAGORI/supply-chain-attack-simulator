@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 
 export interface CaptureRow {
   id: string;
@@ -9,6 +9,8 @@ export interface CaptureRow {
   destination: string;
   when: string;
   fields: Array<[string, string]>;
+  /** Pretty JSON of the object that actually left the machine. */
+  body: string;
 }
 
 function asRecord(v: unknown): Record<string, unknown> | null {
@@ -40,7 +42,7 @@ function fieldsOf(entry: Record<string, unknown>): Array<[string, string]> {
   const out: Array<[string, string]> = [];
   const root = payloadOf(entry) ?? entry;
   const push = (key: string, value: unknown) => {
-    if (out.length >= 8 || SKIP_FIELDS.has(key.split('.').pop() ?? key)) return;
+    if (out.length >= 20 || SKIP_FIELDS.has(key.split('.').pop() ?? key)) return;
     if (value == null || typeof value === 'object') return;
     const shown = text(value);
     if (!shown || shown.length > 160) return;
@@ -84,6 +86,14 @@ export function captureRows(captures: Record<string, unknown>): CaptureRow[] {
           text(bag?.timestamp) ||
           text(rec?.timestamp_utc) ||
           text(rec?.timestamp);
+        const raw = bag ?? rec ?? {};
+        let body = '';
+        try {
+          body = JSON.stringify(raw, null, 2);
+        } catch {
+          body = '';
+        }
+        if (body.length > 4000) body = `${body.slice(0, 4000)}\n...`;
         rows.push({
           id: `${bucket}-${key}-${index}`,
           title,
@@ -91,6 +101,7 @@ export function captureRows(captures: Record<string, unknown>): CaptureRow[] {
           destination,
           when,
           fields: rec ? fieldsOf(rec) : [],
+          body,
         });
       });
     }
@@ -100,8 +111,6 @@ export function captureRows(captures: Record<string, unknown>): CaptureRow[] {
 
 export function CaptureTimeline({ captures }: { captures: Record<string, unknown> }) {
   const rows = useMemo(() => captureRows(captures), [captures]);
-  const [openId, setOpenId] = useState<string | null>(null);
-  const open = rows.find((r) => r.id === openId) ?? rows[0] ?? null;
 
   if (rows.length === 0) {
     return (
@@ -117,44 +126,44 @@ export function CaptureTimeline({ captures }: { captures: Record<string, unknown
   return (
     <div id="live-inspector" className="scroll-mt-4 rounded-2xl border border-line bg-canvas-surface p-5">
       <p className="text-[11px] font-semibold uppercase tracking-wider text-brand-light">Capture</p>
-      <ul className="mt-3 space-y-2">
-        {rows.map((row) => {
-          const selected = open?.id === row.id;
-          return (
-            <li key={row.id}>
-              <button
-                type="button"
-                onClick={() => setOpenId(row.id)}
-                className={`w-full rounded-xl border px-3 py-3 text-left transition ${
-                  selected ? 'border-brand/50 bg-brand/10' : 'border-line hover:bg-canvas-hover'
-                }`}
-              >
-                <span className="block font-display text-base font-semibold text-ink-primary">{row.title}</span>
-                <span className="mt-1 block text-sm text-ink-secondary">
-                  {row.source}
-                  {row.destination ? ` to ${row.destination}` : ''}
-                </span>
-                {row.when && <span className="mt-1 block font-mono text-[11px] text-ink-faint">{row.when}</span>}
-              </button>
-            </li>
-          );
-        })}
+      <ul className="mt-3 space-y-4">
+        {rows.map((row) => (
+          <li key={row.id} className="rounded-xl border border-line px-3 py-3">
+            <p className="font-display text-base font-semibold text-ink-primary">{row.title}</p>
+            <p className="mt-1 text-sm text-ink-secondary">
+              {row.source}
+              {row.destination ? ` to ${row.destination}` : ''}
+            </p>
+            {row.when && <p className="mt-1 font-mono text-[11px] text-ink-faint">{row.when}</p>}
+            <LiveInspector row={row} />
+          </li>
+        ))}
       </ul>
-      {open && open.fields.length > 0 && (
-        <div className="mt-4">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-faint">Fields you can name in a rule</p>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {open.fields.map(([key, value]) => (
-              <span
-                key={key}
-                className="rounded-md bg-canvas-hover px-2 py-1 font-mono text-[11px] text-brand-light"
-                title={value}
-              >
-                {key}
-              </span>
-            ))}
-          </div>
-        </div>
+    </div>
+  );
+}
+
+function LiveInspector({ row }: { row: CaptureRow }) {
+  return (
+    <div className="mt-2 rounded-xl border border-brand/30 bg-canvas px-3 py-3">
+      <p className="text-[11px] font-semibold uppercase tracking-wider text-brand-light">Live inspector</p>
+      <p className="mt-1 text-xs leading-relaxed text-ink-secondary">
+        This is the object that left the machine. The names on the left are what a detection rule can match.
+      </p>
+      {row.fields.length > 0 && (
+        <dl className="mt-3 space-y-1.5">
+          {row.fields.map(([key, value]) => (
+            <div key={key} className="grid grid-cols-1 gap-0.5 sm:grid-cols-[minmax(0,11rem)_1fr] sm:gap-3">
+              <dt className="font-mono text-[11px] text-brand-light">{key}</dt>
+              <dd className="break-all font-mono text-[11px] text-ink-primary">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {row.body && (
+        <pre className="mt-3 max-h-56 overflow-auto whitespace-pre-wrap rounded-lg border border-line bg-canvas-elevated p-3 font-mono text-[11px] leading-relaxed text-ink-secondary">
+          {row.body}
+        </pre>
       )}
     </div>
   );

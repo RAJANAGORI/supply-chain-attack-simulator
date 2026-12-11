@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # SCAS terminal chrome - phosphor / ops-console look for ./run.sh and friends.
 # Safe on plain TTYs: set NO_COLOR=1 or SCAS_TERM=plain to strip ANSI.
+# SCAS_TERM=still keeps the color and skips the short draw-in motion.
+# Motion also stays off when stdout is not a TTY, or when CI=true.
 #
 # Usage (from any script under scripts/):
 #   # shellcheck source=scripts/lib/scas-term.sh
@@ -76,6 +78,22 @@ _scas_term_init() {
 
 _scas_term_init
 
+# Short draw-in. No-op for pipes, CI, NO_COLOR, and SCAS_TERM=plain|still|off.
+_scas_motion_ok() {
+  case "${SCAS_TERM:-}" in
+    plain|still|off) return 1 ;;
+  esac
+  if [[ -n "${NO_COLOR:-}" || "${CI:-}" = "true" || "${CI:-}" = "1" ]]; then
+    return 1
+  fi
+  [[ -t 1 ]]
+}
+
+_scas_pause() {
+  _scas_motion_ok || return 0
+  sleep "$1"
+}
+
 # Repeat a character N times (bash 3.2 safe)
 _scas_rep() {
   local ch="$1" n="$2" out="" i=0
@@ -86,9 +104,45 @@ _scas_rep() {
   printf '%s' "$out"
 }
 
+# Draw a full-width rule. On a TTY it grows in place, then stays put.
+_scas_sweep() {
+  local width="$1" on="$2" off="$3"
+  if ! _scas_motion_ok; then
+    printf '  %s%s%s\n' "${SCAS_DIM}${SCAS_GREEN}" "$(_scas_rep "$off" "$width")" "${SCAS_R}"
+    return 0
+  fi
+  local steps=16 i=1 filled
+  if [[ "$width" -lt "$steps" ]]; then
+    steps=$width
+  fi
+  if [[ "$steps" -lt 1 ]]; then
+    steps=1
+  fi
+  while [[ $i -le $steps ]]; do
+    filled=$((width * i / steps))
+    printf '\r  %s%s%s%s%s' \
+      "${SCAS_GREEN}" "$(_scas_rep "$on" "$filled")" \
+      "${SCAS_DIM}${SCAS_GREEN}" "$(_scas_rep "$off" $((width - filled)))" \
+      "${SCAS_R}"
+    _scas_pause 0.014
+    i=$((i + 1))
+  done
+  printf '\n'
+}
+
 scas_hr() {
-  local ch="${1:--}"
-  printf '%s%s%s\n' "${SCAS_DIM}${SCAS_GREEN}" "$(_scas_rep "$ch" "$SCAS_W")" "${SCAS_R}"
+  local ch="${1:-─}"
+  if ! _scas_motion_ok; then
+    printf '%s%s%s\n' "${SCAS_DIM}${SCAS_GREEN}" "$(_scas_rep "$ch" "$SCAS_W")" "${SCAS_R}"
+    return 0
+  fi
+  local i=4
+  while [[ $i -lt $SCAS_W ]]; do
+    printf '\r%s%s%s' "${SCAS_DIM}${SCAS_GREEN}" "$(_scas_rep "$ch" "$i")" "${SCAS_R}"
+    _scas_pause 0.012
+    i=$((i + 4))
+  done
+  printf '\r%s%s%s\n' "${SCAS_DIM}${SCAS_GREEN}" "$(_scas_rep "$ch" "$SCAS_W")" "${SCAS_R}"
 }
 
 scas_banner() {
@@ -96,8 +150,11 @@ scas_banner() {
   local host_line
   host_line="$(hostname 2>/dev/null || printf 'localhost')"
   printf '\n'
-  printf '%s' "${SCAS_GREEN}${SCAS_BOLD}"
-  cat <<'EOF'
+  local line
+  while IFS= read -r line; do
+    printf '%s%s%s%s\n' "${SCAS_GREEN}${SCAS_BOLD}" "$line" "${SCAS_R}"
+    _scas_pause 0.028
+  done <<'EOF'
    ███████╗ ██████╗ █████╗ ███████╗
    ██╔════╝██╔════╝██╔══██╗██╔════╝
    ███████╗██║     ███████║███████╗
@@ -105,8 +162,8 @@ scas_banner() {
    ███████║╚██████╗██║  ██║███████║
    ╚══════╝ ╚═════╝╚═╝  ╚═╝╚══════╝
 EOF
-  printf '%s' "${SCAS_R}"
   printf '  %s%s%s\n' "${SCAS_CYAN}" "SUPPLY CHAIN ATTACK SIMULATOR" "${SCAS_R}"
+  _scas_pause 0.04
   printf '  %s%s%s\n' "${SCAS_DIM}${SCAS_LGREEN}" "// ${subtitle}" "${SCAS_R}"
   printf '  %snode %s · host %s%s\n' \
     "${SCAS_GRAY}" \
@@ -140,7 +197,7 @@ scas_stage() {
       "${SCAS_BOLD}" "${SCAS_CYAN}" "${SCAS_GREEN}" "${SCAS_CYAN}" "${SCAS_R}" \
       "${SCAS_WHITE}${SCAS_BOLD}" "$title" "${SCAS_R}"
   fi
-  printf '  %s%s%s\n' "${SCAS_DIM}${SCAS_GREEN}" "$(_scas_rep '·' $((SCAS_W - 2)))" "${SCAS_R}"
+  _scas_sweep $((SCAS_W - 2)) '━' '·'
 }
 
 scas_log() {
@@ -148,6 +205,11 @@ scas_log() {
 }
 
 scas_ok() {
+  if _scas_motion_ok; then
+    printf '  %s%s[ ·]%s %s' "${SCAS_DIM}" "${SCAS_GREEN}" "${SCAS_R}" "$*"
+    _scas_pause 0.05
+    printf '\r'
+  fi
   printf '  %s%s[OK]%s %s\n' "${SCAS_BOLD}" "${SCAS_GREEN}" "${SCAS_R}" "$*"
 }
 
@@ -200,6 +262,7 @@ _scas_panel_line() {
   fi
   printf '%s│%s%s%s%s│%s\n' \
     "${SCAS_GREEN}" "${SCAS_R}" "$colored" "$(_scas_rep ' ' "$pad")" "${SCAS_GREEN}" "${SCAS_R}"
+  _scas_pause 0.022
 }
 
 scas_panel_row() {
