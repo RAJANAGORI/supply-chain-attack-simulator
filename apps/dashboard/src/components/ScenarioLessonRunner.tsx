@@ -896,29 +896,9 @@ export function ScenarioLessonRunner({
           {role === 'red' && (
             <Alert variant="info">This beat is the evidence. Switch to Blue when you want to write the detection.</Alert>
           )}
-          <div className={`grid grid-cols-1 items-start gap-4 ${role === 'red' ? '' : 'lg:grid-cols-2'}`}>
-            <div className="space-y-4 min-w-0">
-              <CaptureTimeline captures={captures} />
-              {captureReady && <BreachPanel captures={captures} />}
-            </div>
-            {role !== 'red' && (
-              <div className="min-w-0">
-                {captureReady ? (
-                  <RuleChallengeCard scenarioId={scenarioId} layout="bench" />
-                ) : (
-                  <Card title="Write the detection" subtitle="It opens once a beacon lands">
-                    <p className="text-sm leading-relaxed text-ink-secondary">
-                      Run the install first. The rule editor uses the capture you just made, so there is something real to match.
-                    </p>
-                    <div className="mt-4">
-                      <Btn variant="secondary" onClick={() => setBeat('run')}>
-                        Back to Run
-                      </Btn>
-                    </div>
-                  </Card>
-                )}
-              </div>
-            )}
+          <div className="space-y-4">
+            <CaptureTimeline captures={captures} />
+            {captureReady && <BreachPanel captures={captures} />}
           </div>
           {role === 'purple' && reversalReady && lesson.reversal && (
             <PurpleReversal
@@ -926,6 +906,24 @@ export function ScenarioLessonRunner({
               blockedPackage={lesson.reversal.blockedPackage}
               polymorphic={Boolean(lesson.reversal.variant)}
             />
+          )}
+          {role !== 'red' && (
+            <div>
+              {captureReady ? (
+                <RuleChallengeCard scenarioId={scenarioId} layout="bench" />
+              ) : (
+                <Card title="Write the detection" subtitle="It opens once a beacon lands">
+                  <p className="text-sm leading-relaxed text-ink-secondary">
+                    Run the install first. The rule editor uses the capture you just made, so there is something real to match.
+                  </p>
+                  <div className="mt-4">
+                    <Btn variant="secondary" onClick={() => setBeat('run')}>
+                      Back to Run
+                    </Btn>
+                  </div>
+                </Card>
+              )}
+            </div>
           )}
         </div>
       )}
