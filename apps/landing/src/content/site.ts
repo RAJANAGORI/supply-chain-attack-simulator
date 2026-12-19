@@ -93,8 +93,8 @@ export const site = {
     ],
     tiles: [
       {
-        title: 'CLI-first',
-        body: 'Every lab runs from the terminal. The dashboard is optional.',
+        title: 'Command Center',
+        body: 'Learn and demo in the browser on :3100. CLI stays for scripts and CI.',
       },
       {
         title: 'Blue-team ready',
