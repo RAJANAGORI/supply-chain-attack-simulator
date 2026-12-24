@@ -10,6 +10,7 @@ Learner UI entry is [Command Center](../getting-started/COMMAND_CENTER.md). The 
 | [ARCHITECTURE.md](./ARCHITECTURE.md) | Repo layout, mock-server contract, safety gates, and data flow |
 | [OPERATIONS.md](./OPERATIONS.md) | Scripts, ports, teardown, and standard lab workflow |
 | [DETECTION_AND_OBSERVABILITY.md](./DETECTION_AND_OBSERVABILITY.md) | DETECT.md runbooks, scanners, Elasticsearch + Kibana integration |
+| [DETECTION_RULE_ANSWERS.md](./DETECTION_RULE_ANSWERS.md) | Paste-ready Sigma and Semgrep answers for the Write the detection card, one lab at a time |
 | [BEST_PRACTICES.md](./BEST_PRACTICES.md) | Defensive patterns, prevention, and secure dependency practices |
 | [TOOLING.md](./TOOLING.md) | Full `scripts/` catalog + documentation build & maintenance lifecycle (maintainers) |
 | [FAQ.md](./FAQ.md) | Troubleshooting and common questions |
