@@ -2,7 +2,7 @@
 
 Learner path: **[Command Center getting started](../getting-started/COMMAND_CENTER.md)**.
 
-This page is the maintainer / operator note for the Next.js UI (`:3100`) and the Express control plane (`:3101`). Same 30 labs as the CLI. UI for learning and demos; CLI for automation and raw scripts. README.md under each scenario stays the CLI source of truth.
+This page is the maintainer / operator note for the Next.js UI (`:3100`) and the Express control plane (`:3101`). Same 36 labs as the CLI. UI for learning and demos; CLI for automation and raw scripts. README.md under each scenario stays the CLI source of truth.
 
 ## Stack
 
@@ -93,7 +93,7 @@ curl http://127.0.0.1:3101/api/health
 ## What Command Center can do
 
 - Welcome - product pitch and safety model inside the UI (`/welcome`)
-- Labs workspace - guided storyboard for all 30 scenarios via `lesson.yaml` (Red / Blue / Purple roles, hints, verify gates, live inspector)
+- Labs workspace - guided storyboard for all 36 scenarios via `lesson.yaml` (Red / Blue / Purple roles, hints, verify gates, live inspector)
 - Spot-the-attack drill - blind review of an unlabeled diff / registry page / CI log before the storyboard labels anything (`drill` block in `lesson.yaml`)
 - Breach moment - captured exfil rendered as a consequence (blast radius, leak-site paste) in the live inspector and the briefing
 - Purple-team reversal - author a `dependency-guard.json` blocklist, then re-run the attack against it to prove the control holds (`reversal` block)

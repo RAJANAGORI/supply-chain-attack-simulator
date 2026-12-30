@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "c5e8cecc-2656-4b1b-b8de-4f75b466fe08",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/32-ci-cache-poisoning/workflow/candidate.json",
+  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/32-ci-cache-poisoning/workflow/sc32-ci-cache-poisoning-workflow.html",
+  "specification": {
+    "sha256": "ef600e1c2211aaa0892bbfa22ef9007c14e4e98d09511a965ed1060c9f6c3d77",
+    "bytes": 2905
+  },
+  "artifact": {
+    "sha256": "e76283e84ca75b1cb2d9edd27a5b096422e597105c2ca55599c451a071eca482",
+    "bytes": 863930
+  }
+}

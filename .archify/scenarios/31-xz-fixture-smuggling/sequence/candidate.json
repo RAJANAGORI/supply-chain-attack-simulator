@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Scenario 31 XZ-style fixture smuggling attack sequence",
+    "subtitle": "Git tree is clean; the release tarball adds tests/fixtures/payload.js",
+    "output": ".archify/scenarios/31-xz-fixture-smuggling/sequence/sc31-xz-fixture-smuggling-sequence.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/RAJANAGORI/supply-chain-attack-simulator.git",
+      "provider": "github",
+      "revision": "3949af992e0aba23609f374598257593b04762f7"
+    }
+  },
+  "participants": [
+    {
+      "id": "learner",
+      "type": "external",
+      "label": "Learner",
+      "sublabel": "lab UI",
+      "sources": [
+        {
+          "path": "apps/control-plane/src/registry/scenarios.ts",
+          "line": 67,
+          "end_line": 70,
+          "label": "HEAD stand-in: scenario registry"
+        }
+      ]
+    },
+    {
+      "id": "victim",
+      "type": "backend",
+      "label": "victim-app",
+      "sublabel": "lab runner",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/victim-app/index.js",
+          "line": 12,
+          "end_line": 12,
+          "label": "HEAD stand-in: victim entry"
+        }
+      ]
+    },
+    {
+      "id": "payload",
+      "type": "security",
+      "label": "payload",
+      "sublabel": "gated path",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/templates/malicious-package-template.js",
+          "line": 96,
+          "end_line": 100,
+          "label": "HEAD stand-in: payload gate"
+        }
+      ]
+    },
+    {
+      "id": "collector",
+      "type": "backend",
+      "label": "Mock server",
+      "sublabel": ":3031",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/infrastructure/mock-server.js",
+          "line": 19,
+          "end_line": 25,
+          "label": "HEAD stand-in: POST /collect"
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": 155,
+      "to": 230,
+      "label": "Start"
+    },
+    {
+      "from": 240,
+      "to": 360,
+      "label": "Attack"
+    },
+    {
+      "from": 380,
+      "to": 500,
+      "label": "Cover"
+    }
+  ],
+  "messages": [
+    {
+      "id": "start",
+      "from": "learner",
+      "to": "victim",
+      "y": 180,
+      "label": "npm start",
+      "variant": "emphasis",
+      "note": "TESTBENCH_MODE=enabled"
+    },
+    {
+      "id": "load",
+      "from": "victim",
+      "to": "payload",
+      "y": 250,
+      "label": "list git vs release files",
+      "variant": "emphasis"
+    },
+    {
+      "id": "step",
+      "from": "payload",
+      "to": "collector",
+      "y": 310,
+      "label": "make runs tests/fixtures/payload.js",
+      "variant": "default"
+    },
+    {
+      "id": "beacon",
+      "from": "payload",
+      "to": "collector",
+      "y": 345,
+      "label": "POST /collect",
+      "variant": "security"
+    },
+    {
+      "id": "cover",
+      "from": "victim",
+      "to": "learner",
+      "y": 430,
+      "label": "cover output; inspect captures",
+      "variant": "return"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "victim",
+      "from": 180,
+      "to": 490,
+      "type": "backend"
+    },
+    {
+      "participant": "payload",
+      "from": 260,
+      "to": 400,
+      "type": "security"
+    },
+    {
+      "participant": "collector",
+      "from": 330,
+      "to": 380,
+      "type": "backend"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Tarball is the input",
+      "items": [
+        "Git Makefile looks ordinary",
+        "Release adds tests/fixtures/payload.js",
+        "make runs the extra fixture"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "What to compare",
+      "items": [
+        "Diff extracted files against Git",
+        "Fail CI on extras",
+        "Do not trust the clone alone"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Safety",
+      "items": [
+        "Beacon waits for TESTBENCH_MODE=enabled",
+        "Mock binds 127.0.0.1:3031",
+        "No real release host"
+      ]
+    }
+  ]
+}

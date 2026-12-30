@@ -70,4 +70,4 @@ setTimeout(() => {
     console.log('    node detection-tools/action-compromise-detector.js victim-app');
     console.log('='.repeat(60));
     console.log('');
-}, 400);
+}, 800);

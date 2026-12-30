@@ -1,4 +1,4 @@
-# Scenario catalog (01-30)
+# Scenario catalog (01-36)
 
 Complete index of every lab. Jump to runtime instructions, blue-team runbooks, learner walkthroughs, and instructor modules from one table.
 
@@ -36,12 +36,18 @@ How to run any row: In Command Center open Labs → lab NN. On the CLI follow th
 | 28 | [Go module confusion](../../scenarios/28-go-module-confusion/) | Advanced | 3028 | `POST /collect` | [README](../../scenarios/28-go-module-confusion/README.md) · [DETECT](../../scenarios/28-go-module-confusion/DETECT.md) · [Zero-to-Hero](./zero-to-hero/ZERO_TO_HERO_SCENARIO_28.md) · [Quick Ref](./quick-reference/QUICK_REFERENCE_SCENARIO_28.md) · [Module](../modules/MODULE_INSTANCE_SCENARIO_28.md) |
 | 29 | [Unsafe ML model artifact](../../scenarios/29-unsafe-ml-artifact/) | Advanced | 3029 | `POST /collect` | [README](../../scenarios/29-unsafe-ml-artifact/README.md) · [DETECT](../../scenarios/29-unsafe-ml-artifact/DETECT.md) · [Zero-to-Hero](./zero-to-hero/ZERO_TO_HERO_SCENARIO_29.md) · [Quick Ref](./quick-reference/QUICK_REFERENCE_SCENARIO_29.md) · [Module](../modules/MODULE_INSTANCE_SCENARIO_29.md) |
 | 30 | [Forged Git history](../../scenarios/30-forged-git-history/) | Advanced | 3030 | `POST /collect` | [README](../../scenarios/30-forged-git-history/README.md) · [DETECT](../../scenarios/30-forged-git-history/DETECT.md) · [Zero-to-Hero](./zero-to-hero/ZERO_TO_HERO_SCENARIO_30.md) · [Quick Ref](./quick-reference/QUICK_REFERENCE_SCENARIO_30.md) · [Module](../modules/MODULE_INSTANCE_SCENARIO_30.md) |
+| 31 | [XZ-style fixture smuggling](../../scenarios/31-xz-fixture-smuggling/) | Advanced | 3031 | `POST /collect` | [README](../../scenarios/31-xz-fixture-smuggling/README.md) · [DETECT](../../scenarios/31-xz-fixture-smuggling/DETECT.md) · [Zero-to-Hero](./zero-to-hero/ZERO_TO_HERO_SCENARIO_31.md) · [Quick Ref](./quick-reference/QUICK_REFERENCE_SCENARIO_31.md) · [Module](../modules/MODULE_INSTANCE_SCENARIO_31.md) |
+| 32 | [CI cache poisoning](../../scenarios/32-ci-cache-poisoning/) | Advanced | 3032 | `POST /collect` | [README](../../scenarios/32-ci-cache-poisoning/README.md) · [DETECT](../../scenarios/32-ci-cache-poisoning/DETECT.md) · [Zero-to-Hero](./zero-to-hero/ZERO_TO_HERO_SCENARIO_32.md) · [Quick Ref](./quick-reference/QUICK_REFERENCE_SCENARIO_32.md) · [Module](../modules/MODULE_INSTANCE_SCENARIO_32.md) |
+| 33 | [Terraform module and provider takeover](../../scenarios/33-terraform-module-takeover/) | Advanced | 3033 | `POST /collect` | [README](../../scenarios/33-terraform-module-takeover/README.md) · [DETECT](../../scenarios/33-terraform-module-takeover/DETECT.md) · [Zero-to-Hero](./zero-to-hero/ZERO_TO_HERO_SCENARIO_33.md) · [Quick Ref](./quick-reference/QUICK_REFERENCE_SCENARIO_33.md) · [Module](../modules/MODULE_INSTANCE_SCENARIO_33.md) |
+| 34 | [Rust build.rs and source replacement](../../scenarios/34-rust-build-script/) | Advanced | 3034 | `POST /collect` | [README](../../scenarios/34-rust-build-script/README.md) · [DETECT](../../scenarios/34-rust-build-script/DETECT.md) · [Zero-to-Hero](./zero-to-hero/ZERO_TO_HERO_SCENARIO_34.md) · [Quick Ref](./quick-reference/QUICK_REFERENCE_SCENARIO_34.md) · [Module](../modules/MODULE_INSTANCE_SCENARIO_34.md) |
+| 35 | [Maven and Gradle repository confusion](../../scenarios/35-maven-repo-confusion/) | Advanced | 3035 | `POST /collect` | [README](../../scenarios/35-maven-repo-confusion/README.md) · [DETECT](../../scenarios/35-maven-repo-confusion/DETECT.md) · [Zero-to-Hero](./zero-to-hero/ZERO_TO_HERO_SCENARIO_35.md) · [Quick Ref](./quick-reference/QUICK_REFERENCE_SCENARIO_35.md) · [Module](../modules/MODULE_INSTANCE_SCENARIO_35.md) |
+| 36 | [GitLab remote include](../../scenarios/36-gitlab-remote-include/) | Advanced | 3036 | `POST /collect` | [README](../../scenarios/36-gitlab-remote-include/README.md) · [DETECT](../../scenarios/36-gitlab-remote-include/DETECT.md) · [Zero-to-Hero](./zero-to-hero/ZERO_TO_HERO_SCENARIO_36.md) · [Quick Ref](./quick-reference/QUICK_REFERENCE_SCENARIO_36.md) · [Module](../modules/MODULE_INSTANCE_SCENARIO_36.md) |
 
 ## Special infrastructure notes
 
 ### Optional Floci cloud track
 
-All **30** scenarios support optional dual-write to Floci S3 (`source .floci.env`). Extended AWS primitives on **05, 06, 11, 14, 17, 19, 23**. Hub: [FLOCI_INTEGRATION.md](../guides/FLOCI_INTEGRATION.md) · per-scenario `FLOCI.md`.
+All **36** scenarios support optional dual-write to Floci S3 (`source .floci.env`). Extended AWS primitives on **05, 06, 11, 14, 17, 19, 23**. Hub: [FLOCI_INTEGRATION.md](../guides/FLOCI_INTEGRATION.md) · per-scenario `FLOCI.md`.
 
 | Scenario | Extra listeners | Notes |
 |----------|-----------------|-------|

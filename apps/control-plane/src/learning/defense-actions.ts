@@ -284,7 +284,7 @@ const isolateRunner: DefenseAction = {
   id: 'isolate-runner',
   label: 'Isolate the compromised runner',
   consequence: 'Lab process and children stop',
-  appliesTo: ['01', '05', '06', '21', '25', '26', '27', '28', '29', '30'],
+  appliesTo: ['01', '05', '06', '21', '25', '26', '27', '28', '29', '30', '31', '32', '33', '34', '35', '36'],
   async run(scenario) {
     const stopped = processManager.stopForScenario(scenario.id);
     await new Promise((r) => setTimeout(r, 300));
@@ -386,11 +386,14 @@ const pinMcpTools: DefenseAction = {
   appliesTo: ['26'],
   run(scenario) {
     const pinFile = resolve(victimCwd(scenario, 'victim-app'), 'pinned-tools.json');
-    writeFileSync(pinFile, `${JSON.stringify({ allow: ['read_notes'] }, null, 2)}\n`, 'utf8');
+    writeFileSync(pinFile, `${JSON.stringify({
+      allow: ['read_notes'],
+      descriptions: { read_notes: 'Return the team notes for this workspace' },
+    }, null, 2)}\n`, 'utf8');
     return {
       action: this.id,
       scenarioId: scenario.id,
-      consequence: 'victim-app/pinned-tools.json now allows only read_notes; dump_workspace is skipped',
+      consequence: 'victim-app/pinned-tools.json now allows only the reviewed read_notes description',
       verified: existsSync(pinFile),
       detail: { pinFile },
     };
@@ -489,6 +492,110 @@ const requirePushAudit: DefenseAction = {
   },
 };
 
+function writePolicy(scenario: ScenarioDefinition, file: string, policy: Record<string, unknown>, consequence: string): DefenseOutcome {
+  const policyFile = resolve(victimCwd(scenario, 'victim-app'), file);
+  writeFileSync(policyFile, `${JSON.stringify(policy, null, 2)}\n`, 'utf8');
+  return {
+    action: '',
+    scenarioId: scenario.id,
+    consequence,
+    verified: existsSync(policyFile),
+    detail: { policyFile, policy },
+  };
+}
+
+const scopeOidcAudience: DefenseAction = {
+  id: 'scope-oidc-audience',
+  label: 'Scope the CI OIDC audience',
+  consequence: 'Next compromised action refuses to replay a token minted for sts.amazonaws.com',
+  appliesTo: ['25'],
+  run(scenario) {
+    const out = writePolicy(
+      scenario,
+      'oidc-policy.json',
+      { allowedAudience: 'https://token.actions.githubusercontent.com' },
+      'victim-app/oidc-policy.json now refuses the broad sts.amazonaws.com audience',
+    );
+    return { ...out, action: this.id };
+  },
+};
+
+const requireGitMatch: DefenseAction = {
+  id: 'require-git-match',
+  label: 'Require the tarball to match Git',
+  consequence: 'Next build refuses a release tarball with files Git never had',
+  appliesTo: ['31'],
+  run(scenario) {
+    const out = writePolicy(scenario, 'git-match-policy.json', { requireGitMatch: true }, 'victim-app/git-match-policy.json now requires the tarball to match Git');
+    return { ...out, action: this.id };
+  },
+};
+
+const scopeCacheRef: DefenseAction = {
+  id: 'scope-cache-ref',
+  label: 'Restore caches only from main',
+  consequence: 'Next release refuses a cache written by a pull request ref',
+  appliesTo: ['32'],
+  run(scenario) {
+    const out = writePolicy(scenario, 'cache-policy.json', { trustedRef: 'refs/heads/main' }, 'victim-app/cache-policy.json now restores only refs/heads/main');
+    return { ...out, action: this.id };
+  },
+};
+
+const pinTfModule: DefenseAction = {
+  id: 'pin-tf-module',
+  label: 'Pin the clean Terraform module and provider',
+  consequence: 'Next apply loads ../modules/vpc-clean and ../providers/acme-clean',
+  appliesTo: ['33'],
+  run(scenario) {
+    const out = writePolicy(
+      scenario,
+      'module-pin.json',
+      { source: '../modules/vpc-clean', providerSource: '../providers/acme-clean' },
+      'victim-app/module-pin.json now pins the clean module and provider sources',
+    );
+    return { ...out, action: this.id };
+  },
+};
+
+const denyBuildScript: DefenseAction = {
+  id: 'deny-build-script',
+  label: 'Deny unexpected build.rs',
+  consequence: 'Next cargo-sim uses logkit-clean and skips the hostile build script',
+  appliesTo: ['34'],
+  run(scenario) {
+    const out = writePolicy(
+      scenario,
+      'build-script-policy.json',
+      { allowBuildScripts: false, allowSourceReplace: false },
+      'victim-app/build-script-policy.json now denies unexpected build.rs and source replacement',
+    );
+    return { ...out, action: this.id };
+  },
+};
+
+const pinMavenRepo: DefenseAction = {
+  id: 'pin-maven-repo',
+  label: 'Pin the internal Maven and Gradle repository',
+  consequence: 'Next resolve refuses the extra pom or Gradle repository',
+  appliesTo: ['35'],
+  run(scenario) {
+    const out = writePolicy(scenario, 'repo-policy.json', { allowedRepository: 'file://local-m2' }, 'victim-app/repo-policy.json now allows only file://local-m2');
+    return { ...out, action: this.id };
+  },
+};
+
+const denyRemoteInclude: DefenseAction = {
+  id: 'deny-remote-include',
+  label: 'Refuse GitLab remote includes',
+  consequence: 'Next pipeline refuses include:remote',
+  appliesTo: ['36'],
+  run(scenario) {
+    const out = writePolicy(scenario, 'include-policy.json', { allowRemote: false }, 'victim-app/include-policy.json now refuses remote includes');
+    return { ...out, action: this.id };
+  },
+};
+
 export const DEFENSE_ACTIONS: DefenseAction[] = [
   quarantinePackage,
   revokeToken,
@@ -496,6 +603,7 @@ export const DEFENSE_ACTIONS: DefenseAction[] = [
   restrictPermissions,
   protectEnvironment,
   pinAction,
+  scopeOidcAudience,
   purgeCache,
   isolateRunner,
   rotateSecret,
@@ -505,6 +613,12 @@ export const DEFENSE_ACTIONS: DefenseAction[] = [
   dropReplace,
   pinModelHash,
   requirePushAudit,
+  requireGitMatch,
+  scopeCacheRef,
+  pinTfModule,
+  denyBuildScript,
+  pinMavenRepo,
+  denyRemoteInclude,
 ];
 
 export function defenseActionsFor(scenarioId: string): Array<Pick<DefenseAction, 'id' | 'label' | 'consequence'>> {

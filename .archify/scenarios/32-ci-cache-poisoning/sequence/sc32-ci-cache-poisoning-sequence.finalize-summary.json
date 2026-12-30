@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "sequence",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/32-ci-cache-poisoning/sequence/candidate.json",
+    "sha256": "bfd874b898de3a49e14e0528cbbb94c7d8b3f32f4b42b66faa5a08fb4eb0df0b",
+    "bytes": 4057
+  },
+  "artifact": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/32-ci-cache-poisoning/sequence/sc32-ci-cache-poisoning-sequence.html",
+    "sha256": "675a0f76af6b5c21de9ce9437ddd3da5a4b1afdfb5c6b80e095db81f2a0aa55b",
+    "bytes": 848875
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/32-ci-cache-poisoning/sequence/sc32-ci-cache-poisoning-sequence.finalize.json",
+    "summaryReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/32-ci-cache-poisoning/sequence/sc32-ci-cache-poisoning-sequence.finalize-summary.json",
+    "browserCheckReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/32-ci-cache-poisoning/sequence/sc32-ci-cache-poisoning-sequence.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "3949af992e0aba23609f374598257593b04762f7",
+    "count": 4
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.5.0",
+    "availableVersion": "3.5.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-30T15:18:00.019Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2716,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Scenario 34 Rust build.rs takeover calls",
+    "subtitle": "cargo-sim runs build.rs before the crate prints ready.",
+    "output": ".archify/scenarios/34-rust-build-script/workflow/sc34-rust-build-script-workflow.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/RAJANAGORI/supply-chain-attack-simulator.git",
+      "provider": "github",
+      "revision": "3949af992e0aba23609f374598257593b04762f7"
+    }
+  },
+  "lanes": [
+    {
+      "id": "app",
+      "label": "victim index.js"
+    },
+    {
+      "id": "pkg",
+      "label": "logkit-malicious"
+    },
+    {
+      "id": "net",
+      "label": "localhost"
+    },
+    {
+      "id": "stop",
+      "label": "early return",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "run",
+    "build",
+    "http"
+  ],
+  "nodes": [
+    {
+      "id": "run",
+      "lane": "app",
+      "col": 0,
+      "type": "frontend",
+      "label": "run",
+      "sublabel": "reads crate path",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/victim-app/index.js",
+          "line": 12,
+          "label": "HEAD stand-in until committed"
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "lane": "pkg",
+      "col": 1,
+      "type": "security",
+      "label": "build.rs",
+      "sublabel": "runs before main",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/victim-app/index.js",
+          "line": 12,
+          "label": "HEAD stand-in until committed"
+        }
+      ]
+    },
+    {
+      "id": "http",
+      "lane": "net",
+      "col": 2,
+      "type": "backend",
+      "label": "http.request",
+      "sublabel": "POST /collect :3034",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/victim-app/index.js",
+          "line": 12,
+          "label": "HEAD stand-in until committed"
+        }
+      ]
+    },
+    {
+      "id": "ret",
+      "lane": "stop",
+      "col": 1,
+      "type": "external",
+      "label": "SAFE MODE",
+      "sublabel": "skips build.rs",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/victim-app/index.js",
+          "line": 12,
+          "label": "HEAD stand-in until committed"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "run",
+      "to": "build",
+      "label": "calls"
+    },
+    {
+      "from": "build",
+      "to": "http",
+      "variant": "security"
+    },
+    {
+      "from": "build",
+      "to": "ret",
+      "variant": "dashed",
+      "role": "error"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Who calls whom",
+      "items": [
+        "index.js reads the crate path from Cargo.toml.",
+        "The naive path runs logkit-malicious/build.rs.",
+        "TESTBENCH_MODE off skips the beacon."
+      ]
+    }
+  ]
+}

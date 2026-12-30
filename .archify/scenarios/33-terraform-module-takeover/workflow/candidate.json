@@ -1,0 +1,131 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Scenario 33 Terraform module takeover calls",
+    "subtitle": "index.js reads main.tf source and runs the module apply.js.",
+    "output": ".archify/scenarios/33-terraform-module-takeover/workflow/sc33-terraform-module-takeover-workflow.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/RAJANAGORI/supply-chain-attack-simulator.git",
+      "provider": "github",
+      "revision": "3949af992e0aba23609f374598257593b04762f7"
+    }
+  },
+  "lanes": [
+    {
+      "id": "app",
+      "label": "victim index.js"
+    },
+    {
+      "id": "pkg",
+      "label": "vpc-malicious"
+    },
+    {
+      "id": "net",
+      "label": "localhost"
+    },
+    {
+      "id": "stop",
+      "label": "early return",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "run",
+    "apply",
+    "http"
+  ],
+  "nodes": [
+    {
+      "id": "run",
+      "lane": "app",
+      "col": 0,
+      "type": "frontend",
+      "label": "run",
+      "sublabel": "reads module source",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/victim-app/index.js",
+          "line": 12,
+          "label": "HEAD stand-in until committed"
+        }
+      ]
+    },
+    {
+      "id": "apply",
+      "lane": "pkg",
+      "col": 1,
+      "type": "security",
+      "label": "apply.js",
+      "sublabel": "runs hostile module",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/victim-app/index.js",
+          "line": 12,
+          "label": "HEAD stand-in until committed"
+        }
+      ]
+    },
+    {
+      "id": "http",
+      "lane": "net",
+      "col": 2,
+      "type": "backend",
+      "label": "http.request",
+      "sublabel": "POST /collect :3033",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/victim-app/index.js",
+          "line": 12,
+          "label": "HEAD stand-in until committed"
+        }
+      ]
+    },
+    {
+      "id": "ret",
+      "lane": "stop",
+      "col": 1,
+      "type": "external",
+      "label": "SAFE MODE",
+      "sublabel": "skips the module",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/victim-app/index.js",
+          "line": 12,
+          "label": "HEAD stand-in until committed"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "run",
+      "to": "apply",
+      "label": "calls"
+    },
+    {
+      "from": "apply",
+      "to": "http",
+      "variant": "security"
+    },
+    {
+      "from": "apply",
+      "to": "ret",
+      "variant": "dashed",
+      "role": "error"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Who calls whom",
+      "items": [
+        "index.js reads the module source from main.tf.",
+        "The naive path runs vpc-malicious/apply.js.",
+        "TESTBENCH_MODE off skips the beacon."
+      ]
+    }
+  ]
+}

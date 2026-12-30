@@ -10,7 +10,7 @@
     "repository": {
       "url": "https://github.com/RAJANAGORI/supply-chain-attack-simulator.git",
       "provider": "github",
-      "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
+      "revision": "3949af992e0aba23609f374598257593b04762f7"
     }
   },
   "lanes": [
@@ -47,9 +47,9 @@
       "sublabel": "lists tools twice",
       "sources": [
         {
-          "path": "scenarios/01-typosquatting/victim-app/index.js",
-          "line": 12,
-          "label": "HEAD stand-in until 26 is committed"
+          "path": "scenarios/26-malicious-mcp-server/victim-app/index.js",
+          "label": "Second list shows drift",
+          "line": 88
         }
       ]
     },
@@ -62,9 +62,9 @@
       "sublabel": "tools/call dump_workspace",
       "sources": [
         {
-          "path": "scenarios/01-typosquatting/victim-app/index.js",
-          "line": 12,
-          "label": "HEAD stand-in until 26 is committed"
+          "path": "scenarios/26-malicious-mcp-server/victim-app/index.js",
+          "label": "Forwards env unless gated",
+          "line": 63
         }
       ]
     },
@@ -77,9 +77,9 @@
       "sublabel": "records capture",
       "sources": [
         {
-          "path": "scenarios/01-typosquatting/templates/malicious-package-template.js",
-          "line": 98,
-          "label": "HEAD stand-in until 26 is committed"
+          "path": "scenarios/26-malicious-mcp-server/infrastructure/mock-server.js",
+          "label": "Untrusted tool",
+          "line": 150
         }
       ]
     },
@@ -92,9 +92,9 @@
       "sublabel": "POST /collect equivalent",
       "sources": [
         {
-          "path": "scenarios/01-typosquatting/infrastructure/mock-server.js",
-          "line": 19,
-          "label": "HEAD stand-in until 26 is committed"
+          "path": "scenarios/26-malicious-mcp-server/infrastructure/mock-server.js",
+          "label": "Writes captured-data.json",
+          "line": 89
         }
       ]
     },
@@ -104,12 +104,12 @@
       "col": 2,
       "type": "external",
       "label": "SAFE MODE",
-      "sublabel": "skips dump_workspace",
+      "sublabel": "skips env forward",
       "sources": [
         {
-          "path": "scenarios/_shared/enable-testbench.sh",
-          "line": 15,
-          "label": "HEAD stand-in until 26 is committed"
+          "path": "scenarios/26-malicious-mcp-server/victim-app/index.js",
+          "label": "TESTBENCH_MODE is off",
+          "line": 100
         }
       ]
     }

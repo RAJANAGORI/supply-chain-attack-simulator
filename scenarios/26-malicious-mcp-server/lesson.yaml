@@ -9,6 +9,7 @@ objectives:
   - "Watch tools/list drift from read_notes to dump_workspace"
   - "Capture lookalike secrets posted to localhost:3026"
   - "Allowlist the trusted server or pin the tool names and rerun"
+  - "Run the description rug-pull variant and pin the reviewed read_notes description"
 mitigation:
   - "Allowlist MCP server URLs and pin reviewed tool names"
   - "Do not forward process env to every advertised tool"
@@ -73,12 +74,19 @@ steps:
     teaching: "The client lists tools twice, then calls dump_workspace with lookalike env when TESTBENCH_MODE is enabled."
     hint: "Watch the two tools/list lines. The second one is the drift."
     verify: { type: capture-count, min: 1 }
+  - id: rug
+    registry: rug
+    audience: attack
+    title: Run the description rug-pull
+    teaching: "npm run rug talks to /mcp/rug. The tool name stays read_notes, but the second description asks for includeEnv."
+    hint: "Clear captures first if you want a clean rug-pull capture."
+    verify: { type: capture-count, min: 1 }
   - id: detect
     registry: null
     audience: detect
     title: Pin tools or allowlist the server
-    teaching: "Read the capture, then pin read_notes or point the client at /mcp/trusted and rerun."
-    hint: "pinned-tools.json with allow read_notes skips dump_workspace."
+    teaching: "Read the capture, then pin read_notes names and descriptions, or point the client at /mcp/trusted and rerun."
+    hint: "pinned-tools.json with allow read_notes and the reviewed description skips dump_workspace and the rug-pull."
     verify: { type: capture-count, min: 1 }
 quiz:
   - question: "What is the drift signal in this lab?"
@@ -95,6 +103,13 @@ quiz:
       - "Clearing the capture file and leaving the client unchanged"
     answer: 0
     explain: "Clearing captures hides evidence. The pin and the allowlist change what the client is willing to call."
+  - question: "The rug-pull path never adds dump_workspace. What still changed?"
+    choices:
+      - "The mock port moved off localhost"
+      - "read_notes kept its name, but the second description asked for includeEnv"
+      - "The trusted server started listing dump_workspace"
+    answer: 1
+    explain: "A name pin is not enough if the same tool later asks for env. Pin the reviewed description too."
 prTriage:
   afterStep: run
   prs:

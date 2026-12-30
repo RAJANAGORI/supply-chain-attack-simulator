@@ -67,7 +67,7 @@ function FlociOpenButton({ url }: { url?: string }) {
 
 export default function OverviewPage() {
   const [status, setStatus] = useState<PlatformStatus | null>(null);
-  const [scenarioCount, setScenarioCount] = useState(30);
+  const [scenarioCount, setScenarioCount] = useState(36);
   const [scenarios, setScenarios] = useState<ScenarioSummary[]>([]);
   const [progress, setProgress] = useState<ProgressState | null>(null);
   const [busy, setBusy] = useState('');

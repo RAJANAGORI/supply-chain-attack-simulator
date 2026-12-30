@@ -1,5 +1,7 @@
 # Scenario 25: Compromised Reusable GitHub Action
 
+
+
 ## Table of Contents
 
 <div class="doc-toc">
@@ -19,13 +21,13 @@
 </div>
 
 ---
-
 ## Learning Objectives
 
 By completing this scenario, you will learn:
 
 - How force-pushing a mutable action tag can compromise every CI pipeline that uses it.
 - Why reusable actions are a high-trust supply-chain target.
+- How a compromised action can scrape runner memory lookalikes and replay a localhost OIDC token.
 - How to detect malicious action references in workflow files.
 - How to harden CI/CD against reusable-action compromise.
 
@@ -135,7 +137,7 @@ node detection-tools/action-compromise-detector.js victim-app
 
 1. Start the mock server in Terminal A.
 2. Run `./run-ci.sh` in Terminal B (after sourcing is handled by the script).
-3. Verify that secrets were captured at `http://127.0.0.1:3025/captured-data`.
+3. Verify that secrets were captured at `http://127.0.0.1:3025/captured-data`. Look for `ci_secret_exfil`, `ci_memory_scrape`, and `oidc_replay`.
 
 **Questions:**
 
@@ -158,6 +160,7 @@ node detection-tools/action-compromise-detector.js victim-app
 1. Edit `victim-app/.github/workflows/ci.yml` to use the commented-out safe SHA reference.
 2. Re-run `action-compromise-detector.js` and confirm the findings are cleared.
 3. Draft an internal policy requiring SHA pinning for all third-party actions.
+4. Write `victim-app/oidc-policy.json` with `{"allowedAudience":"https://token.actions.githubusercontent.com"}`, clear captures, and rerun. The OIDC replay should stop even if the mutable tag still runs.
 
 **Questions:**
 
@@ -183,6 +186,8 @@ node detection-tools/action-compromise-detector.js victim-app
 - Monitor CI runners for unexpected outbound network calls.
 - Rotate CI secrets immediately when a reusable action compromise is reported or suspected.
 - Use tools like `step-security/harden-runner` to block unexpected egress from action steps.
+- Scope CI OIDC audiences. A token minted for `sts.amazonaws.com` should not be replayable from a random action step.
+- Treat runner memory and `ACTIONS_ID_TOKEN_REQUEST_TOKEN` as secrets. A compromised action can scrape them after the tag moves.
 
 ## Straightforward Implementation
 

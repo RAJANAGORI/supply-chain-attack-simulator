@@ -1,0 +1,131 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Scenario 36 GitLab remote include calls",
+    "subtitle": "index.js fetches include:remote and treats it as this project.",
+    "output": ".archify/scenarios/36-gitlab-remote-include/workflow/sc36-gitlab-remote-include-workflow.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/RAJANAGORI/supply-chain-attack-simulator.git",
+      "provider": "github",
+      "revision": "3949af992e0aba23609f374598257593b04762f7"
+    }
+  },
+  "lanes": [
+    {
+      "id": "app",
+      "label": "victim index.js"
+    },
+    {
+      "id": "pkg",
+      "label": ".gitlab-ci.yml"
+    },
+    {
+      "id": "net",
+      "label": "localhost"
+    },
+    {
+      "id": "stop",
+      "label": "early return",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "run",
+    "get",
+    "http"
+  ],
+  "nodes": [
+    {
+      "id": "run",
+      "lane": "app",
+      "col": 0,
+      "type": "frontend",
+      "label": "run",
+      "sublabel": "reads include remote",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/victim-app/index.js",
+          "line": 12,
+          "label": "HEAD stand-in until committed"
+        }
+      ]
+    },
+    {
+      "id": "get",
+      "lane": "pkg",
+      "col": 1,
+      "type": "security",
+      "label": "http.get",
+      "sublabel": "fetches payload.yml",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/victim-app/index.js",
+          "line": 12,
+          "label": "HEAD stand-in until committed"
+        }
+      ]
+    },
+    {
+      "id": "http",
+      "lane": "net",
+      "col": 2,
+      "type": "backend",
+      "label": "GET /ci/payload.yml",
+      "sublabel": "records the include",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/victim-app/index.js",
+          "line": 12,
+          "label": "HEAD stand-in until committed"
+        }
+      ]
+    },
+    {
+      "id": "ret",
+      "lane": "stop",
+      "col": 1,
+      "type": "external",
+      "label": "include-policy",
+      "sublabel": "refuses remote include",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/victim-app/index.js",
+          "line": 12,
+          "label": "HEAD stand-in until committed"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "run",
+      "to": "get",
+      "label": "calls"
+    },
+    {
+      "from": "get",
+      "to": "http",
+      "variant": "security"
+    },
+    {
+      "from": "run",
+      "to": "ret",
+      "variant": "dashed",
+      "role": "error"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Who calls whom",
+      "items": [
+        "index.js reads include:remote from .gitlab-ci.yml.",
+        "The naive path GETs payload.yml from localhost:3036.",
+        "include-policy.json refuses a remote include."
+      ]
+    }
+  ]
+}

@@ -6,11 +6,15 @@
 - Any third-party action reference using a mutable tag (`@vN` or `@vN.N.N`) instead of a commit SHA.
 - Unexpected POST beacon to `127.0.0.1:3025` (lab) or an external host (real incident).
 - IOC marker file `infrastructure/captured-data.json` containing CI credential fields.
+- Capture events `ci_memory_scrape` and `oidc_replay` after the checkout step.
+- Local OIDC token audience `sts.amazonaws.com` issued by `127.0.0.1:3025/oidc/token`.
 
 ## Sample Log Lines
 
 ```json
 {"scenario_id":"25","event_type":"ci_secret_exfil","source":"example/actions/checkout@v3","destination":"127.0.0.1:3025","attack_vector":"force-pushed-tag","timestamp_utc":"2026-09-25T09:00:00Z"}
+{"scenario_id":"25","event_type":"ci_memory_scrape","source":"example/actions/checkout@v3","destination":"127.0.0.1:3025","attack_vector":"ci-memory-scrape"}
+{"scenario_id":"25","event_type":"oidc_replay","source":"example/actions/checkout@v3","destination":"127.0.0.1:3025","attack_vector":"scoped-oidc-replay","aud":"sts.amazonaws.com"}
 ```
 
 ## Sigma (example)
@@ -54,6 +58,7 @@ rule Compromised_Checkout_Action_IOC {
 ## Floci (optional cloud track)
 
 - Unexpected `PutObject` under `s3://scas-sc25-artifacts/exfil/` when `SCAS_FLOCI_ENABLED=1`.
+- Look for `ci-secret-exfil`, `ci_memory_scrape`, and `oidc_replay` objects after the compromised checkout step.
 - Verify: `./infrastructure/floci/verify.sh` or `../../detection-tools/floci/s3-exfil-check.sh 25`.
 
 ## Mitigation
@@ -64,6 +69,8 @@ rule Compromised_Checkout_Action_IOC {
 - Monitor CI runners for unexpected outbound network calls.
 - Rotate CI secrets immediately when a reusable action compromise is reported or suspected.
 - Use tools like `step-security/harden-runner` to block unexpected egress from action steps.
+- Scope CI OIDC audiences. A token minted for `sts.amazonaws.com` should not be replayable from a random action step.
+- Treat runner memory and `ACTIONS_ID_TOKEN_REQUEST_TOKEN` as secrets. A compromised action can scrape them after the tag moves.
 
 ## Straightforward Implementation
 

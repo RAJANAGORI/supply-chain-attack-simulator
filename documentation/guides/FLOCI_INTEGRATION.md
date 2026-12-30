@@ -2,7 +2,7 @@
 
 > [Documentation](../index.md) › [Integration guides](./index.md) › Floci
 
-Optional **local AWS emulator** track for **all 30 scenarios**. Uses [Floci](https://github.com/floci-io/floci) core on port **4566**. Labs work via **CLI/seed scripts** and via the **Floci web console** at `/_floci/ui` (spawns `floci-ui` on host port **4500** when the Docker socket is reachable).
+Optional **local AWS emulator** track for **all 36 scenarios**. Uses [Floci](https://github.com/floci-io/floci) core on port **4566**. Labs work via **CLI/seed scripts** and via the **Floci web console** at `/_floci/ui` (spawns `floci-ui` on host port **4500** when the Docker socket is reachable).
 
 **First-time install?** Start with [Full-stack setup](../getting-started/FULL_STACK_SETUP.md) (Parts 1-3 cover SCAS, Elasticsearch, and Floci together).
 

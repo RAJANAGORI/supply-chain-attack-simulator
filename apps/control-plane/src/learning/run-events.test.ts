@@ -125,7 +125,7 @@ test('seed variants differ but keep the safety contract', async () => {
 test('every flagship lab has two seeds with a full attack-defend arc', async () => {
   const { seedRun, SEED_VARIANTS } = await import('./run-seed.js');
   const views = await import('./run-views.js');
-  for (const id of ['01', '05', '06', '21', '25', '26', '27', '28', '29', '30']) {
+  for (const id of ['01', '05', '06', '21', '25', '26', '27', '28', '29', '30', '31', '32', '33', '34', '35', '36']) {
     assert.equal(SEED_VARIANTS[id].length, 2, `lab ${id} needs two seed variants`);
     for (const variant of SEED_VARIANTS[id]) {
       const { runId } = seedRun(id, variant.id);

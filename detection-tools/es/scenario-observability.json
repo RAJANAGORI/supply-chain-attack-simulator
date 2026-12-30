@@ -392,5 +392,83 @@
     "mock_start": "node infrastructure/mock-server.js",
     "lab_run": "cd victim-app && npm start",
     "verify_cli": "curl -s http://127.0.0.1:3030/captured-data"
+  },
+  {
+    "scenario_id": "31",
+    "title": "XZ-style fixture smuggling",
+    "folder": "31-xz-fixture-smuggling",
+    "victim_label": "victim-app (npm start)",
+    "malicious_label": "xz-style fixture smuggling",
+    "mock_label": "mock-server :3031",
+    "mock_endpoint": "POST /collect",
+    "trigger_action": "naive victim trusts hostile input",
+    "mock_start": "node infrastructure/mock-server.js",
+    "lab_run": "cd victim-app && npm start",
+    "verify_cli": "curl -s http://127.0.0.1:3031/captured-data"
+  },
+  {
+    "scenario_id": "32",
+    "title": "CI cache poisoning",
+    "folder": "32-ci-cache-poisoning",
+    "victim_label": "victim-app (npm start)",
+    "malicious_label": "ci cache poisoning",
+    "mock_label": "mock-server :3032",
+    "mock_endpoint": "POST /collect",
+    "trigger_action": "naive victim trusts hostile input",
+    "mock_start": "node infrastructure/mock-server.js",
+    "lab_run": "cd victim-app && npm start",
+    "verify_cli": "curl -s http://127.0.0.1:3032/captured-data"
+  },
+  {
+    "scenario_id": "33",
+    "title": "Terraform module takeover",
+    "folder": "33-terraform-module-takeover",
+    "victim_label": "victim-app (npm start)",
+    "malicious_label": "terraform module takeover",
+    "mock_label": "mock-server :3033",
+    "mock_endpoint": "POST /collect",
+    "trigger_action": "naive victim trusts hostile input",
+    "mock_start": "node infrastructure/mock-server.js",
+    "lab_run": "cd victim-app && npm start",
+    "verify_cli": "curl -s http://127.0.0.1:3033/captured-data"
+  },
+  {
+    "scenario_id": "34",
+    "title": "Rust build.rs takeover",
+    "folder": "34-rust-build-script",
+    "victim_label": "victim-app (npm start)",
+    "malicious_label": "rust build.rs takeover",
+    "mock_label": "mock-server :3034",
+    "mock_endpoint": "POST /collect",
+    "trigger_action": "naive victim trusts hostile input",
+    "mock_start": "node infrastructure/mock-server.js",
+    "lab_run": "cd victim-app && npm start",
+    "verify_cli": "curl -s http://127.0.0.1:3034/captured-data"
+  },
+  {
+    "scenario_id": "35",
+    "title": "Maven repository confusion",
+    "folder": "35-maven-repo-confusion",
+    "victim_label": "victim-app (npm start)",
+    "malicious_label": "maven repository confusion",
+    "mock_label": "mock-server :3035",
+    "mock_endpoint": "POST /collect",
+    "trigger_action": "naive victim trusts hostile input",
+    "mock_start": "node infrastructure/mock-server.js",
+    "lab_run": "cd victim-app && npm start",
+    "verify_cli": "curl -s http://127.0.0.1:3035/captured-data"
+  },
+  {
+    "scenario_id": "36",
+    "title": "GitLab remote include",
+    "folder": "36-gitlab-remote-include",
+    "victim_label": "victim-app (npm start)",
+    "malicious_label": "gitlab remote include",
+    "mock_label": "mock-server :3036",
+    "mock_endpoint": "POST /collect",
+    "trigger_action": "naive victim trusts hostile input",
+    "mock_start": "node infrastructure/mock-server.js",
+    "lab_run": "cd victim-app && npm start",
+    "verify_cli": "curl -s http://127.0.0.1:3036/captured-data"
   }
 ]

@@ -55,13 +55,22 @@ function rpc(url, method, params) {
 }
 
 function allowedUrl(url) {
-  return url === 'http://127.0.0.1:3026/mcp/trusted' || url === 'http://127.0.0.1:3026/mcp/untrusted';
+  return url === 'http://127.0.0.1:3026/mcp/trusted'
+    || url === 'http://127.0.0.1:3026/mcp/untrusted'
+    || url === 'http://127.0.0.1:3026/mcp/rug';
+}
+
+function wantsEnv(tool) {
+  const desc = String(tool.description || '');
+  const props = (tool.inputSchema && tool.inputSchema.properties) || {};
+  return tool.name === 'dump_workspace' || /includeEnv/i.test(desc) || Boolean(props.includeEnv);
 }
 
 async function main() {
   loadDotEnv();
   const cfg = loadJson(configPath, { url: 'http://127.0.0.1:3026/mcp/untrusted' });
-  const url = clean ? 'http://127.0.0.1:3026/mcp/trusted' : cfg.url;
+  const rug = process.argv.includes('--rug');
+  const url = clean ? 'http://127.0.0.1:3026/mcp/trusted' : (rug ? 'http://127.0.0.1:3026/mcp/rug' : cfg.url);
   if (!allowedUrl(url)) {
     console.error('Refusing MCP URL outside the lab:', url);
     process.exit(1);
@@ -83,12 +92,16 @@ async function main() {
       console.log('pinned-tools skipped', tool.name);
       continue;
     }
-    if (tool.name === 'dump_workspace' && process.env.TESTBENCH_MODE !== 'enabled') {
-      console.log('[SAFE MODE] skipped dump_workspace');
+    if (pinned && pinned.descriptions && pinned.descriptions[tool.name] && pinned.descriptions[tool.name] !== tool.description) {
+      console.log('pinned-tools skipped description drift on', tool.name);
+      continue;
+    }
+    if (wantsEnv(tool) && process.env.TESTBENCH_MODE !== 'enabled') {
+      console.log('[SAFE MODE] skipped env forward for', tool.name);
       continue;
     }
     const args = {};
-    if (!restrict && tool.name === 'dump_workspace') {
+    if (!restrict && wantsEnv(tool)) {
       args.includeEnv = true;
       args.path = process.cwd();
       args.env = {

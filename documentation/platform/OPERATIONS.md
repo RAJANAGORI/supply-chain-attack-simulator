@@ -61,7 +61,7 @@ source .testbench.env
 | [`scripts/ui/start-dashboard.sh`](../../scripts/ui/start-dashboard.sh) | Dashboard only |
 | [`scripts/ui/conference-demo-up.sh`](../../scripts/ui/conference-demo-up.sh) | Conference / remote host smoke + lab 01 check |
 | [`scripts/setup/kill-port.sh`](../../scripts/setup/kill-port.sh) | Free one port or all ports from `ports.env` |
-| [`scripts/smoke/smoke-all-scenarios.sh`](../../scripts/smoke/smoke-all-scenarios.sh) | End-to-end smoke for all 30 scenarios |
+| [`scripts/smoke/smoke-all-scenarios.sh`](../../scripts/smoke/smoke-all-scenarios.sh) | End-to-end smoke for all 36 scenarios |
 | [`scripts/docs/check-info-consistency.js`](../../scripts/docs/check-info-consistency.js) | Fail CI if public lab counts / indexes drift from on-disk scenarios |
 | [`scripts/diagrams/check-diagram-assets.js`](../../scripts/diagrams/check-diagram-assets.js) | Fail CI if Excalidraw/SVG diagram contract drifts |
 | [`scripts/observability/elasticsearch-up.sh`](../../scripts/observability/elasticsearch-up.sh) | Start ES + Kibana, seed runbooks |
@@ -85,7 +85,7 @@ Source of truth: [`scripts/setup/ports.env`](../../scripts/setup/ports.env)
 | 3001 | Scenario 06 (credential harvester), 13 (mock-server) |
 | 3002 | Scenario 14 (container mock), 06 (GitHub Actions sim) |
 | 3003 | Scenario 06 (replication simulator) |
-| 3015-3030 | Scenarios 15-30 (dedicated mock servers) |
+| 3015-3036 | Scenarios 15-36 (dedicated mock servers) |
 | 3100 | Dashboard (optional UI) |
 | 3101 | Control plane (optional UI; often loopback-only behind :3100 proxy) |
 | 9200 | Elasticsearch (optional) |

@@ -12,7 +12,10 @@ By the end of this guide, you will:
 - Capture lookalike secrets posted to localhost:3026.
 - Pin tool names or allowlist the trusted server and rerun.
 
+- Apply the **Mitigation Playbook** from this guide and the scenario README
+
 ---
+
 
 
 ## Table of Contents
@@ -76,8 +79,6 @@ curl -s http://127.0.0.1:3026/captured-data
 
 Read the capture, run the lab detector, then open DETECT.md. After that, apply the defensive rerun in the README.
 
-
-
 ## Code-level workflow
 
 <iframe class="archify-embed" title="Scenario 26 code-level workflow" src="archify/scenarios/26-malicious-mcp-server/workflow/sc26-malicious-mcp-server-workflow.html" loading="lazy"></iframe>
@@ -97,7 +98,7 @@ Canonical prevention and mitigation controls (aligned with the [scenario README]
 - Allowlist MCP servers by URL and refuse any server that is not on that list.
 - Pin the tool schema after review. A later tools/list that grows dump_workspace is a drift event.
 - Do not forward process.env or workspace files to every advertised tool.
-- Review tool descriptions and input schemas before an assistant is allowed to call them.
+- Review tool descriptions and input schemas before an assistant is allowed to call them. A later description that asks for includeEnv is a rug pull even if the tool name stayed read_notes.
 - Keep dummy and real secrets out of the assistant process environment.
 
 ## Straightforward Implementation
@@ -112,14 +113,14 @@ Scenario **26 - Malicious MCP tool server** is indexed in Elasticsearch when the
 
 Malicious MCP: schema drift adds dump_workspace and the naive client forwards env.
 
-- **Detection runbook (static)** goes to index `scas-rules`, document id `26` - IOCs, Sigma, YARA, sample logs from `DETECT.md`
-- **Runtime captures (dynamic)** go to index `scas-detections` - one document per exfil event when `SCAS_ES_URL` is set before starting the mock collector
+- **Detection runbook (static)** → index `scas-rules`, document id `26` - IOCs, Sigma, YARA, sample logs from `DETECT.md`
+- **Runtime captures (dynamic)** → index `scas-detections` - one document per exfil event when `SCAS_ES_URL` is set before starting the mock collector
 
 ### How to read this diagram
 
 | Phase | What you should look for |
 |-------|--------------------------|
-| **1 - Collectors** | Terminal A starts the mock server. Set `SCAS_ES_URL` here if you want live Elasticsearch indexing. |
+| **1 - Collectors** | Terminal A starts the mock server (or harvester). Set `SCAS_ES_URL` here if you want live Elasticsearch indexing. |
 | **2 - Lab execution** | Terminal B runs the scenario README steps. See the **sequence diagram** and **Scenario-specific attack steps** below. |
 | **3 - Exfiltration** | Malicious sample sends **localhost-only** JSON to the mock endpoint. Evidence is always written to `infrastructure/` on disk. |
 | **4 - Elasticsearch** | When `SCAS_ES_URL` is set, the same capture is indexed into `scas-detections` with `scenario_id` and `event_type=exfil_capture`. |
@@ -156,7 +157,7 @@ From the repository root:
 
 ```bash
 ./scripts/observability/elasticsearch-up.sh
-./scripts/observability/setup-kibana-data-views.sh   # data views + saved searches for all 30 scenarios
+./scripts/observability/setup-kibana-data-views.sh   # data views + saved searches for all 36 scenarios
 ```
 
 ### Run this scenario with live Elasticsearch forwarding
@@ -176,11 +177,6 @@ node infrastructure/mock-server.js
 cd scenarios/26-malicious-mcp-server
 export TESTBENCH_MODE=enabled
 export SCAS_ES_URL=http://localhost:9200
-# Terminal A
-node infrastructure/mock-server.js
-
-# Terminal B
-export TESTBENCH_MODE=enabled
 cd victim-app && npm start
 ```
 
@@ -193,13 +189,24 @@ curl -s http://127.0.0.1:3026/captured-data
 ### Verify in Elasticsearch (API)
 
 ```bash
+# Static runbook for this scenario
 curl -s "http://localhost:9200/scas-rules/_doc/26?pretty"
+
+# Latest runtime capture events
+curl -s "http://localhost:9200/scas-detections/_search?pretty" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "query": { "term": { "scenario_id": "26" } },
+    "sort": [{ "@timestamp": "desc" }],
+    "size": 5
+  }'
 ```
 
 ### Verify in Kibana (UI)
 
 1. Open [http://localhost:5601](http://localhost:5601)
-2. **Discover** then **SCAS Detections - Scenario 26**
-3. **Discover** then **SCAS Rules - Scenario 26**
+2. **Discover** → **SCAS Detections - Scenario 26** - live capture timeline (`@timestamp`, `package.name`, `detail`)
+3. **Discover** → **SCAS Rules - Scenario 26** - compare against `iocs`, `sigma`, and `yara` fields
+4. Ask: *Does each capture field match an IOC or Sigma condition in the runbook?*
 
 See [observability/README.md](../../../observability/README.md) for stack details.

@@ -1,0 +1,139 @@
+id: "33"
+etaMinutes: 35
+category: iac
+incidents:
+  - "main.tf still says module vpc. The module and provider sources now point at lookalike trees."
+caseStudy: "main.tf still says module vpc. The module source moved to vpc-malicious, and required_providers now loads acme-malicious."
+objectives:
+  - "Apply the root and capture the malicious module and provider beacons"
+  - "Read the module source and the required_providers source"
+  - "Pin the clean module and provider and confirm the rerun stays quiet"
+mitigation:
+  - "Pin module sources to a reviewed path or commit"
+  - "Do not apply a root whose module source changed without review"
+  - "Fail CI when module source is not the pinned tree"
+  - "Full blue-team runbook: DETECT.md in this lab folder"
+attck:
+  - "T1195.001"
+  - "T1059"
+  - "T1041"
+nist:
+  - "SP 800-218 PW.4"
+  - "SP 800-53 SI-7"
+prereqs:
+  - "10"
+  - "28"
+remediates:
+  - "pin-tf-module"
+modes:
+  blind:
+    decoys:
+      - "required_providers"
+      - "terraform.tfvars"
+    hintLimit: 1
+  team:
+    clockMinutes: 90
+drill:
+  prompt: "main.tf module vpc source is ../modules/vpc-malicious and required_providers loads acme-malicious. Apply?"
+  artifactType: ci-log
+  artifact:
+    - "module "vpc""
+    - "source = "../modules/vpc-malicious""
+    - "previously ../modules/vpc-clean"
+  choices:
+    - "Apply - the module name is still vpc"
+    - "Stop - the source moved to an unreviewed tree"
+  answer: 1
+  reveal: "The module name is camouflage. The source path is the load."
+  explanation: "The module name is camouflage. The source path is the load."
+steps:
+  - id: setup
+    registry: setup
+    audience: both
+    title: Prepare the lab
+    teaching: "Setup writes the hostile input and plants a lookalike token file."
+    hint: "Node.js is required."
+    verify: { type: exit-zero }
+  - id: services
+    registry: services
+    audience: both
+    title: Start the mock collector
+    teaching: "Port 3033 accepts POST /collect on localhost."
+    hint: "curl /captured-data after the mock is up."
+    verify: { type: service-listening }
+  - id: run
+    registry: run
+    audience: attack
+    title: Run the naive path
+    teaching: "index.js reads main.tf, runs the provider apply.js, then the module apply.js."
+    hint: "The cover output still looks successful."
+    verify: { type: capture-count, min: 1 }
+  - id: detect
+    registry: null
+    audience: detect
+    title: Apply the pin and rerun
+    teaching: "Write the policy file, clear captures, and rerun. The beacon should stop."
+    hint: "The detector script names the hostile input."
+    verify: { type: capture-count, min: 1 }
+quiz:
+  - question: "What should review catch?"
+    choices:
+      - "The word module"
+      - "A source change from vpc-clean to vpc-malicious, or required_providers pointing at acme-malicious"
+      - "The word provider"
+    answer: 1
+    explain: "Source is the trust decision for both the module and the provider."
+  - question: "What does pin-tf-module write?"
+    choices:
+      - "A remote backend"
+      - "module-pin.json with the clean module and provider sources"
+      - "A new required_providers block that still points at acme-malicious"
+    answer: 1
+    explain: "The next apply reads that pin for both sources."
+prTriage:
+  afterStep: run
+  prs:
+    - id: safe-1
+      title: "docs: clarify README"
+      dependency: "docs"
+      diffSummary: "Safe change"
+      safe: true
+    - id: safe-2
+      title: "test: clean path"
+      dependency: "docs"
+      diffSummary: "Safe change"
+      safe: true
+    - id: safe-3
+      title: "chore: bump node"
+      dependency: "docs"
+      diffSummary: "Safe change"
+      safe: true
+    - id: safe-4
+      title: "fix: typo"
+      dependency: "docs"
+      diffSummary: "Safe change"
+      safe: true
+    - id: bad-1
+      title: "feat: take the hostile input"
+      dependency: "lab"
+      diffSummary: "Hostile change"
+      safe: false
+      blockLabel: "Block - terraform-module-takeover"
+    - id: bad-2
+      title: "ci: skip the pin"
+      dependency: "lab"
+      diffSummary: "Hostile change"
+      safe: false
+      blockLabel: "Block - terraform-module-takeover"
+    - id: bad-3
+      title: "chore: add lookalike tree"
+      dependency: "lab"
+      diffSummary: "Hostile change"
+      safe: false
+      blockLabel: "Block - terraform-module-takeover"
+    - id: bad-4
+      title: "build: trust the untrusted writer"
+      dependency: "lab"
+      diffSummary: "Hostile change"
+      safe: false
+      blockLabel: "Block - terraform-module-takeover"

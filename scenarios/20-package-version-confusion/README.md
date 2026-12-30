@@ -2,6 +2,8 @@
 
 > **Live signing mechanism:** `setup.sh` generates a real Ed25519 keypair and uses the private key to sign both an npm provenance statement and a GitHub artifact attestation for the malicious `trusted-logger` package. `victim-app/index.js` performs real `crypto.verify()` against both bundles and sees VALID. It loads the package, and the `TESTBENCH_MODE`-gated payload exfiltrates to `localhost:3020`. This is the authentic CI-compromise provenance-abuse pattern: valid identity, valid integrity, malicious contents.
 
+
+
 ## Table of Contents
 
 <div class="doc-toc">
@@ -27,7 +29,6 @@
 </div>
 
 ---
-
 ## Learning Objectives
 
 - Understand what npm provenance and GitHub artifact attestations actually prove.

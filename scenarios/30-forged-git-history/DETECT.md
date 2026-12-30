@@ -45,7 +45,7 @@ rule Forged_Git_Author_Date {
 ## Mitigation
 
 - Do not treat Git author or committer dates as server-side creation timestamps.
-- Compare `git log` with mocked or real `git.push` audit events and CI run creation times.
+- Compare git log with mocked or real git.push audit events and CI run creation times.
 - Require verified signatures and identity checks on protected branches.
 - Fail review when author dates and server receive times disagree.
 

@@ -19,8 +19,6 @@ By the end of this guide, you will:
 
 
 
-
-
 ## Table of Contents
 
 <div class="doc-toc">
@@ -651,7 +649,7 @@ From the repository root:
 
 ```bash
 ./scripts/observability/elasticsearch-up.sh
-./scripts/observability/setup-kibana-data-views.sh   # data views + saved searches for all 30 scenarios
+./scripts/observability/setup-kibana-data-views.sh   # data views + saved searches for all 36 scenarios
 ```
 
 ### Run this scenario with live Elasticsearch forwarding

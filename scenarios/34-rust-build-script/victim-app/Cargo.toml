@@ -1,0 +1,6 @@
+[package]
+name = "victim-app"
+version = "0.1.0"
+
+[dependencies]
+logkit = "1.0.0"

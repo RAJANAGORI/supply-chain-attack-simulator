@@ -12,7 +12,10 @@ By the end of this guide, you will:
 - Install the forged logger and capture the localhost beacon.
 - Write a provenance policy and refuse the same packument on rerun.
 
+- Apply the **Mitigation Playbook** from this guide and the scenario README
+
 ---
+
 
 
 ## Table of Contents
@@ -76,8 +79,6 @@ curl -s http://127.0.0.1:3027/captured-data
 
 Read the capture, run the lab detector, then open DETECT.md. After that, apply the defensive rerun in the README.
 
-
-
 ## Code-level workflow
 
 <iframe class="archify-embed" title="Scenario 27 code-level workflow" src="archify/scenarios/27-npm-provenance-bypass/workflow/sc27-npm-provenance-bypass-workflow.html" loading="lazy"></iframe>
@@ -111,14 +112,14 @@ Scenario **27 - npm provenance bypass** is indexed in Elasticsearch when the obs
 
 npm provenance bypass: a present attestation with the wrong publisher.
 
-- **Detection runbook (static)** goes to index `scas-rules`, document id `27` - IOCs, Sigma, YARA, sample logs from `DETECT.md`
-- **Runtime captures (dynamic)** go to index `scas-detections` - one document per exfil event when `SCAS_ES_URL` is set before starting the mock collector
+- **Detection runbook (static)** → index `scas-rules`, document id `27` - IOCs, Sigma, YARA, sample logs from `DETECT.md`
+- **Runtime captures (dynamic)** → index `scas-detections` - one document per exfil event when `SCAS_ES_URL` is set before starting the mock collector
 
 ### How to read this diagram
 
 | Phase | What you should look for |
 |-------|--------------------------|
-| **1 - Collectors** | Terminal A starts the mock server. Set `SCAS_ES_URL` here if you want live Elasticsearch indexing. |
+| **1 - Collectors** | Terminal A starts the mock server (or harvester). Set `SCAS_ES_URL` here if you want live Elasticsearch indexing. |
 | **2 - Lab execution** | Terminal B runs the scenario README steps. See the **sequence diagram** and **Scenario-specific attack steps** below. |
 | **3 - Exfiltration** | Malicious sample sends **localhost-only** JSON to the mock endpoint. Evidence is always written to `infrastructure/` on disk. |
 | **4 - Elasticsearch** | When `SCAS_ES_URL` is set, the same capture is indexed into `scas-detections` with `scenario_id` and `event_type=exfil_capture`. |
@@ -155,7 +156,7 @@ From the repository root:
 
 ```bash
 ./scripts/observability/elasticsearch-up.sh
-./scripts/observability/setup-kibana-data-views.sh   # data views + saved searches for all 30 scenarios
+./scripts/observability/setup-kibana-data-views.sh   # data views + saved searches for all 36 scenarios
 ```
 
 ### Run this scenario with live Elasticsearch forwarding
@@ -175,11 +176,6 @@ node infrastructure/mock-server.js
 cd scenarios/27-npm-provenance-bypass
 export TESTBENCH_MODE=enabled
 export SCAS_ES_URL=http://localhost:9200
-# Terminal A
-node infrastructure/mock-server.js
-
-# Terminal B
-export TESTBENCH_MODE=enabled
 cd victim-app && npm start
 ```
 
@@ -192,13 +188,24 @@ curl -s http://127.0.0.1:3027/captured-data
 ### Verify in Elasticsearch (API)
 
 ```bash
+# Static runbook for this scenario
 curl -s "http://localhost:9200/scas-rules/_doc/27?pretty"
+
+# Latest runtime capture events
+curl -s "http://localhost:9200/scas-detections/_search?pretty" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "query": { "term": { "scenario_id": "27" } },
+    "sort": [{ "@timestamp": "desc" }],
+    "size": 5
+  }'
 ```
 
 ### Verify in Kibana (UI)
 
 1. Open [http://localhost:5601](http://localhost:5601)
-2. **Discover** then **SCAS Detections - Scenario 27**
-3. **Discover** then **SCAS Rules - Scenario 27**
+2. **Discover** → **SCAS Detections - Scenario 27** - live capture timeline (`@timestamp`, `package.name`, `detail`)
+3. **Discover** → **SCAS Rules - Scenario 27** - compare against `iocs`, `sigma`, and `yara` fields
+4. Ask: *Does each capture field match an IOC or Sigma condition in the runbook?*
 
 See [observability/README.md](../../../observability/README.md) for stack details.

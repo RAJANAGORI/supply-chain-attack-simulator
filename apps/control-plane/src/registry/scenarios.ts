@@ -329,6 +329,7 @@ export const SCENARIOS: ScenarioDefinition[] = [
   }),
   baseScenario('26', '26-malicious-mcp-server', 'Malicious MCP tool server', 'Advanced', 3026, [
     victimStep('run', 'Run naive MCP client', 'npm', ['start'], 'victim-app'),
+    victimStep('rug', 'Run description rug-pull', 'npm', ['run', 'rug'], 'victim-app'),
   ], { ports: [3026] }),
   baseScenario('27', '27-npm-provenance-bypass', 'npm provenance bypass', 'Advanced', 3027, [
     victimStep('run', 'Install with naive provenance check', 'npm', ['start'], 'victim-app'),
@@ -342,6 +343,25 @@ export const SCENARIOS: ScenarioDefinition[] = [
   baseScenario('30', '30-forged-git-history', 'Forged Git history', 'Advanced', 3030, [
     victimStep('run', 'Trust forged Git author dates', 'npm', ['start'], 'victim-app'),
   ], { ports: [3030] }),
+  baseScenario('31', '31-xz-fixture-smuggling', 'XZ-style fixture smuggling', 'Advanced', 3031, [
+    victimStep('run', 'Run naive xz-style fixture smuggling path', 'npm', ['start'], 'victim-app'),
+  ], { ports: [3031] }),
+  baseScenario('32', '32-ci-cache-poisoning', 'CI cache poisoning', 'Advanced', 3032, [
+    victimStep('run', 'Run naive ci cache poisoning path', 'npm', ['start'], 'victim-app'),
+  ], { ports: [3032] }),
+  baseScenario('33', '33-terraform-module-takeover', 'Terraform module and provider takeover', 'Advanced', 3033, [
+    victimStep('run', 'Apply the swapped module and provider', 'npm', ['start'], 'victim-app'),
+  ], { ports: [3033] }),
+  baseScenario('34', '34-rust-build-script', 'Rust build.rs and source replacement', 'Advanced', 3034, [
+    victimStep('run', 'Run cargo-sim with the hostile source replace', 'npm', ['start'], 'victim-app'),
+  ], { ports: [3034] }),
+  baseScenario('35', '35-maven-repo-confusion', 'Maven and Gradle repository confusion', 'Advanced', 3035, [
+    victimStep('run', 'Resolve logger from the extra Maven repository', 'npm', ['start'], 'victim-app'),
+    victimStep('gradle', 'Resolve logger from the extra Gradle repository', 'npm', ['run', 'gradle'], 'victim-app'),
+  ], { ports: [3035] }),
+  baseScenario('36', '36-gitlab-remote-include', 'GitLab remote include', 'Advanced', 3036, [
+    victimStep('run', 'Run naive gitlab remote include path', 'npm', ['start'], 'victim-app'),
+  ], { ports: [3036] }),
 ];
 
 export function getScenario(id: string): ScenarioDefinition | undefined {

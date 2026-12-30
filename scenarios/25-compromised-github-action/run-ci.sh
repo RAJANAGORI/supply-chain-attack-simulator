@@ -14,6 +14,14 @@ if [[ -f "${SCENARIO_DIR}/.env.ci-lab" ]]; then
   SECRET_FILE_ARGS=(--secret-file "${SCENARIO_DIR}/.env.ci-lab")
 fi
 
+# act copies the action into a temp hostexecutor tree, so the checkout step
+# cannot see victim-app/oidc-policy.json by relative path. Pass the audience
+# through the environment when the learner (or Command Center) wrote the pin.
+if [[ -f "${SCENARIO_DIR}/victim-app/oidc-policy.json" ]]; then
+  SCAS_OIDC_ALLOWED_AUDIENCE="$(node -e 'try{const p=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));process.stdout.write(p.allowedAudience||"")}catch(_){}' "${SCENARIO_DIR}/victim-app/oidc-policy.json")"
+  export SCAS_OIDC_ALLOWED_AUDIENCE
+fi
+
 # uses: example/actions/checkout@v3 is owner/repo/path@ref, so act looks up
 # example/actions@v3 and then the checkout/ subdirectory.
 exec "${SCENARIO_DIR}/../_shared/run-act.sh" \
@@ -24,6 +32,7 @@ exec "${SCENARIO_DIR}/../_shared/run-act.sh" \
   --local-repository "https://github.com/example/actions@v3=.github/actions" \
   "${SECRET_FILE_ARGS[@]}" \
   --env TESTBENCH_MODE \
+  --env SCAS_OIDC_ALLOWED_AUDIENCE \
   --env GITHUB_TOKEN \
   --env AWS_ACCESS_KEY_ID \
   --env AWS_SECRET_ACCESS_KEY \

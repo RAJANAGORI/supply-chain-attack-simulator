@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "bce611dd-ab68-4109-a298-4fc13aee8ec5",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/35-maven-repo-confusion/sequence/candidate.json",
+  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/35-maven-repo-confusion/sequence/sc35-maven-repo-confusion-sequence.html",
+  "specification": {
+    "sha256": "313a897797dde6f18744ad669a7fd3d92909da660ee617c6090c240bf31b0523",
+    "bytes": 4028
+  },
+  "artifact": {
+    "sha256": "5ef7b29265151ab8b4e212cf94c594ea9b4c3c34412a9a46eaebf123150823b6",
+    "bytes": 848857
+  }
+}

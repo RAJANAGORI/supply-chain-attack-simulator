@@ -1,0 +1,1297 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "browser-check",
+  "evidenceKind": "automated-browser",
+  "status": "pass",
+  "visualReview": "not-requested",
+  "provenance": "current",
+  "deliveryReceiptId": "6ef9a0e2-6bc5-46eb-a690-107fb90109b9",
+  "artifact": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/34-rust-build-script/workflow/sc34-rust-build-script-workflow.html",
+    "sha256": "6b01ffbdd97e599bc28a3752412e9348c9ffff4d308aad0cd7124b6372207dbe",
+    "bytes": 863896
+  },
+  "state": {
+    "detail": "read",
+    "motion": "still"
+  },
+  "chrome": {
+    "status": "available",
+    "executable": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+  },
+  "diagnostics": [],
+  "containment": {
+    "status": "pass",
+    "policy": "fit-or-reader-declared-readable-vertical-scroll",
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light",
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scrollWidth": 1440,
+        "scrollHeight": 900,
+        "overflowX": false,
+        "overflowY": false,
+        "verticalScrollAccepted": false,
+        "overflowDisposition": "contained",
+        "readerLayout": "adaptive",
+        "readerOverflow": null,
+        "readerFit": "intrinsic-height",
+        "diagramType": null,
+        "qualityProfile": "showcase",
+        "primaryLabelCollisions": [],
+        "primaryLabelCheckStatus": "unavailable",
+        "ok": true,
+        "readerWidth": 960,
+        "diagramWidth": 597,
+        "pageComposition": {
+          "bodyPaddingPx": 20,
+          "headerPx": 56,
+          "diagramChromePx": 82,
+          "svgPx": 582,
+          "cardsPx": 100,
+          "viewBoxHeight": 684
+        },
+        "viewBoxWidth": 702,
+        "workflowLanes": [
+          {
+            "frameId": "lane-0",
+            "heightPx": 102,
+            "nodeCount": 1,
+            "nodeIds": [
+              "run"
+            ],
+            "nodeSpanPx": 61,
+            "spaceAboveNodesPx": 33,
+            "spaceBelowNodesPx": 8
+          },
+          {
+            "frameId": "lane-1",
+            "heightPx": 102,
+            "nodeCount": 1,
+            "nodeIds": [
+              "build"
+            ],
+            "nodeSpanPx": 61,
+            "spaceAboveNodesPx": 33,
+            "spaceBelowNodesPx": 8
+          },
+          {
+            "frameId": "lane-2",
+            "heightPx": 102,
+            "nodeCount": 1,
+            "nodeIds": [
+              "http"
+            ],
+            "nodeSpanPx": 61,
+            "spaceAboveNodesPx": 33,
+            "spaceBelowNodesPx": 8
+          },
+          {
+            "frameId": "lane-3",
+            "heightPx": 102,
+            "nodeCount": 1,
+            "nodeIds": [
+              "ret"
+            ],
+            "nodeSpanPx": 61,
+            "spaceAboveNodesPx": 33,
+            "spaceBelowNodesPx": 8
+          }
+        ],
+        "minimumProjectedNodeTextPx": 9.354700854700855,
+        "minimumProjectedNonEdgeTextPx": 9.354700854700855,
+        "minimumProjectedEdgeTextPx": 9.354700854700855,
+        "minimumProjectedNodeText": "reads crate path",
+        "minimumProjectedNodeTextDetail": "context",
+        "minimumProjectedNodeTextOwner": {
+          "kind": "node",
+          "id": "run"
+        },
+        "minimumRequiredNodeTextPx": 6,
+        "readabilityOk": true,
+        "hasLegend": true,
+        "hasNavigationDock": true,
+        "legendDockIntersectionArea": 0,
+        "dockStageIntersectionArea": 0,
+        "dockStageGap": 10,
+        "requiredDockStageGap": 10,
+        "viewerChromeStageOk": true,
+        "viewerChromeReserve": 56,
+        "viewerChromeActive": true,
+        "viewerChromeOk": true,
+        "resolvedTheme": "light"
+      },
+      {
+        "width": 1600,
+        "height": 1000,
+        "theme": "light",
+        "innerWidth": 1600,
+        "innerHeight": 1000,
+        "scrollWidth": 1600,
+        "scrollHeight": 1000,
+        "overflowX": false,
+        "overflowY": false,
+        "verticalScrollAccepted": false,
+        "overflowDisposition": "contained",
+        "readerLayout": "adaptive",
+        "readerOverflow": null,
+        "readerFit": "intrinsic-height",
+        "diagramType": null,
+        "qualityProfile": "showcase",
+        "primaryLabelCollisions": [],
+        "primaryLabelCheckStatus": "unavailable",
+        "ok": true,
+        "readerWidth": 960,
+        "diagramWidth": 700,
+        "pageComposition": {
+          "bodyPaddingPx": 20,
+          "headerPx": 56,
+          "diagramChromePx": 82,
+          "svgPx": 682,
+          "cardsPx": 100,
+          "viewBoxHeight": 684
+        },
+        "viewBoxWidth": 702,
+        "workflowLanes": [
+          {
+            "frameId": "lane-0",
+            "heightPx": 120,
+            "nodeCount": 1,
+            "nodeIds": [
+              "run"
+            ],
+            "nodeSpanPx": 72,
+            "spaceAboveNodesPx": 39,
+            "spaceBelowNodesPx": 9
+          },
+          {
+            "frameId": "lane-1",
+            "heightPx": 120,
+            "nodeCount": 1,
+            "nodeIds": [
+              "build"
+            ],
+            "nodeSpanPx": 72,
+            "spaceAboveNodesPx": 39,
+            "spaceBelowNodesPx": 9
+          },
+          {
+            "frameId": "lane-2",
+            "heightPx": 120,
+            "nodeCount": 1,
+            "nodeIds": [
+              "http"
+            ],
+            "nodeSpanPx": 72,
+            "spaceAboveNodesPx": 39,
+            "spaceBelowNodesPx": 9
+          },
+          {
+            "frameId": "lane-3",
+            "heightPx": 120,
+            "nodeCount": 1,
+            "nodeIds": [
+              "ret"
+            ],
+            "nodeSpanPx": 72,
+            "spaceAboveNodesPx": 39,
+            "spaceBelowNodesPx": 9
+          }
+        ],
+        "minimumProjectedNodeTextPx": 10.96866096866097,
+        "minimumProjectedNonEdgeTextPx": 10.96866096866097,
+        "minimumProjectedEdgeTextPx": 10.96866096866097,
+        "minimumProjectedNodeText": "reads crate path",
+        "minimumProjectedNodeTextDetail": "context",
+        "minimumProjectedNodeTextOwner": {
+          "kind": "node",
+          "id": "run"
+        },
+        "minimumRequiredNodeTextPx": 6,
+        "readabilityOk": true,
+        "hasLegend": true,
+        "hasNavigationDock": true,
+        "legendDockIntersectionArea": 0,
+        "dockStageIntersectionArea": 0,
+        "dockStageGap": 10,
+        "requiredDockStageGap": 10,
+        "viewerChromeStageOk": true,
+        "viewerChromeReserve": 56,
+        "viewerChromeActive": true,
+        "viewerChromeOk": true,
+        "resolvedTheme": "light"
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "theme": "light",
+        "innerWidth": 1920,
+        "innerHeight": 1080,
+        "scrollWidth": 1920,
+        "scrollHeight": 1080,
+        "overflowX": false,
+        "overflowY": false,
+        "verticalScrollAccepted": false,
+        "overflowDisposition": "contained",
+        "readerLayout": "adaptive",
+        "readerOverflow": null,
+        "readerFit": "intrinsic-height",
+        "diagramType": null,
+        "qualityProfile": "showcase",
+        "primaryLabelCollisions": [],
+        "primaryLabelCheckStatus": "unavailable",
+        "ok": true,
+        "readerWidth": 960,
+        "diagramWidth": 782,
+        "pageComposition": {
+          "bodyPaddingPx": 20,
+          "headerPx": 56,
+          "diagramChromePx": 82,
+          "svgPx": 762,
+          "cardsPx": 100,
+          "viewBoxHeight": 684
+        },
+        "viewBoxWidth": 702,
+        "workflowLanes": [
+          {
+            "frameId": "lane-0",
+            "heightPx": 134,
+            "nodeCount": 1,
+            "nodeIds": [
+              "run"
+            ],
+            "nodeSpanPx": 80,
+            "spaceAboveNodesPx": 43,
+            "spaceBelowNodesPx": 10
+          },
+          {
+            "frameId": "lane-1",
+            "heightPx": 134,
+            "nodeCount": 1,
+            "nodeIds": [
+              "build"
+            ],
+            "nodeSpanPx": 80,
+            "spaceAboveNodesPx": 43,
+            "spaceBelowNodesPx": 10
+          },
+          {
+            "frameId": "lane-2",
+            "heightPx": 134,
+            "nodeCount": 1,
+            "nodeIds": [
+              "http"
+            ],
+            "nodeSpanPx": 80,
+            "spaceAboveNodesPx": 43,
+            "spaceBelowNodesPx": 10
+          },
+          {
+            "frameId": "lane-3",
+            "heightPx": 134,
+            "nodeCount": 1,
+            "nodeIds": [
+              "ret"
+            ],
+            "nodeSpanPx": 80,
+            "spaceAboveNodesPx": 43,
+            "spaceBelowNodesPx": 10
+          }
+        ],
+        "minimumProjectedNodeTextPx": 11,
+        "minimumProjectedNonEdgeTextPx": 11,
+        "minimumProjectedEdgeTextPx": 11,
+        "minimumProjectedNodeText": "reads crate path",
+        "minimumProjectedNodeTextDetail": "context",
+        "minimumProjectedNodeTextOwner": {
+          "kind": "node",
+          "id": "run"
+        },
+        "minimumRequiredNodeTextPx": 6,
+        "readabilityOk": true,
+        "hasLegend": true,
+        "hasNavigationDock": true,
+        "legendDockIntersectionArea": 0,
+        "dockStageIntersectionArea": 0,
+        "dockStageGap": 10,
+        "requiredDockStageGap": 10,
+        "viewerChromeStageOk": true,
+        "viewerChromeReserve": 56,
+        "viewerChromeActive": true,
+        "viewerChromeOk": true,
+        "resolvedTheme": "light"
+      },
+      {
+        "width": 2048,
+        "height": 1320,
+        "theme": "light",
+        "innerWidth": 2048,
+        "innerHeight": 1320,
+        "scrollWidth": 2048,
+        "scrollHeight": 1320,
+        "overflowX": false,
+        "overflowY": false,
+        "verticalScrollAccepted": false,
+        "overflowDisposition": "contained",
+        "readerLayout": "adaptive",
+        "readerOverflow": null,
+        "readerFit": "intrinsic-height",
+        "diagramType": null,
+        "qualityProfile": "showcase",
+        "primaryLabelCollisions": [],
+        "primaryLabelCheckStatus": "unavailable",
+        "ok": true,
+        "readerWidth": 1054,
+        "diagramWidth": 1028,
+        "pageComposition": {
+          "bodyPaddingPx": 20,
+          "headerPx": 56,
+          "diagramChromePx": 82,
+          "svgPx": 1002,
+          "cardsPx": 100,
+          "viewBoxHeight": 684
+        },
+        "viewBoxWidth": 702,
+        "workflowLanes": [
+          {
+            "frameId": "lane-0",
+            "heightPx": 176,
+            "nodeCount": 1,
+            "nodeIds": [
+              "run"
+            ],
+            "nodeSpanPx": 105,
+            "spaceAboveNodesPx": 57,
+            "spaceBelowNodesPx": 13
+          },
+          {
+            "frameId": "lane-1",
+            "heightPx": 176,
+            "nodeCount": 1,
+            "nodeIds": [
+              "build"
+            ],
+            "nodeSpanPx": 105,
+            "spaceAboveNodesPx": 57,
+            "spaceBelowNodesPx": 13
+          },
+          {
+            "frameId": "lane-2",
+            "heightPx": 176,
+            "nodeCount": 1,
+            "nodeIds": [
+              "http"
+            ],
+            "nodeSpanPx": 105,
+            "spaceAboveNodesPx": 57,
+            "spaceBelowNodesPx": 13
+          },
+          {
+            "frameId": "lane-3",
+            "heightPx": 176,
+            "nodeCount": 1,
+            "nodeIds": [
+              "ret"
+            ],
+            "nodeSpanPx": 105,
+            "spaceAboveNodesPx": 57,
+            "spaceBelowNodesPx": 13
+          }
+        ],
+        "minimumProjectedNodeTextPx": 11,
+        "minimumProjectedNonEdgeTextPx": 11,
+        "minimumProjectedEdgeTextPx": 11,
+        "minimumProjectedNodeText": "reads crate path",
+        "minimumProjectedNodeTextDetail": "context",
+        "minimumProjectedNodeTextOwner": {
+          "kind": "node",
+          "id": "run"
+        },
+        "minimumRequiredNodeTextPx": 6,
+        "readabilityOk": true,
+        "hasLegend": true,
+        "hasNavigationDock": true,
+        "legendDockIntersectionArea": 0,
+        "dockStageIntersectionArea": 0,
+        "dockStageGap": 10,
+        "requiredDockStageGap": 10,
+        "viewerChromeStageOk": true,
+        "viewerChromeReserve": 56,
+        "viewerChromeActive": true,
+        "viewerChromeOk": true,
+        "resolvedTheme": "light"
+      }
+    ]
+  },
+  "themeStates": {
+    "status": "pass",
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 900,
+        "requestedTheme": "light",
+        "resolvedTheme": "light",
+        "ok": true
+      },
+      {
+        "width": 1600,
+        "height": 1000,
+        "requestedTheme": "light",
+        "resolvedTheme": "light",
+        "ok": true
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "requestedTheme": "light",
+        "resolvedTheme": "light",
+        "ok": true
+      },
+      {
+        "width": 2048,
+        "height": 1320,
+        "requestedTheme": "light",
+        "resolvedTheme": "light",
+        "ok": true
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "requestedTheme": "dark",
+        "resolvedTheme": "dark",
+        "ok": true
+      },
+      {
+        "width": 2048,
+        "height": 1320,
+        "requestedTheme": "dark",
+        "resolvedTheme": "dark",
+        "ok": true
+      }
+    ]
+  },
+  "readability": {
+    "status": "pass",
+    "minimumProjectedNodeTextPx": 6,
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light",
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scrollWidth": 1440,
+        "scrollHeight": 900,
+        "overflowX": false,
+        "overflowY": false,
+        "verticalScrollAccepted": false,
+        "overflowDisposition": "contained",
+        "readerLayout": "adaptive",
+        "readerOverflow": null,
+        "readerFit": "intrinsic-height",
+        "diagramType": null,
+        "qualityProfile": "showcase",
+        "primaryLabelCollisions": [],
+        "primaryLabelCheckStatus": "unavailable",
+        "ok": true,
+        "readerWidth": 960,
+        "diagramWidth": 597,
+        "pageComposition": {
+          "bodyPaddingPx": 20,
+          "headerPx": 56,
+          "diagramChromePx": 82,
+          "svgPx": 582,
+          "cardsPx": 100,
+          "viewBoxHeight": 684
+        },
+        "viewBoxWidth": 702,
+        "workflowLanes": [
+          {
+            "frameId": "lane-0",
+            "heightPx": 102,
+            "nodeCount": 1,
+            "nodeIds": [
+              "run"
+            ],
+            "nodeSpanPx": 61,
+            "spaceAboveNodesPx": 33,
+            "spaceBelowNodesPx": 8
+          },
+          {
+            "frameId": "lane-1",
+            "heightPx": 102,
+            "nodeCount": 1,
+            "nodeIds": [
+              "build"
+            ],
+            "nodeSpanPx": 61,
+            "spaceAboveNodesPx": 33,
+            "spaceBelowNodesPx": 8
+          },
+          {
+            "frameId": "lane-2",
+            "heightPx": 102,
+            "nodeCount": 1,
+            "nodeIds": [
+              "http"
+            ],
+            "nodeSpanPx": 61,
+            "spaceAboveNodesPx": 33,
+            "spaceBelowNodesPx": 8
+          },
+          {
+            "frameId": "lane-3",
+            "heightPx": 102,
+            "nodeCount": 1,
+            "nodeIds": [
+              "ret"
+            ],
+            "nodeSpanPx": 61,
+            "spaceAboveNodesPx": 33,
+            "spaceBelowNodesPx": 8
+          }
+        ],
+        "minimumProjectedNodeTextPx": 9.354700854700855,
+        "minimumProjectedNonEdgeTextPx": 9.354700854700855,
+        "minimumProjectedEdgeTextPx": 9.354700854700855,
+        "minimumProjectedNodeText": "reads crate path",
+        "minimumProjectedNodeTextDetail": "context",
+        "minimumProjectedNodeTextOwner": {
+          "kind": "node",
+          "id": "run"
+        },
+        "minimumRequiredNodeTextPx": 6,
+        "readabilityOk": true,
+        "hasLegend": true,
+        "hasNavigationDock": true,
+        "legendDockIntersectionArea": 0,
+        "dockStageIntersectionArea": 0,
+        "dockStageGap": 10,
+        "requiredDockStageGap": 10,
+        "viewerChromeStageOk": true,
+        "viewerChromeReserve": 56,
+        "viewerChromeActive": true,
+        "viewerChromeOk": true,
+        "resolvedTheme": "light"
+      },
+      {
+        "width": 1600,
+        "height": 1000,
+        "theme": "light",
+        "innerWidth": 1600,
+        "innerHeight": 1000,
+        "scrollWidth": 1600,
+        "scrollHeight": 1000,
+        "overflowX": false,
+        "overflowY": false,
+        "verticalScrollAccepted": false,
+        "overflowDisposition": "contained",
+        "readerLayout": "adaptive",
+        "readerOverflow": null,
+        "readerFit": "intrinsic-height",
+        "diagramType": null,
+        "qualityProfile": "showcase",
+        "primaryLabelCollisions": [],
+        "primaryLabelCheckStatus": "unavailable",
+        "ok": true,
+        "readerWidth": 960,
+        "diagramWidth": 700,
+        "pageComposition": {
+          "bodyPaddingPx": 20,
+          "headerPx": 56,
+          "diagramChromePx": 82,
+          "svgPx": 682,
+          "cardsPx": 100,
+          "viewBoxHeight": 684
+        },
+        "viewBoxWidth": 702,
+        "workflowLanes": [
+          {
+            "frameId": "lane-0",
+            "heightPx": 120,
+            "nodeCount": 1,
+            "nodeIds": [
+              "run"
+            ],
+            "nodeSpanPx": 72,
+            "spaceAboveNodesPx": 39,
+            "spaceBelowNodesPx": 9
+          },
+          {
+            "frameId": "lane-1",
+            "heightPx": 120,
+            "nodeCount": 1,
+            "nodeIds": [
+              "build"
+            ],
+            "nodeSpanPx": 72,
+            "spaceAboveNodesPx": 39,
+            "spaceBelowNodesPx": 9
+          },
+          {
+            "frameId": "lane-2",
+            "heightPx": 120,
+            "nodeCount": 1,
+            "nodeIds": [
+              "http"
+            ],
+            "nodeSpanPx": 72,
+            "spaceAboveNodesPx": 39,
+            "spaceBelowNodesPx": 9
+          },
+          {
+            "frameId": "lane-3",
+            "heightPx": 120,
+            "nodeCount": 1,
+            "nodeIds": [
+              "ret"
+            ],
+            "nodeSpanPx": 72,
+            "spaceAboveNodesPx": 39,
+            "spaceBelowNodesPx": 9
+          }
+        ],
+        "minimumProjectedNodeTextPx": 10.96866096866097,
+        "minimumProjectedNonEdgeTextPx": 10.96866096866097,
+        "minimumProjectedEdgeTextPx": 10.96866096866097,
+        "minimumProjectedNodeText": "reads crate path",
+        "minimumProjectedNodeTextDetail": "context",
+        "minimumProjectedNodeTextOwner": {
+          "kind": "node",
+          "id": "run"
+        },
+        "minimumRequiredNodeTextPx": 6,
+        "readabilityOk": true,
+        "hasLegend": true,
+        "hasNavigationDock": true,
+        "legendDockIntersectionArea": 0,
+        "dockStageIntersectionArea": 0,
+        "dockStageGap": 10,
+        "requiredDockStageGap": 10,
+        "viewerChromeStageOk": true,
+        "viewerChromeReserve": 56,
+        "viewerChromeActive": true,
+        "viewerChromeOk": true,
+        "resolvedTheme": "light"
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "theme": "light",
+        "innerWidth": 1920,
+        "innerHeight": 1080,
+        "scrollWidth": 1920,
+        "scrollHeight": 1080,
+        "overflowX": false,
+        "overflowY": false,
+        "verticalScrollAccepted": false,
+        "overflowDisposition": "contained",
+        "readerLayout": "adaptive",
+        "readerOverflow": null,
+        "readerFit": "intrinsic-height",
+        "diagramType": null,
+        "qualityProfile": "showcase",
+        "primaryLabelCollisions": [],
+        "primaryLabelCheckStatus": "unavailable",
+        "ok": true,
+        "readerWidth": 960,
+        "diagramWidth": 782,
+        "pageComposition": {
+          "bodyPaddingPx": 20,
+          "headerPx": 56,
+          "diagramChromePx": 82,
+          "svgPx": 762,
+          "cardsPx": 100,
+          "viewBoxHeight": 684
+        },
+        "viewBoxWidth": 702,
+        "workflowLanes": [
+          {
+            "frameId": "lane-0",
+            "heightPx": 134,
+            "nodeCount": 1,
+            "nodeIds": [
+              "run"
+            ],
+            "nodeSpanPx": 80,
+            "spaceAboveNodesPx": 43,
+            "spaceBelowNodesPx": 10
+          },
+          {
+            "frameId": "lane-1",
+            "heightPx": 134,
+            "nodeCount": 1,
+            "nodeIds": [
+              "build"
+            ],
+            "nodeSpanPx": 80,
+            "spaceAboveNodesPx": 43,
+            "spaceBelowNodesPx": 10
+          },
+          {
+            "frameId": "lane-2",
+            "heightPx": 134,
+            "nodeCount": 1,
+            "nodeIds": [
+              "http"
+            ],
+            "nodeSpanPx": 80,
+            "spaceAboveNodesPx": 43,
+            "spaceBelowNodesPx": 10
+          },
+          {
+            "frameId": "lane-3",
+            "heightPx": 134,
+            "nodeCount": 1,
+            "nodeIds": [
+              "ret"
+            ],
+            "nodeSpanPx": 80,
+            "spaceAboveNodesPx": 43,
+            "spaceBelowNodesPx": 10
+          }
+        ],
+        "minimumProjectedNodeTextPx": 11,
+        "minimumProjectedNonEdgeTextPx": 11,
+        "minimumProjectedEdgeTextPx": 11,
+        "minimumProjectedNodeText": "reads crate path",
+        "minimumProjectedNodeTextDetail": "context",
+        "minimumProjectedNodeTextOwner": {
+          "kind": "node",
+          "id": "run"
+        },
+        "minimumRequiredNodeTextPx": 6,
+        "readabilityOk": true,
+        "hasLegend": true,
+        "hasNavigationDock": true,
+        "legendDockIntersectionArea": 0,
+        "dockStageIntersectionArea": 0,
+        "dockStageGap": 10,
+        "requiredDockStageGap": 10,
+        "viewerChromeStageOk": true,
+        "viewerChromeReserve": 56,
+        "viewerChromeActive": true,
+        "viewerChromeOk": true,
+        "resolvedTheme": "light"
+      },
+      {
+        "width": 2048,
+        "height": 1320,
+        "theme": "light",
+        "innerWidth": 2048,
+        "innerHeight": 1320,
+        "scrollWidth": 2048,
+        "scrollHeight": 1320,
+        "overflowX": false,
+        "overflowY": false,
+        "verticalScrollAccepted": false,
+        "overflowDisposition": "contained",
+        "readerLayout": "adaptive",
+        "readerOverflow": null,
+        "readerFit": "intrinsic-height",
+        "diagramType": null,
+        "qualityProfile": "showcase",
+        "primaryLabelCollisions": [],
+        "primaryLabelCheckStatus": "unavailable",
+        "ok": true,
+        "readerWidth": 1054,
+        "diagramWidth": 1028,
+        "pageComposition": {
+          "bodyPaddingPx": 20,
+          "headerPx": 56,
+          "diagramChromePx": 82,
+          "svgPx": 1002,
+          "cardsPx": 100,
+          "viewBoxHeight": 684
+        },
+        "viewBoxWidth": 702,
+        "workflowLanes": [
+          {
+            "frameId": "lane-0",
+            "heightPx": 176,
+            "nodeCount": 1,
+            "nodeIds": [
+              "run"
+            ],
+            "nodeSpanPx": 105,
+            "spaceAboveNodesPx": 57,
+            "spaceBelowNodesPx": 13
+          },
+          {
+            "frameId": "lane-1",
+            "heightPx": 176,
+            "nodeCount": 1,
+            "nodeIds": [
+              "build"
+            ],
+            "nodeSpanPx": 105,
+            "spaceAboveNodesPx": 57,
+            "spaceBelowNodesPx": 13
+          },
+          {
+            "frameId": "lane-2",
+            "heightPx": 176,
+            "nodeCount": 1,
+            "nodeIds": [
+              "http"
+            ],
+            "nodeSpanPx": 105,
+            "spaceAboveNodesPx": 57,
+            "spaceBelowNodesPx": 13
+          },
+          {
+            "frameId": "lane-3",
+            "heightPx": 176,
+            "nodeCount": 1,
+            "nodeIds": [
+              "ret"
+            ],
+            "nodeSpanPx": 105,
+            "spaceAboveNodesPx": 57,
+            "spaceBelowNodesPx": 13
+          }
+        ],
+        "minimumProjectedNodeTextPx": 11,
+        "minimumProjectedNonEdgeTextPx": 11,
+        "minimumProjectedEdgeTextPx": 11,
+        "minimumProjectedNodeText": "reads crate path",
+        "minimumProjectedNodeTextDetail": "context",
+        "minimumProjectedNodeTextOwner": {
+          "kind": "node",
+          "id": "run"
+        },
+        "minimumRequiredNodeTextPx": 6,
+        "readabilityOk": true,
+        "hasLegend": true,
+        "hasNavigationDock": true,
+        "legendDockIntersectionArea": 0,
+        "dockStageIntersectionArea": 0,
+        "dockStageGap": 10,
+        "requiredDockStageGap": 10,
+        "viewerChromeStageOk": true,
+        "viewerChromeReserve": 56,
+        "viewerChromeActive": true,
+        "viewerChromeOk": true,
+        "resolvedTheme": "light"
+      }
+    ]
+  },
+  "viewerChrome": {
+    "status": "pass",
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light",
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scrollWidth": 1440,
+        "scrollHeight": 900,
+        "overflowX": false,
+        "overflowY": false,
+        "verticalScrollAccepted": false,
+        "overflowDisposition": "contained",
+        "readerLayout": "adaptive",
+        "readerOverflow": null,
+        "readerFit": "intrinsic-height",
+        "diagramType": null,
+        "qualityProfile": "showcase",
+        "primaryLabelCollisions": [],
+        "primaryLabelCheckStatus": "unavailable",
+        "ok": true,
+        "readerWidth": 960,
+        "diagramWidth": 597,
+        "pageComposition": {
+          "bodyPaddingPx": 20,
+          "headerPx": 56,
+          "diagramChromePx": 82,
+          "svgPx": 582,
+          "cardsPx": 100,
+          "viewBoxHeight": 684
+        },
+        "viewBoxWidth": 702,
+        "workflowLanes": [
+          {
+            "frameId": "lane-0",
+            "heightPx": 102,
+            "nodeCount": 1,
+            "nodeIds": [
+              "run"
+            ],
+            "nodeSpanPx": 61,
+            "spaceAboveNodesPx": 33,
+            "spaceBelowNodesPx": 8
+          },
+          {
+            "frameId": "lane-1",
+            "heightPx": 102,
+            "nodeCount": 1,
+            "nodeIds": [
+              "build"
+            ],
+            "nodeSpanPx": 61,
+            "spaceAboveNodesPx": 33,
+            "spaceBelowNodesPx": 8
+          },
+          {
+            "frameId": "lane-2",
+            "heightPx": 102,
+            "nodeCount": 1,
+            "nodeIds": [
+              "http"
+            ],
+            "nodeSpanPx": 61,
+            "spaceAboveNodesPx": 33,
+            "spaceBelowNodesPx": 8
+          },
+          {
+            "frameId": "lane-3",
+            "heightPx": 102,
+            "nodeCount": 1,
+            "nodeIds": [
+              "ret"
+            ],
+            "nodeSpanPx": 61,
+            "spaceAboveNodesPx": 33,
+            "spaceBelowNodesPx": 8
+          }
+        ],
+        "minimumProjectedNodeTextPx": 9.354700854700855,
+        "minimumProjectedNonEdgeTextPx": 9.354700854700855,
+        "minimumProjectedEdgeTextPx": 9.354700854700855,
+        "minimumProjectedNodeText": "reads crate path",
+        "minimumProjectedNodeTextDetail": "context",
+        "minimumProjectedNodeTextOwner": {
+          "kind": "node",
+          "id": "run"
+        },
+        "minimumRequiredNodeTextPx": 6,
+        "readabilityOk": true,
+        "hasLegend": true,
+        "hasNavigationDock": true,
+        "legendDockIntersectionArea": 0,
+        "dockStageIntersectionArea": 0,
+        "dockStageGap": 10,
+        "requiredDockStageGap": 10,
+        "viewerChromeStageOk": true,
+        "viewerChromeReserve": 56,
+        "viewerChromeActive": true,
+        "viewerChromeOk": true,
+        "resolvedTheme": "light"
+      },
+      {
+        "width": 1600,
+        "height": 1000,
+        "theme": "light",
+        "innerWidth": 1600,
+        "innerHeight": 1000,
+        "scrollWidth": 1600,
+        "scrollHeight": 1000,
+        "overflowX": false,
+        "overflowY": false,
+        "verticalScrollAccepted": false,
+        "overflowDisposition": "contained",
+        "readerLayout": "adaptive",
+        "readerOverflow": null,
+        "readerFit": "intrinsic-height",
+        "diagramType": null,
+        "qualityProfile": "showcase",
+        "primaryLabelCollisions": [],
+        "primaryLabelCheckStatus": "unavailable",
+        "ok": true,
+        "readerWidth": 960,
+        "diagramWidth": 700,
+        "pageComposition": {
+          "bodyPaddingPx": 20,
+          "headerPx": 56,
+          "diagramChromePx": 82,
+          "svgPx": 682,
+          "cardsPx": 100,
+          "viewBoxHeight": 684
+        },
+        "viewBoxWidth": 702,
+        "workflowLanes": [
+          {
+            "frameId": "lane-0",
+            "heightPx": 120,
+            "nodeCount": 1,
+            "nodeIds": [
+              "run"
+            ],
+            "nodeSpanPx": 72,
+            "spaceAboveNodesPx": 39,
+            "spaceBelowNodesPx": 9
+          },
+          {
+            "frameId": "lane-1",
+            "heightPx": 120,
+            "nodeCount": 1,
+            "nodeIds": [
+              "build"
+            ],
+            "nodeSpanPx": 72,
+            "spaceAboveNodesPx": 39,
+            "spaceBelowNodesPx": 9
+          },
+          {
+            "frameId": "lane-2",
+            "heightPx": 120,
+            "nodeCount": 1,
+            "nodeIds": [
+              "http"
+            ],
+            "nodeSpanPx": 72,
+            "spaceAboveNodesPx": 39,
+            "spaceBelowNodesPx": 9
+          },
+          {
+            "frameId": "lane-3",
+            "heightPx": 120,
+            "nodeCount": 1,
+            "nodeIds": [
+              "ret"
+            ],
+            "nodeSpanPx": 72,
+            "spaceAboveNodesPx": 39,
+            "spaceBelowNodesPx": 9
+          }
+        ],
+        "minimumProjectedNodeTextPx": 10.96866096866097,
+        "minimumProjectedNonEdgeTextPx": 10.96866096866097,
+        "minimumProjectedEdgeTextPx": 10.96866096866097,
+        "minimumProjectedNodeText": "reads crate path",
+        "minimumProjectedNodeTextDetail": "context",
+        "minimumProjectedNodeTextOwner": {
+          "kind": "node",
+          "id": "run"
+        },
+        "minimumRequiredNodeTextPx": 6,
+        "readabilityOk": true,
+        "hasLegend": true,
+        "hasNavigationDock": true,
+        "legendDockIntersectionArea": 0,
+        "dockStageIntersectionArea": 0,
+        "dockStageGap": 10,
+        "requiredDockStageGap": 10,
+        "viewerChromeStageOk": true,
+        "viewerChromeReserve": 56,
+        "viewerChromeActive": true,
+        "viewerChromeOk": true,
+        "resolvedTheme": "light"
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "theme": "light",
+        "innerWidth": 1920,
+        "innerHeight": 1080,
+        "scrollWidth": 1920,
+        "scrollHeight": 1080,
+        "overflowX": false,
+        "overflowY": false,
+        "verticalScrollAccepted": false,
+        "overflowDisposition": "contained",
+        "readerLayout": "adaptive",
+        "readerOverflow": null,
+        "readerFit": "intrinsic-height",
+        "diagramType": null,
+        "qualityProfile": "showcase",
+        "primaryLabelCollisions": [],
+        "primaryLabelCheckStatus": "unavailable",
+        "ok": true,
+        "readerWidth": 960,
+        "diagramWidth": 782,
+        "pageComposition": {
+          "bodyPaddingPx": 20,
+          "headerPx": 56,
+          "diagramChromePx": 82,
+          "svgPx": 762,
+          "cardsPx": 100,
+          "viewBoxHeight": 684
+        },
+        "viewBoxWidth": 702,
+        "workflowLanes": [
+          {
+            "frameId": "lane-0",
+            "heightPx": 134,
+            "nodeCount": 1,
+            "nodeIds": [
+              "run"
+            ],
+            "nodeSpanPx": 80,
+            "spaceAboveNodesPx": 43,
+            "spaceBelowNodesPx": 10
+          },
+          {
+            "frameId": "lane-1",
+            "heightPx": 134,
+            "nodeCount": 1,
+            "nodeIds": [
+              "build"
+            ],
+            "nodeSpanPx": 80,
+            "spaceAboveNodesPx": 43,
+            "spaceBelowNodesPx": 10
+          },
+          {
+            "frameId": "lane-2",
+            "heightPx": 134,
+            "nodeCount": 1,
+            "nodeIds": [
+              "http"
+            ],
+            "nodeSpanPx": 80,
+            "spaceAboveNodesPx": 43,
+            "spaceBelowNodesPx": 10
+          },
+          {
+            "frameId": "lane-3",
+            "heightPx": 134,
+            "nodeCount": 1,
+            "nodeIds": [
+              "ret"
+            ],
+            "nodeSpanPx": 80,
+            "spaceAboveNodesPx": 43,
+            "spaceBelowNodesPx": 10
+          }
+        ],
+        "minimumProjectedNodeTextPx": 11,
+        "minimumProjectedNonEdgeTextPx": 11,
+        "minimumProjectedEdgeTextPx": 11,
+        "minimumProjectedNodeText": "reads crate path",
+        "minimumProjectedNodeTextDetail": "context",
+        "minimumProjectedNodeTextOwner": {
+          "kind": "node",
+          "id": "run"
+        },
+        "minimumRequiredNodeTextPx": 6,
+        "readabilityOk": true,
+        "hasLegend": true,
+        "hasNavigationDock": true,
+        "legendDockIntersectionArea": 0,
+        "dockStageIntersectionArea": 0,
+        "dockStageGap": 10,
+        "requiredDockStageGap": 10,
+        "viewerChromeStageOk": true,
+        "viewerChromeReserve": 56,
+        "viewerChromeActive": true,
+        "viewerChromeOk": true,
+        "resolvedTheme": "light"
+      },
+      {
+        "width": 2048,
+        "height": 1320,
+        "theme": "light",
+        "innerWidth": 2048,
+        "innerHeight": 1320,
+        "scrollWidth": 2048,
+        "scrollHeight": 1320,
+        "overflowX": false,
+        "overflowY": false,
+        "verticalScrollAccepted": false,
+        "overflowDisposition": "contained",
+        "readerLayout": "adaptive",
+        "readerOverflow": null,
+        "readerFit": "intrinsic-height",
+        "diagramType": null,
+        "qualityProfile": "showcase",
+        "primaryLabelCollisions": [],
+        "primaryLabelCheckStatus": "unavailable",
+        "ok": true,
+        "readerWidth": 1054,
+        "diagramWidth": 1028,
+        "pageComposition": {
+          "bodyPaddingPx": 20,
+          "headerPx": 56,
+          "diagramChromePx": 82,
+          "svgPx": 1002,
+          "cardsPx": 100,
+          "viewBoxHeight": 684
+        },
+        "viewBoxWidth": 702,
+        "workflowLanes": [
+          {
+            "frameId": "lane-0",
+            "heightPx": 176,
+            "nodeCount": 1,
+            "nodeIds": [
+              "run"
+            ],
+            "nodeSpanPx": 105,
+            "spaceAboveNodesPx": 57,
+            "spaceBelowNodesPx": 13
+          },
+          {
+            "frameId": "lane-1",
+            "heightPx": 176,
+            "nodeCount": 1,
+            "nodeIds": [
+              "build"
+            ],
+            "nodeSpanPx": 105,
+            "spaceAboveNodesPx": 57,
+            "spaceBelowNodesPx": 13
+          },
+          {
+            "frameId": "lane-2",
+            "heightPx": 176,
+            "nodeCount": 1,
+            "nodeIds": [
+              "http"
+            ],
+            "nodeSpanPx": 105,
+            "spaceAboveNodesPx": 57,
+            "spaceBelowNodesPx": 13
+          },
+          {
+            "frameId": "lane-3",
+            "heightPx": 176,
+            "nodeCount": 1,
+            "nodeIds": [
+              "ret"
+            ],
+            "nodeSpanPx": 105,
+            "spaceAboveNodesPx": 57,
+            "spaceBelowNodesPx": 13
+          }
+        ],
+        "minimumProjectedNodeTextPx": 11,
+        "minimumProjectedNonEdgeTextPx": 11,
+        "minimumProjectedEdgeTextPx": 11,
+        "minimumProjectedNodeText": "reads crate path",
+        "minimumProjectedNodeTextDetail": "context",
+        "minimumProjectedNodeTextOwner": {
+          "kind": "node",
+          "id": "run"
+        },
+        "minimumRequiredNodeTextPx": 6,
+        "readabilityOk": true,
+        "hasLegend": true,
+        "hasNavigationDock": true,
+        "legendDockIntersectionArea": 0,
+        "dockStageIntersectionArea": 0,
+        "dockStageGap": 10,
+        "requiredDockStageGap": 10,
+        "viewerChromeStageOk": true,
+        "viewerChromeReserve": 56,
+        "viewerChromeActive": true,
+        "viewerChromeOk": true,
+        "resolvedTheme": "light"
+      }
+    ]
+  },
+  "captures": {
+    "status": "not-requested",
+    "screenshots": [],
+    "contactSheet": null
+  },
+  "sidecars": {
+    "receipt": "sc34-rust-build-script-workflow.browser-check.json",
+    "files": []
+  }
+}

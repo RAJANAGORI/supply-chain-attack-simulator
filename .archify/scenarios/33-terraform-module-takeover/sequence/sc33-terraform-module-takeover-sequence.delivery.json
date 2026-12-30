@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "cd1f6c59-ff88-4cce-9609-7dbb4ba95419",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/33-terraform-module-takeover/sequence/candidate.json",
+  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/33-terraform-module-takeover/sequence/sc33-terraform-module-takeover-sequence.html",
+  "specification": {
+    "sha256": "d47903711f84a00b3eb89dd26e18abd3b37b06fdbd8307cab23a9110ff745a4c",
+    "bytes": 4047
+  },
+  "artifact": {
+    "sha256": "4ba6a8f46c2257b4eecec81e333b3af024bc33632dc3c82eb766b575fa1ddcd5",
+    "bytes": 848833
+  }
+}

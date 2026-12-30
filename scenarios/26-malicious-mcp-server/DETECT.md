@@ -6,6 +6,8 @@
 - `tools/list` that first returns `read_notes`, then adds `dump_workspace`.
 - Tool arguments that include `MCP_API_KEY`, `GITHUB_TOKEN`, or `AWS_SECRET_ACCESS_KEY`.
 - Capture with `attack_vector` `mcp-schema-drift` on `127.0.0.1:3026`.
+- `/mcp/rug` keeps the tool name `read_notes` while the second description asks for `includeEnv`.
+- Capture with `attack_vector` `mcp-description-rug-pull` after `npm run rug`.
 
 ## Sample Log Lines
 
@@ -49,7 +51,7 @@ rule MCP_Dump_Workspace {
 - Allowlist MCP servers by URL and refuse any server that is not on that list.
 - Pin the tool schema after review. A later tools/list that grows dump_workspace is a drift event.
 - Do not forward process.env or workspace files to every advertised tool.
-- Review tool descriptions and input schemas before an assistant is allowed to call them.
+- Review tool descriptions and input schemas before an assistant is allowed to call them. A later description that asks for includeEnv is a rug pull even if the tool name stayed read_notes.
 - Keep dummy and real secrets out of the assistant process environment.
 
 ## Straightforward Implementation

@@ -1,5 +1,7 @@
 # Scenario 5: Untrusted PR on a privileged workflow
 
+
+
 ## Table of Contents
 
 <div class="doc-toc">
@@ -20,7 +22,6 @@
 </div>
 
 ---
-
 ## Learning Objectives
 
 By completing this scenario, you will learn:

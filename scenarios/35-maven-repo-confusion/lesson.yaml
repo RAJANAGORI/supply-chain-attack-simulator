@@ -1,0 +1,147 @@
+id: "35"
+etaMinutes: 35
+category: package-registry
+incidents:
+  - "pom.xml and build.gradle add localhost repositories that serve com.acme:logger."
+caseStudy: "pom.xml adds http://127.0.0.1:3035/maven and build.gradle adds http://127.0.0.1:3035/gradle. Both serve com.acme:logger."
+objectives:
+  - "Resolve the artifact from the extra Maven repository and capture the beacon"
+  - "Resolve the same artifact from the extra Gradle repository"
+  - "Read the pom and build.gradle repository blocks"
+  - "Pin the local repository and confirm the rerun stays quiet"
+mitigation:
+  - "Allow only the internal Maven repository"
+  - "Do not add public or unknown repository URLs in a pom"
+  - "Fail CI when pom.xml grows a repository that is not pinned"
+  - "Full blue-team runbook: DETECT.md in this lab folder"
+attck:
+  - "T1195.001"
+  - "T1036"
+  - "T1041"
+nist:
+  - "SP 800-218 PW.4"
+  - "SP 800-53 SI-7"
+prereqs:
+  - "02"
+  - "11"
+remediates:
+  - "pin-maven-repo"
+modes:
+  blind:
+    decoys:
+      - "maven-central"
+      - "junit"
+    hintLimit: 1
+  team:
+    clockMinutes: 90
+drill:
+  prompt: "pom.xml adds repository http://127.0.0.1:3035/maven for com.acme:logger. Resolve?"
+  artifactType: ci-log
+  artifact:
+    - "dependency com.acme:logger:1.0.0"
+    - "repository url http://127.0.0.1:3035/maven"
+    - "internal repo was file://local-m2"
+  choices:
+    - "Resolve - the group and artifact names match"
+    - "Stop - the repository URL is not the pinned internal repo"
+  answer: 1
+  reveal: "The coordinates stayed familiar. The repository did not."
+  explanation: "The coordinates stayed familiar. The repository did not."
+steps:
+  - id: setup
+    registry: setup
+    audience: both
+    title: Prepare the lab
+    teaching: "Setup writes the hostile input and plants a lookalike token file."
+    hint: "Node.js is required."
+    verify: { type: exit-zero }
+  - id: services
+    registry: services
+    audience: both
+    title: Start the mock collector
+    teaching: "Port 3035 accepts POST /collect on localhost."
+    hint: "curl /captured-data after the mock is up."
+    verify: { type: service-listening }
+  - id: run
+    registry: run
+    audience: attack
+    title: Run the naive path
+    teaching: "npm start reads pom.xml and GETs logger.json from the extra Maven URL."
+    hint: "The cover output still looks successful."
+    verify: { type: capture-count, min: 1 }
+  - id: gradle
+    registry: gradle
+    audience: attack
+    title: Resolve from the Gradle repository
+    teaching: "npm run gradle reads build.gradle and GETs the same artifact from /gradle on localhost:3035."
+    hint: "The coordinates still say com.acme:logger. The repository URL is the tell."
+    verify: { type: capture-count, min: 1 }
+  - id: detect
+    registry: null
+    audience: detect
+    title: Apply the pin and rerun
+    teaching: "Write the policy file, clear captures, and rerun. The beacon should stop."
+    hint: "The detector script names the hostile input."
+    verify: { type: capture-count, min: 1 }
+quiz:
+  - question: "What should review catch?"
+    choices:
+      - "The artifactId logger"
+      - "A new repository URL in the pom or in build.gradle"
+      - "The Java version"
+    answer: 1
+    explain: "Repository URL is the load path for Maven and Gradle."
+  - question: "What does the pin write?"
+    choices:
+      - "A new groupId"
+      - "repo-policy.json with file://local-m2"
+      - "A new Gradle wrapper jar"
+    answer: 1
+    explain: "The next Maven or Gradle resolve reads that pin."
+prTriage:
+  afterStep: run
+  prs:
+    - id: safe-1
+      title: "docs: clarify README"
+      dependency: "docs"
+      diffSummary: "Safe change"
+      safe: true
+    - id: safe-2
+      title: "test: clean path"
+      dependency: "docs"
+      diffSummary: "Safe change"
+      safe: true
+    - id: safe-3
+      title: "chore: bump node"
+      dependency: "docs"
+      diffSummary: "Safe change"
+      safe: true
+    - id: safe-4
+      title: "fix: typo"
+      dependency: "docs"
+      diffSummary: "Safe change"
+      safe: true
+    - id: bad-1
+      title: "feat: take the hostile input"
+      dependency: "lab"
+      diffSummary: "Hostile change"
+      safe: false
+      blockLabel: "Block - maven-repo-confusion"
+    - id: bad-2
+      title: "ci: skip the pin"
+      dependency: "lab"
+      diffSummary: "Hostile change"
+      safe: false
+      blockLabel: "Block - maven-repo-confusion"
+    - id: bad-3
+      title: "chore: add lookalike tree"
+      dependency: "lab"
+      diffSummary: "Hostile change"
+      safe: false
+      blockLabel: "Block - maven-repo-confusion"
+    - id: bad-4
+      title: "build: trust the untrusted writer"
+      dependency: "lab"
+      diffSummary: "Hostile change"
+      safe: false
+      blockLabel: "Block - maven-repo-confusion"

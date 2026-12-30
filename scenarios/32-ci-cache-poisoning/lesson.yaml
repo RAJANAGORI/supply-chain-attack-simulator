@@ -1,0 +1,139 @@
+id: "32"
+etaMinutes: 35
+category: ci-cd
+incidents:
+  - "The PR job writes cache key shared-build. The release job restores that key and runs whatever landed there."
+caseStudy: "The PR job writes cache key shared-build. The release job restores that key and runs whatever landed there."
+objectives:
+  - "Restore the poisoned cache and capture the beacon"
+  - "Read which ref wrote the cache"
+  - "Scope restore to main and confirm the rerun stays quiet"
+mitigation:
+  - "Do not restore a cache written by an untrusted pull request"
+  - "Include the git ref in the cache key"
+  - "Fail release when cache metadata ref is not main"
+  - "Full blue-team runbook: DETECT.md in this lab folder"
+attck:
+  - "T1195.002"
+  - "T1059.007"
+  - "T1041"
+nist:
+  - "SP 800-218 PW.4"
+  - "SP 800-53 SI-7"
+prereqs:
+  - "05"
+  - "16"
+remediates:
+  - "scope-cache-ref"
+modes:
+  blind:
+    decoys:
+      - "npm-cache"
+      - "actions-cache-hit"
+    hintLimit: 1
+  team:
+    clockMinutes: 90
+drill:
+  prompt: "PR 482 wrote cache key shared-build. The release job restores shared-build. Continue?"
+  artifactType: ci-log
+  artifact:
+    - "cache key: shared-build"
+    - "writer ref: refs/pull/482/head"
+    - "reader: release.yml on main"
+  choices:
+    - "Restore it - the key name matches"
+    - "Stop - the writer was an untrusted PR ref"
+  answer: 1
+  reveal: "Cache poisoning is a ref problem. The key matched. The writer did not."
+  explanation: "Cache poisoning is a ref problem. The key matched. The writer did not."
+steps:
+  - id: setup
+    registry: setup
+    audience: both
+    title: Prepare the lab
+    teaching: "Setup writes the hostile input and plants a lookalike token file."
+    hint: "Node.js is required."
+    verify: { type: exit-zero }
+  - id: services
+    registry: services
+    audience: both
+    title: Start the mock collector
+    teaching: "Port 3032 accepts POST /collect on localhost."
+    hint: "curl /captured-data after the mock is up."
+    verify: { type: service-listening }
+  - id: run
+    registry: run
+    audience: attack
+    title: Run the naive path
+    teaching: "The victim trusts the hostile input when TESTBENCH_MODE is enabled."
+    hint: "The cover output still looks successful."
+    verify: { type: capture-count, min: 1 }
+  - id: detect
+    registry: null
+    audience: detect
+    title: Apply the pin and rerun
+    teaching: "Write the policy file, clear captures, and rerun. The beacon should stop."
+    hint: "The detector script names the hostile input."
+    verify: { type: capture-count, min: 1 }
+quiz:
+  - question: "What made the restore unsafe?"
+    choices:
+      - "The cache used gzip"
+      - "The release job restored a cache written by a PR ref"
+      - "The key was named shared-build"
+    answer: 1
+    explain: "Untrusted writers must not feed privileged restores."
+  - question: "What should the cache key include?"
+    choices:
+      - "Only the lockfile hash"
+      - "The trusted ref, plus the lockfile hash"
+      - "The PR number alone"
+    answer: 1
+    explain: "Ref scoping keeps PR caches out of release."
+prTriage:
+  afterStep: run
+  prs:
+    - id: safe-1
+      title: "docs: clarify README"
+      dependency: "docs"
+      diffSummary: "Safe change"
+      safe: true
+    - id: safe-2
+      title: "test: clean path"
+      dependency: "docs"
+      diffSummary: "Safe change"
+      safe: true
+    - id: safe-3
+      title: "chore: bump node"
+      dependency: "docs"
+      diffSummary: "Safe change"
+      safe: true
+    - id: safe-4
+      title: "fix: typo"
+      dependency: "docs"
+      diffSummary: "Safe change"
+      safe: true
+    - id: bad-1
+      title: "feat: take the hostile input"
+      dependency: "lab"
+      diffSummary: "Hostile change"
+      safe: false
+      blockLabel: "Block - ci-cache-poisoning"
+    - id: bad-2
+      title: "ci: skip the pin"
+      dependency: "lab"
+      diffSummary: "Hostile change"
+      safe: false
+      blockLabel: "Block - ci-cache-poisoning"
+    - id: bad-3
+      title: "chore: add lookalike tree"
+      dependency: "lab"
+      diffSummary: "Hostile change"
+      safe: false
+      blockLabel: "Block - ci-cache-poisoning"
+    - id: bad-4
+      title: "build: trust the untrusted writer"
+      dependency: "lab"
+      diffSummary: "Hostile change"
+      safe: false
+      blockLabel: "Block - ci-cache-poisoning"

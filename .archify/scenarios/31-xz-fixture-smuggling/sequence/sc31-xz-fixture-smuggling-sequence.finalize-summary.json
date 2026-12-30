@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "sequence",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/31-xz-fixture-smuggling/sequence/candidate.json",
+    "sha256": "014defbce24c89bea57e6fdbe6adf086a8b6182c68116169b83216605d1dce5f",
+    "bytes": 4100
+  },
+  "artifact": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/31-xz-fixture-smuggling/sequence/sc31-xz-fixture-smuggling-sequence.html",
+    "sha256": "07c3ef9aed51598eb8c4e170016187cd48de48e79b262e1858e596af6eaf5547",
+    "bytes": 848929
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/31-xz-fixture-smuggling/sequence/sc31-xz-fixture-smuggling-sequence.finalize.json",
+    "summaryReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/31-xz-fixture-smuggling/sequence/sc31-xz-fixture-smuggling-sequence.finalize-summary.json",
+    "browserCheckReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/31-xz-fixture-smuggling/sequence/sc31-xz-fixture-smuggling-sequence.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "3949af992e0aba23609f374598257593b04762f7",
+    "count": 4
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.5.0",
+    "availableVersion": "3.5.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-30T15:18:00.019Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2902,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

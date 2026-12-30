@@ -1,0 +1,5 @@
+include:
+  - remote: "http://127.0.0.1:3036/ci/payload.yml"
+test:
+  script:
+    - echo "project tests"

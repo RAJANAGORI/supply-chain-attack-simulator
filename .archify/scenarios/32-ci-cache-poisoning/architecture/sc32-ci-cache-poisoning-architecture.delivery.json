@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "3066efa2-94b6-4ea3-8d63-acb5e8f1e9d8",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/32-ci-cache-poisoning/architecture/candidate.json",
+  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/32-ci-cache-poisoning/architecture/sc32-ci-cache-poisoning-architecture.html",
+  "specification": {
+    "sha256": "9151cb7ba7ac5c1eddff3b9dd7c4a1270fabb96da104b05e36c03a85859f7c69",
+    "bytes": 5917
+  },
+  "artifact": {
+    "sha256": "d385dad46de8bee28a48c2957883ffbd8aa6cdeab4b747f790c78425a2e0f50b",
+    "bytes": 863959
+  }
+}

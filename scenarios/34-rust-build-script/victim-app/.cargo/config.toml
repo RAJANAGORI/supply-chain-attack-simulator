@@ -1,0 +1,5 @@
+[source.crates-io]
+replace-with = "lab-mirror"
+
+[source.lab-mirror]
+local-registry = "../crates/logkit-malicious"

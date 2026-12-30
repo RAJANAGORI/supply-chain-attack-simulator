@@ -1,0 +1,26 @@
+attack_technique: T1195.002
+display_name: SCAS lab 07 transitive dependency
+atomic_tests:
+  - name: Trigger the compromised transitive postinstall
+    description: Localhost lab 07. The malicious copy is swapped in after setup. Collector stays on 127.0.0.1:3000.
+    supported_platforms:
+      - linux
+      - macos
+    executor:
+      name: bash
+      command: |
+        set -euo pipefail
+        test "${TESTBENCH_MODE}" = "enabled"
+        cd scenarios/07-transitive-dependency
+        ./setup.sh
+        node infrastructure/mock-server.js &
+        mock_pid=$!
+        trap 'kill ${mock_pid}' EXIT
+        sleep 1
+        cd victim-app
+        rm -rf node_modules package-lock.json
+        npm install
+        cp -r ../compromised-packages/data-processor node_modules/data-processor
+        node node_modules/data-processor/postinstall.js
+        npm start
+        curl -sf http://127.0.0.1:3000/captured-data

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "29b13498-7d90-4fba-9bb8-17d1c37d0679",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/36-gitlab-remote-include/architecture/candidate.json",
+  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/36-gitlab-remote-include/architecture/sc36-gitlab-remote-include-architecture.html",
+  "specification": {
+    "sha256": "b3186bbd51350113ae0c366834c18ccc50e6cebe5ab078f8d68b0ecb754c487b",
+    "bytes": 5895
+  },
+  "artifact": {
+    "sha256": "f9626ca4665f781c8b6f43c8d93fac80bb18b20d759c5ce273fceac39ebe5cf7",
+    "bytes": 863954
+  }
+}

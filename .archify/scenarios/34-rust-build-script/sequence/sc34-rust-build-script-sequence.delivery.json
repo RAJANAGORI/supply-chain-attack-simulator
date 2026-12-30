@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "9d1909b4-1ba8-4f86-baa1-9d2545ab40f8",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/34-rust-build-script/sequence/candidate.json",
+  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/34-rust-build-script/sequence/sc34-rust-build-script-sequence.html",
+  "specification": {
+    "sha256": "e926c230061cc9a6033feb9b530678929080481b1643cb5afd0444abf45df6b3",
+    "bytes": 4057
+  },
+  "artifact": {
+    "sha256": "14cbfdcb8dd19bd77c7b54f4ebff44e585679838fab59fb66404963188320fda",
+    "bytes": 848876
+  }
+}

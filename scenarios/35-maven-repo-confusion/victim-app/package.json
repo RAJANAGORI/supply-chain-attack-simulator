@@ -1,0 +1,11 @@
+{
+  "name": "victim-35",
+  "version": "1.0.0",
+  "description": "Maven and Gradle repository confusion",
+  "main": "index.js",
+  "scripts": {
+    "start": "node -r ../../_shared/testbench-env.js index.js",
+    "gradle": "node -r ../../_shared/testbench-env.js index.js --gradle",
+    "clean": "node -r ../../_shared/testbench-env.js index.js --clean"
+  }
+}

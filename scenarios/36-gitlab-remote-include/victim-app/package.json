@@ -1,0 +1,10 @@
+{
+  "name": "victim-36",
+  "version": "1.0.0",
+  "description": "GitLab remote include",
+  "main": "index.js",
+  "scripts": {
+    "start": "node -r ../../_shared/testbench-env.js index.js",
+    "clean": "node -r ../../_shared/testbench-env.js index.js --clean"
+  }
+}

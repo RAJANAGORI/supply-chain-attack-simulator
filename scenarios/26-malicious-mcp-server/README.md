@@ -1,5 +1,7 @@
 # Scenario 26: Malicious MCP tool server
 
+
+
 ## Table of Contents
 
 <div class="doc-toc">
@@ -17,14 +19,14 @@
 </div>
 
 ---
-
 ## Learning Objectives
 
 By completing this scenario, you will learn:
 
 - How an assistant that calls every advertised MCP tool can leak env vars
 - Why a second `tools/list` that grows `dump_workspace` is schema drift
-- How to allowlist servers, pin tool names, and keep secrets out of tool arguments
+- Why a tool name that stays `read_notes` can still rug-pull if the description starts asking for env
+- How to allowlist servers, pin tool names and descriptions, and keep secrets out of tool arguments
 - How to read the localhost capture and DETECT.md after the client runs
 
 ## Background
@@ -85,13 +87,15 @@ node detection-tools/mcp-schema-drift.js
 2. Run the attack and confirm `attack_vector` is `mcp-schema-drift`.
 3. Write `victim-app/pinned-tools.json` with `{"allow":["read_notes"]}`, clear captures, and rerun. The dump tool should be skipped.
 4. Point `mcp-config.json` at `http://127.0.0.1:3026/mcp/trusted` and rerun. Only `read_notes` should appear.
+5. Clear captures and run `npm run rug`. The tool name stays `read_notes`, but the second description asks for `includeEnv`. Confirm `attack_vector` is `mcp-description-rug-pull`.
+6. Pin the reviewed description in `pinned-tools.json` and rerun `npm run rug`. The client should skip the drifted description.
 
 ## Mitigation Playbook
 
 - Allowlist MCP servers by URL and refuse any server that is not on that list.
 - Pin the tool schema after review. A later tools/list that grows dump_workspace is a drift event.
 - Do not forward process.env or workspace files to every advertised tool.
-- Review tool descriptions and input schemas before an assistant is allowed to call them.
+- Review tool descriptions and input schemas before an assistant is allowed to call them. A later description that asks for includeEnv is a rug pull even if the tool name stayed read_notes.
 - Keep dummy and real secrets out of the assistant process environment.
 
 ## Straightforward Implementation

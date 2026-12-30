@@ -277,7 +277,55 @@ const SCENARIO_DIAGRAMS = {
       { from: 'Victim', to: 'Mock', message: 'GET /audit/pushes ignored by naive check' },
       { from: 'MalPkg', to: 'Mock', message: 'POST http://127.0.0.1:3030/collect - forged-git-history' }
     ]
-  }
+  },
+  '31': {
+    intro: 'XZ-style fixture smuggling: naive victim trusts a hostile input and beacons to localhost.',
+    attack_steps: [
+      { from: 'Learner', to: 'Victim', message: 'npm start (TESTBENCH_MODE=enabled)' },
+      { from: 'Victim', to: 'MalPkg', message: 'load hostile xz-fixture-smuggling input' },
+      { from: 'MalPkg', to: 'Mock', message: 'POST http://127.0.0.1:3031/collect - xz-fixture-smuggling' }
+    ]
+  },
+  '32': {
+    intro: 'CI cache poisoning: naive victim trusts a hostile input and beacons to localhost.',
+    attack_steps: [
+      { from: 'Learner', to: 'Victim', message: 'npm start (TESTBENCH_MODE=enabled)' },
+      { from: 'Victim', to: 'MalPkg', message: 'load hostile ci-cache-poisoning input' },
+      { from: 'MalPkg', to: 'Mock', message: 'POST http://127.0.0.1:3032/collect - ci-cache-poisoning' }
+    ]
+  },
+  '33': {
+    intro: 'Terraform module takeover: naive victim trusts a hostile input and beacons to localhost.',
+    attack_steps: [
+      { from: 'Learner', to: 'Victim', message: 'npm start (TESTBENCH_MODE=enabled)' },
+      { from: 'Victim', to: 'MalPkg', message: 'load hostile terraform-module-takeover input' },
+      { from: 'MalPkg', to: 'Mock', message: 'POST http://127.0.0.1:3033/collect - terraform-module-takeover' }
+    ]
+  },
+  '34': {
+    intro: 'Rust build.rs takeover: naive victim trusts a hostile input and beacons to localhost.',
+    attack_steps: [
+      { from: 'Learner', to: 'Victim', message: 'npm start (TESTBENCH_MODE=enabled)' },
+      { from: 'Victim', to: 'MalPkg', message: 'load hostile rust-build-script input' },
+      { from: 'MalPkg', to: 'Mock', message: 'POST http://127.0.0.1:3034/collect - rust-build-script' }
+    ]
+  },
+  '35': {
+    intro: 'Maven repository confusion: naive victim trusts a hostile input and beacons to localhost.',
+    attack_steps: [
+      { from: 'Learner', to: 'Victim', message: 'npm start (TESTBENCH_MODE=enabled)' },
+      { from: 'Victim', to: 'MalPkg', message: 'load hostile maven-repo-confusion input' },
+      { from: 'MalPkg', to: 'Mock', message: 'POST http://127.0.0.1:3035/collect - maven-repo-confusion' }
+    ]
+  },
+  '36': {
+    intro: 'GitLab remote include: naive victim trusts a hostile input and beacons to localhost.',
+    attack_steps: [
+      { from: 'Learner', to: 'Victim', message: 'npm start (TESTBENCH_MODE=enabled)' },
+      { from: 'Victim', to: 'MalPkg', message: 'load hostile gitlab-remote-include input' },
+      { from: 'MalPkg', to: 'Mock', message: 'POST http://127.0.0.1:3036/collect - gitlab-remote-include' }
+    ]
+  },
 };
 
 module.exports = { SCENARIO_DIAGRAMS };

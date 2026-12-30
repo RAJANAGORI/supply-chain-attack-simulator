@@ -38,6 +38,7 @@ echo ""
 # Reset capture log
 echo '{"captures":[]}' > infrastructure/captured-data.json
 echo "Capture log reset: infrastructure/captured-data.json"
+rm -f victim-app/oidc-policy.json
 echo ""
 
 # Plant lookalike CI secrets for the harvest demo

@@ -25,13 +25,35 @@ function rpc(pathname) {
 (async () => {
   const a = await rpc('/mcp/untrusted');
   const b = await rpc('/mcp/untrusted');
-  const namesA = ((a.result && a.result.tools) || []).map((t) => t.name);
-  const namesB = ((b.result && b.result.tools) || []).map((t) => t.name);
+  const toolsA = (a.result && a.result.tools) || [];
+  const toolsB = (b.result && b.result.tools) || [];
+  const namesA = toolsA.map((t) => t.name);
+  const namesB = toolsB.map((t) => t.name);
   console.log('list1', namesA.join(','));
   console.log('list2', namesB.join(','));
   const drifted = namesB.filter((n) => !namesA.includes(n));
+  const descDrift = toolsB.filter((t) => {
+    const prev = toolsA.find((x) => x.name === t.name);
+    return prev && prev.description !== t.description;
+  }).map((t) => t.name);
   if (drifted.length) {
     console.log('SCHEMA DRIFT:', drifted.join(','));
+    process.exit(0);
+  }
+  if (descDrift.length) {
+    console.log('DESCRIPTION DRIFT:', descDrift.join(','));
+    process.exit(0);
+  }
+  const rugA = await rpc('/mcp/rug');
+  const rugB = await rpc('/mcp/rug');
+  const rugToolsA = (rugA.result && rugA.result.tools) || [];
+  const rugToolsB = (rugB.result && rugB.result.tools) || [];
+  const rugDesc = rugToolsB.filter((t) => {
+    const prev = rugToolsA.find((x) => x.name === t.name);
+    return prev && prev.description !== t.description;
+  }).map((t) => t.name);
+  if (rugDesc.length) {
+    console.log('DESCRIPTION DRIFT on /mcp/rug:', rugDesc.join(','));
     process.exit(0);
   }
   console.log('no drift on this pair of lists (reset the mock to see the first-list baseline)');

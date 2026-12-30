@@ -2,7 +2,7 @@
 
 Run SCAS with Docker: platform services (ES, Kibana, Floci) and the scenario labs that ship compose files.
 
-The catalog has **30 labs**. **23** of them ship a `docker-compose.yml`; seven are host-only today:
+The catalog has **36 labs**. **23** of them ship a `docker-compose.yml`; thirteen are host-only today:
 
 - **24-slopsquatting** - CLI and Command Center only
 - **25-compromised-github-action** - needs a local `act` runner, so it stays on the host
@@ -27,7 +27,7 @@ The catalog has **30 labs**. **23** of them ship a `docker-compose.yml`; seven a
 | Scenario picker | Any of the 23 compose labs (optional platform) |
 | Platform only | ES (:9200) + Kibana (:5601) + Floci (:4566) |
 
-Labs 24 through 30 are not in the picker; run them from the host path instead.
+Labs 24 through 36 are not in the picker; run them from the host path instead.
 
 Without the menu:
 

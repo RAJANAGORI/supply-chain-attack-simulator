@@ -1,0 +1,21 @@
+attack_technique: T1195.002
+display_name: SCAS lab 05 untrusted PR on a privileged workflow
+atomic_tests:
+  - name: Run the local pull_request_target lab
+    description: Localhost lab 05. Uses run-ci.sh or the documented fallback. Never push the workflow to a real repository.
+    supported_platforms:
+      - linux
+      - macos
+    executor:
+      name: bash
+      command: |
+        set -euo pipefail
+        test "${TESTBENCH_MODE}" = "enabled"
+        cd scenarios/05-build-compromise
+        ./setup.sh
+        node infrastructure/mock-server.js &
+        mock_pid=$!
+        trap 'kill ${mock_pid}' EXIT
+        sleep 1
+        ./run-ci.sh
+        curl -sf http://127.0.0.1:3000/captured-data

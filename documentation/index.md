@@ -6,7 +6,7 @@ Canonical Markdown lives in `documentation/`. The [`docs/`](../docs/) folder is 
 
 Browse on the web: [Documentation hub (`guide.html`)](../docs/guide.html)
 
-Same 30 labs either way. Attack theory and `DETECT.md` are shared. Only the driver changes.
+Same 36 labs either way. Attack theory and `DETECT.md` are shared. Only the driver changes.
 
 ---
 
@@ -52,10 +52,10 @@ Both paths should land on Scenario 01 and its [DETECT.md](../scenarios/01-typosq
 | Section | Index | What's inside |
 |---------|-------|---------------|
 | Getting started | [getting-started/](./getting-started/index.md) | Command Center, CLI quick start, full-stack setup, first lab |
-| Scenario guides | [scenario-guides/](./scenario-guides/index.md) | The 30-lab [catalog](./scenario-guides/CATALOG.md), zero-to-hero walkthroughs, quick-reference cards |
+| Scenario guides | [scenario-guides/](./scenario-guides/index.md) | The 36-lab [catalog](./scenario-guides/CATALOG.md), zero-to-hero walkthroughs, quick-reference cards |
 | Platform & operations | [platform/](./platform/index.md) | Architecture, maintainer UI notes, operations, detection, tooling, FAQ |
 | Learning path | [learning-path/](./learning-path/index.md) | Curriculum, tracks, teaching delivery, capstone rubric |
-| Teaching modules | [modules/](./modules/index.md) | Instructor cards for all 30 scenarios + reusable template |
+| Teaching modules | [modules/](./modules/index.md) | Instructor cards for all 36 scenarios + reusable template |
 | Integration guides | [guides/](./guides/index.md) | Optional integrations (Floci local-AWS cloud track) |
 | Reference | [reference/](./reference/index.md) | Scenario summaries and external resources |
 | Governance | [LEGAL](../LEGAL.md) · [ATTRIBUTION](../ATTRIBUTION.md) · [AUTHORS](../AUTHORS.md) | Copyright, licensing, attribution |
@@ -70,12 +70,12 @@ documentation/
 ├── README.md                 Thin pointer for GitHub folder view → this index
 ├── getting-started/          Command Center + CLI onboarding
 ├── scenario-guides/
-│   ├── CATALOG.md            All 30 scenarios - full link matrix
-│   ├── zero-to-hero/         30 learner walkthroughs (TOC + Mitigation Playbook)
-│   └── quick-reference/      30 command cheat sheets (TOC)
+│   ├── CATALOG.md            All 36 scenarios - full link matrix
+│   ├── zero-to-hero/         36 learner walkthroughs (TOC + Mitigation Playbook)
+│   └── quick-reference/      36 command cheat sheets (TOC)
 ├── platform/                 Architecture, operations, detection, tooling, FAQ
 ├── learning-path/            Curriculum, tracks, teaching delivery, capstone
-├── modules/                  Teaching cards (template + index + 30 instances)
+├── modules/                  Teaching cards (template + index + 36 instances)
 ├── guides/                   Optional integrations (Floci cloud track)
 └── reference/                Scenario summaries and external resources
 ```

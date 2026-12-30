@@ -1,5 +1,7 @@
 # Scenario 28: Go module confusion
 
+
+
 ## Table of Contents
 
 <div class="doc-toc">
@@ -17,7 +19,6 @@
 </div>
 
 ---
-
 ## Learning Objectives
 
 By completing this scenario, you will learn:

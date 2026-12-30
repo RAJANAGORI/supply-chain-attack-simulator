@@ -213,6 +213,8 @@ Canonical prevention and mitigation controls (aligned with the [scenario README]
 - Monitor CI runners for unexpected outbound network calls.
 - Rotate CI secrets immediately when a reusable action compromise is reported or suspected.
 - Use tools like `step-security/harden-runner` to block unexpected egress from action steps.
+- Scope CI OIDC audiences. A token minted for `sts.amazonaws.com` should not be replayable from a random action step.
+- Treat runner memory and `ACTIONS_ID_TOKEN_REQUEST_TOKEN` as secrets. A compromised action can scrape them after the tag moves.
 
 ## Straightforward Implementation
 
@@ -270,7 +272,7 @@ From the repository root:
 
 ```bash
 ./scripts/observability/elasticsearch-up.sh
-./scripts/observability/setup-kibana-data-views.sh   # data views + saved searches for all 30 scenarios
+./scripts/observability/setup-kibana-data-views.sh   # data views + saved searches for all 36 scenarios
 ```
 
 ### Run this scenario with live Elasticsearch forwarding

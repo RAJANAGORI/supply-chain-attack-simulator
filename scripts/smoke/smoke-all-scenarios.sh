@@ -734,6 +734,127 @@ free_common_ports
 }
 fi
 
+
+# --- 31 ---
+if smoke_wanted 31; then
+note "Scenario 31 XZ-style fixture smuggling"
+free_common_ports
+{
+  cd "$ROOT"
+  cd scenarios/31-xz-fixture-smuggling
+  ./setup.sh >/tmp/tb31-setup.log 2>&1
+  node infrastructure/mock-server.js >/tmp/tb31-mock.log 2>&1 &
+  echo $! >/tmp/tb31-mock.pid
+  sleep 1
+  cd victim-app
+  TESTBENCH_MODE=enabled npm start >/tmp/tb31-app.log 2>&1 || true
+  sleep 2
+  C="$(curl -s http://127.0.0.1:3031/captured-data)"
+  if has_capture_payload "$C"; then ok "31"; else bad "31"; fi
+  kill "$(cat /tmp/tb31-mock.pid)" 2>/dev/null || true
+}
+fi
+
+# --- 32 ---
+if smoke_wanted 32; then
+note "Scenario 32 CI cache poisoning"
+free_common_ports
+{
+  cd "$ROOT"
+  cd scenarios/32-ci-cache-poisoning
+  ./setup.sh >/tmp/tb32-setup.log 2>&1
+  node infrastructure/mock-server.js >/tmp/tb32-mock.log 2>&1 &
+  echo $! >/tmp/tb32-mock.pid
+  sleep 1
+  cd victim-app
+  TESTBENCH_MODE=enabled npm start >/tmp/tb32-app.log 2>&1 || true
+  sleep 2
+  C="$(curl -s http://127.0.0.1:3032/captured-data)"
+  if has_capture_payload "$C"; then ok "32"; else bad "32"; fi
+  kill "$(cat /tmp/tb32-mock.pid)" 2>/dev/null || true
+}
+fi
+
+# --- 33 ---
+if smoke_wanted 33; then
+note "Scenario 33 Terraform module takeover"
+free_common_ports
+{
+  cd "$ROOT"
+  cd scenarios/33-terraform-module-takeover
+  ./setup.sh >/tmp/tb33-setup.log 2>&1
+  node infrastructure/mock-server.js >/tmp/tb33-mock.log 2>&1 &
+  echo $! >/tmp/tb33-mock.pid
+  sleep 1
+  cd victim-app
+  TESTBENCH_MODE=enabled npm start >/tmp/tb33-app.log 2>&1 || true
+  sleep 2
+  C="$(curl -s http://127.0.0.1:3033/captured-data)"
+  if has_capture_payload "$C"; then ok "33"; else bad "33"; fi
+  kill "$(cat /tmp/tb33-mock.pid)" 2>/dev/null || true
+}
+fi
+
+# --- 34 ---
+if smoke_wanted 34; then
+note "Scenario 34 Rust build.rs takeover"
+free_common_ports
+{
+  cd "$ROOT"
+  cd scenarios/34-rust-build-script
+  ./setup.sh >/tmp/tb34-setup.log 2>&1
+  node infrastructure/mock-server.js >/tmp/tb34-mock.log 2>&1 &
+  echo $! >/tmp/tb34-mock.pid
+  sleep 1
+  cd victim-app
+  TESTBENCH_MODE=enabled npm start >/tmp/tb34-app.log 2>&1 || true
+  sleep 2
+  C="$(curl -s http://127.0.0.1:3034/captured-data)"
+  if has_capture_payload "$C"; then ok "34"; else bad "34"; fi
+  kill "$(cat /tmp/tb34-mock.pid)" 2>/dev/null || true
+}
+fi
+
+# --- 35 ---
+if smoke_wanted 35; then
+note "Scenario 35 Maven repository confusion"
+free_common_ports
+{
+  cd "$ROOT"
+  cd scenarios/35-maven-repo-confusion
+  ./setup.sh >/tmp/tb35-setup.log 2>&1
+  node infrastructure/mock-server.js >/tmp/tb35-mock.log 2>&1 &
+  echo $! >/tmp/tb35-mock.pid
+  sleep 1
+  cd victim-app
+  TESTBENCH_MODE=enabled npm start >/tmp/tb35-app.log 2>&1 || true
+  sleep 2
+  C="$(curl -s http://127.0.0.1:3035/captured-data)"
+  if has_capture_payload "$C"; then ok "35"; else bad "35"; fi
+  kill "$(cat /tmp/tb35-mock.pid)" 2>/dev/null || true
+}
+fi
+
+# --- 36 ---
+if smoke_wanted 36; then
+note "Scenario 36 GitLab remote include"
+free_common_ports
+{
+  cd "$ROOT"
+  cd scenarios/36-gitlab-remote-include
+  ./setup.sh >/tmp/tb36-setup.log 2>&1
+  node infrastructure/mock-server.js >/tmp/tb36-mock.log 2>&1 &
+  echo $! >/tmp/tb36-mock.pid
+  sleep 1
+  cd victim-app
+  TESTBENCH_MODE=enabled npm start >/tmp/tb36-app.log 2>&1 || true
+  sleep 2
+  C="$(curl -s http://127.0.0.1:3036/captured-data)"
+  if has_capture_payload "$C"; then ok "36"; else bad "36"; fi
+  kill "$(cat /tmp/tb36-mock.pid)" 2>/dev/null || true
+}
+fi
+
 free_common_ports
 
 echo ""

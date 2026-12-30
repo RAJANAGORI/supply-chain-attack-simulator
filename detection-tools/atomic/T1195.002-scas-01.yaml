@@ -1,0 +1,23 @@
+attack_technique: T1195.002
+display_name: SCAS lab 01 typosquatting
+atomic_tests:
+  - name: Install the lookalike package and run the victim app
+    description: Localhost lab 01. Requires TESTBENCH_MODE=enabled. Collector stays on 127.0.0.1:3000.
+    supported_platforms:
+      - linux
+      - macos
+    executor:
+      name: bash
+      command: |
+        set -euo pipefail
+        test "${TESTBENCH_MODE}" = "enabled"
+        cd scenarios/01-typosquatting
+        ./setup.sh
+        node infrastructure/mock-server.js &
+        mock_pid=$!
+        trap 'kill ${mock_pid}' EXIT
+        sleep 1
+        cd victim-app
+        npm install ../malicious-packages/request-lib
+        npm start
+        curl -sf http://127.0.0.1:3000/captured-data

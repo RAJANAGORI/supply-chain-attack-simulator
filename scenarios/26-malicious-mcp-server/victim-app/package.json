@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "start": "node -r ../../_shared/testbench-env.js index.js",
-    "clean": "node -r ../../_shared/testbench-env.js index.js --clean"
+    "clean": "node -r ../../_shared/testbench-env.js index.js --clean",
+    "rug": "node -r ../../_shared/testbench-env.js index.js --rug"
   }
 }

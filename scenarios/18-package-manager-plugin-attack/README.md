@@ -4,6 +4,8 @@
 - **Estimated Time**: 45-60 minutes
 - **Primary Attack Surface**: pnpm hook file execution during install
 
+
+
 ## Table of Contents
 
 <div class="doc-toc">
@@ -29,7 +31,6 @@
 </div>
 
 ---
-
 ## Learning Objectives
 
 - Understand how pnpm `.pnpmfile.cjs` hook files execute during every `pnpm install`.

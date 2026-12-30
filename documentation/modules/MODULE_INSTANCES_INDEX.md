@@ -1,4 +1,4 @@
-# Module Instances Index (01-30)
+# Module Instances Index (01-36)
 
 Direct links to per-scenario module teaching files.
 
@@ -70,3 +70,9 @@ Direct links to per-scenario module teaching files.
 - [28](./MODULE_INSTANCE_SCENARIO_28.md)
 - [29](./MODULE_INSTANCE_SCENARIO_29.md)
 - [30](./MODULE_INSTANCE_SCENARIO_30.md)
+- [31](./MODULE_INSTANCE_SCENARIO_31.md)
+- [32](./MODULE_INSTANCE_SCENARIO_32.md)
+- [33](./MODULE_INSTANCE_SCENARIO_33.md)
+- [34](./MODULE_INSTANCE_SCENARIO_34.md)
+- [35](./MODULE_INSTANCE_SCENARIO_35.md)
+- [36](./MODULE_INSTANCE_SCENARIO_36.md)

@@ -12,7 +12,11 @@ By the end of this guide, you will:
 - Compare that path with hashed json-weights.
 - Write a hash policy and confirm the pickle path is skipped.
 
+- Apply the **Mitigation Playbook** from this guide and the scenario README
+
 ---
+
+
 
 ## Table of Contents
 
@@ -108,8 +112,20 @@ Scenario **29 - Unsafe ML model artifact** is indexed in Elasticsearch when the 
 
 Unsafe ML artifact: pickle.loads runs a lab beacon before dummy weights return.
 
-- **Detection runbook (static)** goes to index `scas-rules`, document id `29` - IOCs, Sigma, YARA, sample logs from `DETECT.md`
-- **Runtime captures (dynamic)** go to index `scas-detections` - one document per exfil event when `SCAS_ES_URL` is set before starting the mock collector
+- **Detection runbook (static)** → index `scas-rules`, document id `29` - IOCs, Sigma, YARA, sample logs from `DETECT.md`
+- **Runtime captures (dynamic)** → index `scas-detections` - one document per exfil event when `SCAS_ES_URL` is set before starting the mock collector
+
+### How to read this diagram
+
+| Phase | What you should look for |
+|-------|--------------------------|
+| **1 - Collectors** | Terminal A starts the mock server (or harvester). Set `SCAS_ES_URL` here if you want live Elasticsearch indexing. |
+| **2 - Lab execution** | Terminal B runs the scenario README steps. See the **sequence diagram** and **Scenario-specific attack steps** below. |
+| **3 - Exfiltration** | Malicious sample sends **localhost-only** JSON to the mock endpoint. Evidence is always written to `infrastructure/` on disk. |
+| **4 - Elasticsearch** | When `SCAS_ES_URL` is set, the same capture is indexed into `scas-detections` with `scenario_id` and `event_type=exfil_capture`. |
+| **5 - Kibana** | Use the per-scenario saved searches to compare **runtime captures** (Detections) with the **static runbook** (Rules). |
+
+> **Safety:** All network calls stay on `127.0.0.1`. Malicious logic runs only when `TESTBENCH_MODE=enabled`.
 
 ### End-to-end flow
 
@@ -122,3 +138,74 @@ Unsafe ML artifact: pickle.loads runs a lab beacon before dummy weights return.
 <iframe class="archify-embed" title="Scenario 29 attack sequence" src="archify/scenarios/29-unsafe-ml-artifact/sequence/sc29-unsafe-ml-artifact-sequence.html" loading="lazy"></iframe>
 
 <p class="archify-embed-caption">Phase 1-5 attack sequence for Scenario 29. Collectors, the lab run, localhost exfil, then optional Elasticsearch and Kibana. <a href="archify/scenarios/29-unsafe-ml-artifact/sequence/sc29-unsafe-ml-artifact-sequence.html" target="_blank" rel="noopener noreferrer">Open the full diagram</a>, or the <a href="https://github.com/RAJANAGORI/supply-chain-attack-simulator/blob/main/.archify/scenarios/29-unsafe-ml-artifact/sequence/sc29-unsafe-ml-artifact-sequence.html" target="_blank" rel="noopener noreferrer">HTML source on GitHub</a>.</p>
+
+### Scenario-specific attack steps (Phase 2)
+
+Same Phase-2 path as the diagrams above (for skimming / accessibility).
+
+| # | From | To | Action |
+|---|------|----|--------|
+| 1 | Learner | Victim | python3 load_model.py (TESTBENCH_MODE=enabled) |
+| 2 | Victim | Mock | GET /models/unsafe.pkl |
+| 3 | Victim | MalPkg | pickle.loads runs LabModel beacon |
+| 4 | MalPkg | Mock | POST http://127.0.0.1:3029/collect - unsafe-ml-artifact |
+
+### Prerequisites
+
+From the repository root:
+
+```bash
+./scripts/observability/elasticsearch-up.sh
+./scripts/observability/setup-kibana-data-views.sh   # data views + saved searches for all 36 scenarios
+```
+
+### Run this scenario with live Elasticsearch forwarding
+
+**Terminal A - mock collector** (from `scenarios/29-unsafe-ml-artifact`):
+
+```bash
+cd scenarios/29-unsafe-ml-artifact
+export TESTBENCH_MODE=enabled
+export SCAS_ES_URL=http://localhost:9200
+node infrastructure/mock-server.js
+```
+
+**Terminal B - execute the lab:**
+
+```bash
+cd scenarios/29-unsafe-ml-artifact
+export TESTBENCH_MODE=enabled
+export SCAS_ES_URL=http://localhost:9200
+cd victim-app && python3 load_model.py
+```
+
+### Verify locally (file-based evidence)
+
+```bash
+curl -s http://127.0.0.1:3029/captured-data
+```
+
+### Verify in Elasticsearch (API)
+
+```bash
+# Static runbook for this scenario
+curl -s "http://localhost:9200/scas-rules/_doc/29?pretty"
+
+# Latest runtime capture events
+curl -s "http://localhost:9200/scas-detections/_search?pretty" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "query": { "term": { "scenario_id": "29" } },
+    "sort": [{ "@timestamp": "desc" }],
+    "size": 5
+  }'
+```
+
+### Verify in Kibana (UI)
+
+1. Open [http://localhost:5601](http://localhost:5601)
+2. **Discover** → **SCAS Detections - Scenario 29** - live capture timeline (`@timestamp`, `package.name`, `detail`)
+3. **Discover** → **SCAS Rules - Scenario 29** - compare against `iocs`, `sigma`, and `yara` fields
+4. Ask: *Does each capture field match an IOC or Sigma condition in the runbook?*
+
+See [observability/README.md](../../../observability/README.md) for stack details.

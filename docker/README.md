@@ -1,6 +1,6 @@
 # SCAS Docker install hub
 
-Docker path for the platform (Elasticsearch, Kibana, Floci) and the 23 compose labs. The catalog itself has 30 labs; 24 through 30 stay on the host.
+Docker path for the platform (Elasticsearch, Kibana, Floci) and the 23 compose labs. The catalog itself has 36 labs; 24 through 36 stay on the host.
 
 ## Quick start
 

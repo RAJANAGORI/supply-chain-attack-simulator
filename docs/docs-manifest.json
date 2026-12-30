@@ -200,6 +200,30 @@
         {
           "path": "scenario-guides/zero-to-hero/ZERO_TO_HERO_SCENARIO_30.md",
           "title": "30 \u00b7 Forged Git history"
+        },
+        {
+          "path": "scenario-guides/zero-to-hero/ZERO_TO_HERO_SCENARIO_31.md",
+          "title": "31 \u00b7 XZ-style fixture smuggling"
+        },
+        {
+          "path": "scenario-guides/zero-to-hero/ZERO_TO_HERO_SCENARIO_32.md",
+          "title": "32 \u00b7 CI cache poisoning"
+        },
+        {
+          "path": "scenario-guides/zero-to-hero/ZERO_TO_HERO_SCENARIO_33.md",
+          "title": "33 \u00b7 Terraform module takeover"
+        },
+        {
+          "path": "scenario-guides/zero-to-hero/ZERO_TO_HERO_SCENARIO_34.md",
+          "title": "34 \u00b7 Rust build.rs takeover"
+        },
+        {
+          "path": "scenario-guides/zero-to-hero/ZERO_TO_HERO_SCENARIO_35.md",
+          "title": "35 \u00b7 Maven repository confusion"
+        },
+        {
+          "path": "scenario-guides/zero-to-hero/ZERO_TO_HERO_SCENARIO_36.md",
+          "title": "36 \u00b7 GitLab remote include"
         }
       ]
     },
@@ -248,7 +272,7 @@
       "items": [
         {
           "path": "scenario-guides/CATALOG.md",
-          "title": "Full catalog (01-30)"
+          "title": "Full catalog (01-36)"
         },
         {
           "path": "scenario-guides/zero-to-hero/index.md",
@@ -385,6 +409,30 @@
         {
           "path": "scenario-guides/quick-reference/QUICK_REFERENCE_SCENARIO_30.md",
           "title": "30 \u00b7 Forged Git history"
+        },
+        {
+          "path": "scenario-guides/quick-reference/QUICK_REFERENCE_SCENARIO_31.md",
+          "title": "31 \u00b7 XZ-style fixture smuggling"
+        },
+        {
+          "path": "scenario-guides/quick-reference/QUICK_REFERENCE_SCENARIO_32.md",
+          "title": "32 \u00b7 CI cache poisoning"
+        },
+        {
+          "path": "scenario-guides/quick-reference/QUICK_REFERENCE_SCENARIO_33.md",
+          "title": "33 \u00b7 Terraform module takeover"
+        },
+        {
+          "path": "scenario-guides/quick-reference/QUICK_REFERENCE_SCENARIO_34.md",
+          "title": "34 \u00b7 Rust build.rs takeover"
+        },
+        {
+          "path": "scenario-guides/quick-reference/QUICK_REFERENCE_SCENARIO_35.md",
+          "title": "35 \u00b7 Maven repository confusion"
+        },
+        {
+          "path": "scenario-guides/quick-reference/QUICK_REFERENCE_SCENARIO_36.md",
+          "title": "36 \u00b7 GitLab remote include"
         }
       ]
     },
@@ -477,7 +525,7 @@
     {
       "id": "modules",
       "title": "Teaching module cards",
-      "description": "Per-scenario instructor cards (01-30)",
+      "description": "Per-scenario instructor cards (01-36)",
       "items": [
         {
           "path": "modules/MODULE_INSTANCE_SCENARIO_01.md",
@@ -627,6 +675,36 @@
         {
           "path": "modules/MODULE_INSTANCE_SCENARIO_30.md",
           "title": "30 \u00b7 Forged Git history",
+          "badge": "Advanced"
+        },
+        {
+          "path": "modules/MODULE_INSTANCE_SCENARIO_31.md",
+          "title": "31 \u00b7 XZ-style fixture smuggling",
+          "badge": "Advanced"
+        },
+        {
+          "path": "modules/MODULE_INSTANCE_SCENARIO_32.md",
+          "title": "32 \u00b7 CI cache poisoning",
+          "badge": "Advanced"
+        },
+        {
+          "path": "modules/MODULE_INSTANCE_SCENARIO_33.md",
+          "title": "33 \u00b7 Terraform module takeover",
+          "badge": "Advanced"
+        },
+        {
+          "path": "modules/MODULE_INSTANCE_SCENARIO_34.md",
+          "title": "34 \u00b7 Rust build.rs takeover",
+          "badge": "Advanced"
+        },
+        {
+          "path": "modules/MODULE_INSTANCE_SCENARIO_35.md",
+          "title": "35 \u00b7 Maven repository confusion",
+          "badge": "Advanced"
+        },
+        {
+          "path": "modules/MODULE_INSTANCE_SCENARIO_36.md",
+          "title": "36 \u00b7 GitLab remote include",
           "badge": "Advanced"
         }
       ]

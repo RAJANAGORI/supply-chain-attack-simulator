@@ -68,6 +68,7 @@ scenarios/11-registry-mirror-poisoning/corporate-app/package-lock.json
 scenarios/02-dependency-confusion/work/
 scenarios/02-dependency-confusion/corporate-app/package-lock.json
 scenarios/30-forged-git-history/work/
+scenarios/31-xz-fixture-smuggling/work/
 
 
 logs/*.log

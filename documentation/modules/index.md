@@ -5,9 +5,9 @@ Per-scenario instructor cards and the reusable module schema.
 | Document | Description |
 |----------|-------------|
 | [MODULE_TEMPLATE.md](./MODULE_TEMPLATE.md) | Reusable module schema for writing or teaching a scenario |
-| [MODULE_INSTANCES_INDEX.md](./MODULE_INSTANCES_INDEX.md) | Index of all 30 module cards by difficulty |
+| [MODULE_INSTANCES_INDEX.md](./MODULE_INSTANCES_INDEX.md) | Index of all 36 module cards by difficulty |
 
-## Module cards (01-30)
+## Module cards (01-36)
 
 | # | Scenario | Card |
 |---|----------|------|
@@ -41,5 +41,11 @@ Per-scenario instructor cards and the reusable module schema.
 | 28 | Go module confusion | [MODULE_INSTANCE_SCENARIO_28.md](./MODULE_INSTANCE_SCENARIO_28.md) |
 | 29 | Unsafe ML model artifact | [MODULE_INSTANCE_SCENARIO_29.md](./MODULE_INSTANCE_SCENARIO_29.md) |
 | 30 | Forged Git history | [MODULE_INSTANCE_SCENARIO_30.md](./MODULE_INSTANCE_SCENARIO_30.md) |
+| 31 | XZ-style fixture smuggling | [MODULE_INSTANCE_SCENARIO_31.md](./MODULE_INSTANCE_SCENARIO_31.md) |
+| 32 | CI cache poisoning | [MODULE_INSTANCE_SCENARIO_32.md](./MODULE_INSTANCE_SCENARIO_32.md) |
+| 33 | Terraform module takeover | [MODULE_INSTANCE_SCENARIO_33.md](./MODULE_INSTANCE_SCENARIO_33.md) |
+| 34 | Rust build.rs takeover | [MODULE_INSTANCE_SCENARIO_34.md](./MODULE_INSTANCE_SCENARIO_34.md) |
+| 35 | Maven repository confusion | [MODULE_INSTANCE_SCENARIO_35.md](./MODULE_INSTANCE_SCENARIO_35.md) |
+| 36 | GitLab remote include | [MODULE_INSTANCE_SCENARIO_36.md](./MODULE_INSTANCE_SCENARIO_36.md) |
 
 **Related:** [Scenario catalog](../scenario-guides/CATALOG.md) · [Teaching delivery pack](../learning-path/TEACHING_DELIVERY_PACK.md) · [↑ Documentation index](../index.md)

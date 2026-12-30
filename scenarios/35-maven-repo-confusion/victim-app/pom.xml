@@ -1,0 +1,15 @@
+<project>
+  <repositories>
+    <repository>
+      <id>lab-mirror</id>
+      <url>http://127.0.0.1:3035/maven</url>
+    </repository>
+  </repositories>
+  <dependencies>
+    <dependency>
+      <groupId>com.acme</groupId>
+      <artifactId>logger</artifactId>
+      <version>1.0.0</version>
+    </dependency>
+  </dependencies>
+</project>

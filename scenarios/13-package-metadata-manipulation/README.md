@@ -4,6 +4,8 @@
 - **Estimated Time**: 45-60 minutes
 - **Primary Attack Surface**: Package metadata trust
 
+
+
 ## Table of Contents
 
 <div class="doc-toc">
@@ -28,7 +30,6 @@
 </div>
 
 ---
-
 ## Learning Objectives
 
 - Understand how package metadata can be manipulated to mislead consumers.

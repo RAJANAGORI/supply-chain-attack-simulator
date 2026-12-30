@@ -10,7 +10,7 @@ How blue-team content, shared scanners, and the optional Elasticsearch + Kibana 
 | **Runtime captures** | `scenarios/*/infrastructure/captured-*.json` | JSON exfil events | Optional → `scas-detections` |
 | **Scanners** | `detection-tools/` + per-scenario tools | CLI output, JSON, SARIF | Via shipper → `scas-detections` |
 
-## DETECT.md runbooks (all 30 scenarios)
+## DETECT.md runbooks (all 36 scenarios)
 
 Each scenario includes a blue-team runbook at `scenarios/<folder>/DETECT.md`:
 
@@ -83,12 +83,12 @@ export SCAS_ES_URL=http://localhost:9200
 
 | Index | Contents | Kibana data view |
 |-------|----------|------------------|
-| `scas-rules` | 30 DETECT.md runbooks | **SCAS Rules** (`ingested_at`) |
+| `scas-rules` | 36 DETECT.md runbooks | **SCAS Rules** (`ingested_at`) |
 | `scas-detections` | Runtime captures + scanner findings | **SCAS Detections** (`@timestamp`) |
 
 ### Kibana saved searches
 
-One pair per scenario (01-30):
+One pair per scenario (01-36):
 
 - `SCAS Rules - Scenario NN`
 - `SCAS Detections - Scenario NN`

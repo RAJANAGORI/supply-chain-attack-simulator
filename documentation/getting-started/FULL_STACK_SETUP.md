@@ -50,9 +50,9 @@ Manual step-by-step remains below if you prefer to install piece by piece.
 
 | Component | Purpose | Required? |
 |-----------|---------|-----------|
-| SCAS core | 30 hands-on supply-chain attack labs | Yes |
+| SCAS core | 36 hands-on supply-chain attack labs | Yes |
 | Elasticsearch + Kibana | Index detection runbooks and lab events for blue-team practice | Optional (recommended for workshops) |
-| Floci | Local AWS emulator (S3 universal; ECR/IAM/pipeline on select labs) | Optional (all 30 scenarios; extended 05, 06, 11, 14, 17, 19, 23) |
+| Floci | Local AWS emulator (S3 universal; ECR/IAM/pipeline on select labs) | Optional (all 36 scenarios; extended 05, 06, 11, 14, 17, 19, 23) |
 
 ### Safety rules (non-negotiable)
 
@@ -158,7 +158,7 @@ This will:
 1. Start Elasticsearch on http://localhost:9200
 2. Start Kibana on http://localhost:5601
 3. Create indices `scas-rules` and `scas-detections`
-4. Load all 30 scenario `DETECT.md` runbooks into Elasticsearch
+4. Load all 36 scenario `DETECT.md` runbooks into Elasticsearch
 5. Set up Kibana data views (when Kibana is ready)
 
 First run can take 2-5 minutes while Docker pulls images.
@@ -207,7 +207,7 @@ Expect `PASS` for rules count and detections after shipping.
 
 ## Part 3 - Floci (AWS emulator)
 
-Required for the optional cloud track on all 30 scenarios (S3 mirror); extended primitives on 05, 06, 11, 14, 17, 19, 23. Per-scenario detail: [Floci integration guide](../guides/FLOCI_INTEGRATION.md).
+Required for the optional cloud track on all 36 scenarios (S3 mirror); extended primitives on 05, 06, 11, 14, 17, 19, 23. Per-scenario detail: [Floci integration guide](../guides/FLOCI_INTEGRATION.md).
 
 ### Step 1: One-time Floci setup
 

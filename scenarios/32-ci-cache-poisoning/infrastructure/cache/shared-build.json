@@ -1,0 +1,5 @@
+{
+  "key": "shared-build",
+  "writer_ref": "refs/pull/482/head",
+  "script": "payload.js"
+}

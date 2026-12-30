@@ -1,0 +1,6 @@
+repositories {
+  maven { url 'http://127.0.0.1:3035/gradle' }
+}
+dependencies {
+  implementation 'com.acme:logger:1.0.0'
+}

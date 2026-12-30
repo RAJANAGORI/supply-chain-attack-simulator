@@ -52,7 +52,7 @@ For the full numbered list, see [Scenario walkthroughs](documentation/reference/
 
 ```
 supply-chain-attack-simulator/
-├── scenarios/                  # Labs 01-30
+├── scenarios/                  # Labs 01-36
 ├── malicious-packages/         # Example packages for learning
 ├── detection-tools/            # Scanners and helpers
 ├── observability/              # Optional Elasticsearch + Kibana
@@ -161,6 +161,12 @@ Each folder's README has the steps. Levels match [documentation/reference/SCENAR
 | 28 | [Go module confusion](scenarios/28-go-module-confusion/) | Advanced |
 | 29 | [Unsafe ML model artifact](scenarios/29-unsafe-ml-artifact/) | Advanced |
 | 30 | [Forged Git history](scenarios/30-forged-git-history/) | Advanced |
+| 31 | [XZ-style fixture smuggling](scenarios/31-xz-fixture-smuggling/) | Advanced |
+| 32 | [CI cache poisoning](scenarios/32-ci-cache-poisoning/) | Advanced |
+| 33 | [Terraform module and provider takeover](scenarios/33-terraform-module-takeover/) | Advanced |
+| 34 | [Rust build.rs and source replacement](scenarios/34-rust-build-script/) | Advanced |
+| 35 | [Maven and Gradle repository confusion](scenarios/35-maven-repo-confusion/) | Advanced |
+| 36 | [GitLab remote include](scenarios/36-gitlab-remote-include/) | Advanced |
 
 ## Defense and detection
 
@@ -202,7 +208,7 @@ Start at the **[documentation index](documentation/index.md)**. Same files rende
 | Doc | Purpose |
 |-----|---------|
 | [Documentation index](documentation/index.md) | Main hub |
-| [Scenario catalog](documentation/scenario-guides/CATALOG.md) | All 30 labs |
+| [Scenario catalog](documentation/scenario-guides/CATALOG.md) | All 36 labs |
 | [Full-stack setup](documentation/getting-started/FULL_STACK_SETUP.md) | SCAS + ES + Floci |
 | [Docker labs](documentation/getting-started/DOCKER_LABS.md) | `./docker/install.sh` |
 | [First lab in 10 minutes](documentation/getting-started/ZERO_TO_HERO.md) | Short guided start |

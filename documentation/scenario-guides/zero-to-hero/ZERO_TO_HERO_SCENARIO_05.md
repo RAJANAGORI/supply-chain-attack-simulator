@@ -204,7 +204,7 @@ Untrusted PR: pull_request_target checks out the fork head, npm install runs the
 
 | Phase | What you should look for |
 |-------|--------------------------|
-| **1 - Collectors** | Terminal A starts the mock server. Set `SCAS_ES_URL` here if you want live Elasticsearch indexing. |
+| **1 - Collectors** | Terminal A starts the mock server (or harvester). Set `SCAS_ES_URL` here if you want live Elasticsearch indexing. |
 | **2 - Lab execution** | Terminal B runs the scenario README steps. See the **sequence diagram** and **Scenario-specific attack steps** below. |
 | **3 - Exfiltration** | Malicious sample sends **localhost-only** JSON to the mock endpoint. Evidence is always written to `infrastructure/` on disk. |
 | **4 - Elasticsearch** | When `SCAS_ES_URL` is set, the same capture is indexed into `scas-detections` with `scenario_id` and `event_type=exfil_capture`. |
@@ -241,7 +241,7 @@ From the repository root:
 
 ```bash
 ./scripts/observability/elasticsearch-up.sh
-./scripts/observability/setup-kibana-data-views.sh   # data views + saved searches for all 30 scenarios
+./scripts/observability/setup-kibana-data-views.sh   # data views + saved searches for all 36 scenarios
 ```
 
 ### Run this scenario with live Elasticsearch forwarding
@@ -267,8 +267,7 @@ export SCAS_ES_URL=http://localhost:9200
 ### Verify locally (file-based evidence)
 
 ```bash
-curl -s http://localhost:3000/captured-data
-curl -s http://localhost:3000/api/audit-log
+curl -s http://localhost:3000/captured-data; curl -s http://localhost:3000/api/audit-log
 ```
 
 ### Verify in Elasticsearch (API)

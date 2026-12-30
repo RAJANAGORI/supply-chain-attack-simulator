@@ -34,6 +34,12 @@ Command cheat sheets for live teaching and fast practice. Each card includes a *
 | 28 | Go module confusion | [QUICK_REFERENCE_SCENARIO_28.md](./QUICK_REFERENCE_SCENARIO_28.md) |
 | 29 | Unsafe ML model artifact | [QUICK_REFERENCE_SCENARIO_29.md](./QUICK_REFERENCE_SCENARIO_29.md) |
 | 30 | Forged Git history | [QUICK_REFERENCE_SCENARIO_30.md](./QUICK_REFERENCE_SCENARIO_30.md) |
+| 31 | XZ-style fixture smuggling | [QUICK_REFERENCE_SCENARIO_31.md](./QUICK_REFERENCE_SCENARIO_31.md) |
+| 32 | CI cache poisoning | [QUICK_REFERENCE_SCENARIO_32.md](./QUICK_REFERENCE_SCENARIO_32.md) |
+| 33 | Terraform module takeover | [QUICK_REFERENCE_SCENARIO_33.md](./QUICK_REFERENCE_SCENARIO_33.md) |
+| 34 | Rust build.rs takeover | [QUICK_REFERENCE_SCENARIO_34.md](./QUICK_REFERENCE_SCENARIO_34.md) |
+| 35 | Maven repository confusion | [QUICK_REFERENCE_SCENARIO_35.md](./QUICK_REFERENCE_SCENARIO_35.md) |
+| 36 | GitLab remote include | [QUICK_REFERENCE_SCENARIO_36.md](./QUICK_REFERENCE_SCENARIO_36.md) |
 
 **Navigation hub:** [QUICK_REFERENCE.md](../../platform/QUICK_REFERENCE.md) · **Walkthroughs:** [zero-to-hero/index.md](../zero-to-hero/index.md)
 

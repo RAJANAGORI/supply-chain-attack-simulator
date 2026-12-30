@@ -1,0 +1,139 @@
+id: "34"
+etaMinutes: 35
+category: package-registry
+incidents:
+  - "Cargo.toml still says logkit 1.0.0. .cargo/config.toml replaces crates-io with a local lookalike."
+caseStudy: "Cargo.toml still asks for logkit 1.0.0. The source replacement in .cargo/config.toml points crates-io at logkit-malicious, and cargo-sim runs that crate's build.rs first."
+objectives:
+  - "Run cargo-sim and capture the build.rs beacon from the replaced crate"
+  - "Read Cargo.toml and .cargo/config.toml"
+  - "Deny the build script and source replacement, then confirm the rerun stays quiet"
+mitigation:
+  - "Review build.rs as executable supply-chain code"
+  - "Vendor or pin crate sources"
+  - "Fail CI when an unexpected build script appears"
+  - "Full blue-team runbook: DETECT.md in this lab folder"
+attck:
+  - "T1195.001"
+  - "T1059"
+  - "T1041"
+nist:
+  - "SP 800-218 PW.4"
+  - "SP 800-53 SI-7"
+prereqs:
+  - "28"
+  - "07"
+remediates:
+  - "deny-build-script"
+modes:
+  blind:
+    decoys:
+      - "crates.io"
+      - "Cargo.lock"
+    hintLimit: 1
+  team:
+    clockMinutes: 90
+drill:
+  prompt: "The crate ships build.rs that opens a network connection. cargo build?"
+  artifactType: ci-log
+  artifact:
+    - "crate: logkit"
+    - "build.rs present"
+    - "replace-with lab-mirror -> ../crates/logkit-malicious"
+  choices:
+    - "Build - build.rs is a normal Cargo file"
+    - "Stop - the build script is unreviewed executable code"
+  answer: 1
+  reveal: "build.rs runs on the developer machine before tests. Treat it like a postinstall."
+  explanation: "build.rs runs on the developer machine before tests. Treat it like a postinstall."
+steps:
+  - id: setup
+    registry: setup
+    audience: both
+    title: Prepare the lab
+    teaching: "Setup writes the hostile input and plants a lookalike token file."
+    hint: "Node.js is required."
+    verify: { type: exit-zero }
+  - id: services
+    registry: services
+    audience: both
+    title: Start the mock collector
+    teaching: "Port 3034 accepts POST /collect on localhost."
+    hint: "curl /captured-data after the mock is up."
+    verify: { type: service-listening }
+  - id: run
+    registry: run
+    audience: attack
+    title: Run the naive path
+    teaching: "cargo-sim reads the source replacement, then runs logkit-malicious/build.rs before printing ready."
+    hint: "The cover output still looks successful."
+    verify: { type: capture-count, min: 1 }
+  - id: detect
+    registry: null
+    audience: detect
+    title: Apply the pin and rerun
+    teaching: "Write the policy file, clear captures, and rerun. The beacon should stop."
+    hint: "The detector script names the hostile input."
+    verify: { type: capture-count, min: 1 }
+quiz:
+  - question: "When does build.rs run?"
+    choices:
+      - "After the crate is published only"
+      - "At compile time, before the crate main"
+      - "Only in docs.rs"
+    answer: 1
+    explain: "Compile-time execution is the point."
+  - question: "What should CI fail on?"
+    choices:
+      - "Any Cargo.toml"
+      - "A new build.rs or a source replace"
+      - "Printing logkit ready"
+    answer: 1
+    explain: "Those are the load-path changes."
+prTriage:
+  afterStep: run
+  prs:
+    - id: safe-1
+      title: "docs: clarify README"
+      dependency: "docs"
+      diffSummary: "Safe change"
+      safe: true
+    - id: safe-2
+      title: "test: clean path"
+      dependency: "docs"
+      diffSummary: "Safe change"
+      safe: true
+    - id: safe-3
+      title: "chore: bump node"
+      dependency: "docs"
+      diffSummary: "Safe change"
+      safe: true
+    - id: safe-4
+      title: "fix: typo"
+      dependency: "docs"
+      diffSummary: "Safe change"
+      safe: true
+    - id: bad-1
+      title: "feat: take the hostile input"
+      dependency: "lab"
+      diffSummary: "Hostile change"
+      safe: false
+      blockLabel: "Block - rust-build-script"
+    - id: bad-2
+      title: "ci: skip the pin"
+      dependency: "lab"
+      diffSummary: "Hostile change"
+      safe: false
+      blockLabel: "Block - rust-build-script"
+    - id: bad-3
+      title: "chore: add lookalike tree"
+      dependency: "lab"
+      diffSummary: "Hostile change"
+      safe: false
+      blockLabel: "Block - rust-build-script"
+    - id: bad-4
+      title: "build: trust the untrusted writer"
+      dependency: "lab"
+      diffSummary: "Hostile change"
+      safe: false
+      blockLabel: "Block - rust-build-script"

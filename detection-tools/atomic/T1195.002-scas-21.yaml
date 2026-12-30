@@ -1,0 +1,23 @@
+attack_technique: T1195.002
+display_name: SCAS lab 21 Axios-style compromised release
+atomic_tests:
+  - name: Install the simulated compromised release
+    description: Localhost lab 21 npm simulation. Collector stays on 127.0.0.1:3021.
+    supported_platforms:
+      - linux
+      - macos
+    executor:
+      name: bash
+      command: |
+        set -euo pipefail
+        test "${TESTBENCH_MODE}" = "enabled"
+        cd scenarios/21-axios-compromised-release-attack
+        ./setup.sh
+        node infrastructure/mock-server.js &
+        mock_pid=$!
+        trap 'kill ${mock_pid}' EXIT
+        sleep 1
+        cd victim-app
+        bash ../install-compromised-release.sh
+        npm start
+        curl -sf http://127.0.0.1:3021/captured-data

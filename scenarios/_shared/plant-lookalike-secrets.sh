@@ -157,6 +157,60 @@ GITHUB_TOKEN=${GITHUB_TOKEN}
 EOF
     echo "   Planted ${VICTIM}/.env"
     ;;
+  31)
+    VICTIM="${REPO_ROOT}/scenarios/31-xz-fixture-smuggling/victim-app"
+    mkdir -p "$VICTIM"
+    cat >"${VICTIM}/.env" <<EOF
+# LAB ONLY - lookalike token
+GITHUB_TOKEN=${GITHUB_TOKEN}
+EOF
+    echo "   Planted ${VICTIM}/.env"
+    ;;
+  32)
+    VICTIM="${REPO_ROOT}/scenarios/32-ci-cache-poisoning/victim-app"
+    mkdir -p "$VICTIM"
+    cat >"${VICTIM}/.env" <<EOF
+# LAB ONLY - lookalike token
+GITHUB_TOKEN=${GITHUB_TOKEN}
+EOF
+    echo "   Planted ${VICTIM}/.env"
+    ;;
+  33)
+    VICTIM="${REPO_ROOT}/scenarios/33-terraform-module-takeover/victim-app"
+    mkdir -p "$VICTIM"
+    cat >"${VICTIM}/.env" <<EOF
+# LAB ONLY - lookalike token
+GITHUB_TOKEN=${GITHUB_TOKEN}
+EOF
+    echo "   Planted ${VICTIM}/.env"
+    ;;
+  34)
+    VICTIM="${REPO_ROOT}/scenarios/34-rust-build-script/victim-app"
+    mkdir -p "$VICTIM"
+    cat >"${VICTIM}/.env" <<EOF
+# LAB ONLY - lookalike token
+GITHUB_TOKEN=${GITHUB_TOKEN}
+EOF
+    echo "   Planted ${VICTIM}/.env"
+    ;;
+  35)
+    VICTIM="${REPO_ROOT}/scenarios/35-maven-repo-confusion/victim-app"
+    mkdir -p "$VICTIM"
+    cat >"${VICTIM}/.env" <<EOF
+# LAB ONLY - lookalike token
+GITHUB_TOKEN=${GITHUB_TOKEN}
+EOF
+    echo "   Planted ${VICTIM}/.env"
+    ;;
+  36)
+    VICTIM="${REPO_ROOT}/scenarios/36-gitlab-remote-include/victim-app"
+    mkdir -p "$VICTIM"
+    cat >"${VICTIM}/.env" <<EOF
+# LAB ONLY - lookalike token
+GITHUB_TOKEN=${GITHUB_TOKEN}
+EOF
+    echo "   Planted ${VICTIM}/.env"
+    ;;
   *)
     echo "No lookalike victim fixtures for scenario ${SCENARIO_ID} (shared env still applies)." >&2
     ;;

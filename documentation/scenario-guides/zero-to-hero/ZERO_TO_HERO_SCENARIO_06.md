@@ -18,8 +18,6 @@ If you still have notes that mention `data-processor`, `mock-cdn.js`, or `bundle
 
 
 
-
-
 ## Table of Contents
 
 <div class="doc-toc">
@@ -209,8 +207,6 @@ You cannot revoke a real token here, and you should not try. Walk the list out l
 
 The control that breaks the loop is boring: do not keep the publish token in a home directory. The `postinstall` can still run. It just finds nothing worth republishing.
 
-
-
 ## Code-level workflow
 
 <iframe class="archify-embed" title="Scenario 06 code-level workflow" src="archify/scenarios/06-sha-hulud/workflow/sc06-sha-hulud-workflow.html" loading="lazy"></iframe>
@@ -292,7 +288,7 @@ From the repository root:
 
 ```bash
 ./scripts/observability/elasticsearch-up.sh
-./scripts/observability/setup-kibana-data-views.sh   # data views + saved searches for all 30 scenarios
+./scripts/observability/setup-kibana-data-views.sh   # data views + saved searches for all 36 scenarios
 ```
 
 ### Run this scenario with live Elasticsearch forwarding

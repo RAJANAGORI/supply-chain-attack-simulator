@@ -1,5 +1,6 @@
 # Quick Reference - Scenario 30: Forged Git history
 
+
 ## Table of Contents
 
 <div class="doc-toc">

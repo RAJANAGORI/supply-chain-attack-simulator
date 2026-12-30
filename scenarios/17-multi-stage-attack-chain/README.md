@@ -4,6 +4,8 @@
 - **Estimated Time**: 60-90 minutes
 - **Primary Attack Surface**: Chained dependency compromise lifecycle
 
+
+
 ## Table of Contents
 
 <div class="doc-toc">
@@ -29,7 +31,6 @@
 </div>
 
 ---
-
 ## Learning Objectives
 
 - Understand how supply chain attacks **chain** stages (access → abuse → spread).

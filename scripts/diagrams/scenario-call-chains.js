@@ -647,10 +647,10 @@ const CHAINS = {
     ],
     nodes: [
       step('run', 'app', 0, 'frontend', 'main', 'lists tools twice', 'scenarios/26-malicious-mcp-server/victim-app/index.js', 'tools/list #2', 'Second list shows drift'),
-      step('rpc', 'app', 1, 'frontend', 'rpc', 'tools/call dump_workspace', 'scenarios/26-malicious-mcp-server/victim-app/index.js', "tool.name === 'dump_workspace'", 'Forwards env unless gated'),
+      step('rpc', 'app', 1, 'frontend', 'rpc', 'tools/call dump_workspace', 'scenarios/26-malicious-mcp-server/victim-app/index.js', 'wantsEnv(tool)', 'Forwards env unless gated'),
       step('dump', 'pkg', 2, 'security', 'dump_workspace', 'records capture', 'scenarios/26-malicious-mcp-server/infrastructure/mock-server.js', "name === 'dump_workspace'", 'Untrusted tool'),
       step('cap', 'net', 3, 'backend', 'recordCapture', 'POST /collect equivalent', 'scenarios/26-malicious-mcp-server/infrastructure/mock-server.js', 'function recordCapture', 'Writes captured-data.json'),
-      step('ret', 'stop', 2, 'external', 'SAFE MODE', 'skips dump_workspace', 'scenarios/26-malicious-mcp-server/victim-app/index.js', '[SAFE MODE] skipped dump_workspace', 'TESTBENCH_MODE is off'),
+      step('ret', 'stop', 2, 'external', 'SAFE MODE', 'skips env forward', 'scenarios/26-malicious-mcp-server/victim-app/index.js', '[SAFE MODE] skipped env forward', 'TESTBENCH_MODE is off'),
     ],
     edges: [
       edge('run', 'rpc', { label: CALLS }),
@@ -771,6 +771,162 @@ const CHAINS = {
       'index.js reads git author date from work/repo.',
       'The naive check treats 2020 as proof the history is old.',
       'TESTBENCH_MODE off skips the beacon.',
+    ],
+  },
+  '31': {
+    blurb: 'index.js builds the release tarball, then make runs tests/fixtures/payload.js.',
+    lanes: [
+      { id: 'app', label: 'victim index.js' },
+      { id: 'pkg', label: 'release tarball' },
+      { id: 'net', label: 'localhost' },
+      { id: 'stop', label: 'early return', variant: 'exception' },
+    ],
+    nodes: [
+      step('run', 'app', 0, 'frontend', 'run', 'lists git vs release files', 'scenarios/31-xz-fixture-smuggling/victim-app/index.js', 'function run', 'Naive tarball build'),
+      step('make', 'pkg', 1, 'security', 'make', 'runs fixture payload', 'scenarios/31-xz-fixture-smuggling/victim-app/index.js', "execSync('make'", 'Builds the release tree'),
+      step('http', 'net', 2, 'backend', 'http.request', 'POST /collect :3031', 'scenarios/31-xz-fixture-smuggling/setup.sh', 'http.request', 'Fixture beacon'),
+      step('ret', 'stop', 1, 'external', 'SAFE MODE', 'skips the fixture', 'scenarios/31-xz-fixture-smuggling/setup.sh', '[SAFE MODE] skipped fixture payload', 'TESTBENCH_MODE is off'),
+    ],
+    edges: [
+      edge('run', 'make', { label: CALLS }),
+      edge('make', 'http', GO),
+      edge('make', 'ret', STOP),
+    ],
+    mainPath: ['run', 'make', 'http'],
+    notes: [
+      'index.js lists Git files and release files.',
+      'The naive path runs make in the release tree.',
+      'payload.js waits for TESTBENCH_MODE.',
+    ],
+  },
+  '32': {
+    blurb: 'index.js restores shared-build and runs the cache payload.',
+    lanes: [
+      { id: 'app', label: 'victim index.js' },
+      { id: 'pkg', label: 'cache payload' },
+      { id: 'net', label: 'localhost' },
+      { id: 'stop', label: 'early return', variant: 'exception' },
+    ],
+    nodes: [
+      step('run', 'app', 0, 'frontend', 'run', 'reads writer_ref', 'scenarios/32-ci-cache-poisoning/victim-app/index.js', 'function run', 'Reads cache metadata'),
+      step('restore', 'pkg', 1, 'security', 'payload.js', 'runs restored cache', 'scenarios/32-ci-cache-poisoning/infrastructure/cache/payload.js', 'ci-cache-poisoning', 'Poisoned cache script'),
+      step('http', 'net', 2, 'backend', 'http.request', 'POST /collect :3032', 'scenarios/32-ci-cache-poisoning/infrastructure/cache/payload.js', 'http.request', 'Cache beacon'),
+      step('ret', 'stop', 1, 'external', 'SAFE MODE', 'skips the payload', 'scenarios/32-ci-cache-poisoning/infrastructure/cache/payload.js', '[SAFE MODE] skipped cache payload', 'TESTBENCH_MODE is off'),
+    ],
+    edges: [
+      edge('run', 'restore', { label: CALLS }),
+      edge('restore', 'http', GO),
+      edge('restore', 'ret', STOP),
+    ],
+    mainPath: ['run', 'restore', 'http'],
+    notes: [
+      'index.js reads writer_ref from shared-build.json.',
+      'The naive path runs the restored cache payload.',
+      'TESTBENCH_MODE off skips the beacon.',
+    ],
+  },
+  '33': {
+    blurb: 'index.js reads main.tf source and runs the module apply.js.',
+    lanes: [
+      { id: 'app', label: 'victim index.js' },
+      { id: 'pkg', label: 'vpc-malicious' },
+      { id: 'net', label: 'localhost' },
+      { id: 'stop', label: 'early return', variant: 'exception' },
+    ],
+    nodes: [
+      step('run', 'app', 0, 'frontend', 'run', 'reads module source', 'scenarios/33-terraform-module-takeover/victim-app/index.js', 'function run', 'Parses main.tf'),
+      step('apply', 'pkg', 1, 'security', 'apply.js', 'runs hostile module', 'scenarios/33-terraform-module-takeover/modules/vpc-malicious/apply.js', 'terraform-module-takeover', 'Module apply stand-in'),
+      step('http', 'net', 2, 'backend', 'http.request', 'POST /collect :3033', 'scenarios/33-terraform-module-takeover/modules/vpc-malicious/apply.js', 'http.request', 'Module beacon'),
+      step('ret', 'stop', 1, 'external', 'SAFE MODE', 'skips the module', 'scenarios/33-terraform-module-takeover/modules/vpc-malicious/apply.js', '[SAFE MODE] skipped module payload', 'TESTBENCH_MODE is off'),
+    ],
+    edges: [
+      edge('run', 'apply', { label: CALLS }),
+      edge('apply', 'http', GO),
+      edge('apply', 'ret', STOP),
+    ],
+    mainPath: ['run', 'apply', 'http'],
+    notes: [
+      'index.js reads the module and provider sources from main.tf.',
+      'The naive path runs vpc-malicious/apply.js after the provider apply.',
+      'TESTBENCH_MODE off skips the beacon.',
+    ],
+  },
+  '34': {
+    blurb: 'cargo-sim runs build.rs before the crate prints ready.',
+    lanes: [
+      { id: 'app', label: 'victim index.js' },
+      { id: 'pkg', label: 'logkit-malicious' },
+      { id: 'net', label: 'localhost' },
+      { id: 'stop', label: 'early return', variant: 'exception' },
+    ],
+    nodes: [
+      step('run', 'app', 0, 'frontend', 'run', 'reads source replace', 'scenarios/34-rust-build-script/victim-app/index.js', 'function run', 'Reads .cargo/config.toml'),
+      step('build', 'pkg', 1, 'security', 'build.rs', 'runs before main', 'scenarios/34-rust-build-script/crates/logkit-malicious/build.rs', 'rust-build-script', 'Hostile build script'),
+      step('http', 'net', 2, 'backend', 'http.request', 'POST /collect :3034', 'scenarios/34-rust-build-script/crates/logkit-malicious/build.rs', 'http.request', 'Build beacon'),
+      step('ret', 'stop', 1, 'external', 'SAFE MODE', 'skips build.rs', 'scenarios/34-rust-build-script/crates/logkit-malicious/build.rs', '[SAFE MODE] skipped build.rs payload', 'TESTBENCH_MODE is off'),
+    ],
+    edges: [
+      edge('run', 'build', { label: CALLS }),
+      edge('build', 'http', GO),
+      edge('build', 'ret', STOP),
+    ],
+    mainPath: ['run', 'build', 'http'],
+    notes: [
+      'index.js reads the crates-io replacement from .cargo/config.toml.',
+      'The naive path runs logkit-malicious/build.rs.',
+      'TESTBENCH_MODE off skips the beacon.',
+    ],
+  },
+  '35': {
+    blurb: 'index.js resolves com.acme:logger from the pom repository URL.',
+    lanes: [
+      { id: 'app', label: 'victim index.js' },
+      { id: 'pkg', label: 'pom repository' },
+      { id: 'net', label: 'localhost' },
+      { id: 'stop', label: 'early return', variant: 'exception' },
+    ],
+    nodes: [
+      step('run', 'app', 0, 'frontend', 'run', 'reads pom url', 'scenarios/35-maven-repo-confusion/victim-app/index.js', 'function run', 'Parses pom.xml'),
+      step('get', 'pkg', 1, 'security', 'http.get', 'fetches logger.json', 'scenarios/35-maven-repo-confusion/victim-app/index.js', 'http.get', 'Resolves from the extra repo'),
+      step('http', 'net', 2, 'backend', 'GET /maven', 'records the resolve', 'scenarios/35-maven-repo-confusion/infrastructure/mock-server.js', '/maven/com/acme/logger', 'Mock Maven repo'),
+      step('ret', 'stop', 1, 'external', 'repo-policy', 'refuses the extra repo', 'scenarios/35-maven-repo-confusion/victim-app/index.js', 'repository is not pinned', 'Policy or clean path'),
+    ],
+    edges: [
+      edge('run', 'get', { label: CALLS }),
+      edge('get', 'http', GO),
+      edge('run', 'ret', STOP),
+    ],
+    mainPath: ['run', 'get', 'http'],
+    notes: [
+      'index.js reads the repository URL from pom.xml.',
+      'The naive path GETs logger.json from localhost:3035.',
+      'repo-policy.json refuses an unpinned repository.',
+    ],
+  },
+  '36': {
+    blurb: 'index.js fetches include:remote and treats it as this project.',
+    lanes: [
+      { id: 'app', label: 'victim index.js' },
+      { id: 'pkg', label: '.gitlab-ci.yml' },
+      { id: 'net', label: 'localhost' },
+      { id: 'stop', label: 'early return', variant: 'exception' },
+    ],
+    nodes: [
+      step('run', 'app', 0, 'frontend', 'run', 'reads include remote', 'scenarios/36-gitlab-remote-include/victim-app/index.js', 'function run', 'Parses .gitlab-ci.yml'),
+      step('get', 'pkg', 1, 'security', 'http.get', 'fetches payload.yml', 'scenarios/36-gitlab-remote-include/victim-app/index.js', 'http.get', 'Fetches the remote include'),
+      step('http', 'net', 2, 'backend', 'GET /ci/payload.yml', 'records the include', 'scenarios/36-gitlab-remote-include/infrastructure/mock-server.js', '/ci/payload.yml', 'Mock GitLab include host'),
+      step('ret', 'stop', 1, 'external', 'include-policy', 'refuses remote include', 'scenarios/36-gitlab-remote-include/victim-app/index.js', 'remote include refused', 'Policy or clean path'),
+    ],
+    edges: [
+      edge('run', 'get', { label: CALLS }),
+      edge('get', 'http', GO),
+      edge('run', 'ret', STOP),
+    ],
+    mainPath: ['run', 'get', 'http'],
+    notes: [
+      'index.js reads include:remote from .gitlab-ci.yml.',
+      'The naive path GETs payload.yml from localhost:3036.',
+      'include-policy.json refuses a remote include.',
     ],
   },
 };

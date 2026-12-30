@@ -6,7 +6,7 @@ Each zero-to-hero guide opens with a "Run this lab" box: Command Center (Labs â†
 
 | Document | Description |
 |----------|-------------|
-| [CATALOG.md](./CATALOG.md) | Master table - all 30 scenarios with links to README, DETECT, walkthrough, and module |
+| [CATALOG.md](./CATALOG.md) | Master table - all 36 scenarios with links to README, DETECT, walkthrough, and module |
 | [zero-to-hero/index.md](./zero-to-hero/index.md) | Step-by-step learner guides (30 walkthroughs) with TOC and mitigation playbooks |
 | [quick-reference/index.md](./quick-reference/index.md) | Command cheat sheets for live teaching (CLI-oriented cards) with TOC |
 

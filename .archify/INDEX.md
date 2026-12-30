@@ -1,6 +1,6 @@
 # SCAS Archify pack
 
-Timestamp: `20261230-205638` · Archify 3.5.0 · repo-backed scenarios 01-30
+Timestamp: `20261230-205638` · Archify 3.5.0 · repo-backed scenarios 01-36
 
 Layout per scenario:
 
@@ -43,4 +43,10 @@ Layout per scenario:
 | 28 | `28-go-module-confusion` | [html](scenarios/28-go-module-confusion/architecture/sc28-go-module-confusion-architecture.html) | [html](scenarios/28-go-module-confusion/sequence/sc28-go-module-confusion-sequence.html) | [archify_S28.md](scenarios/28-go-module-confusion/archify_S28.md) |
 | 29 | `29-unsafe-ml-artifact` | [html](scenarios/29-unsafe-ml-artifact/architecture/sc29-unsafe-ml-artifact-architecture.html) | [html](scenarios/29-unsafe-ml-artifact/sequence/sc29-unsafe-ml-artifact-sequence.html) | [archify_S29.md](scenarios/29-unsafe-ml-artifact/archify_S29.md) |
 | 30 | `30-forged-git-history` | [html](scenarios/30-forged-git-history/architecture/sc30-forged-git-history-architecture.html) | [html](scenarios/30-forged-git-history/sequence/sc30-forged-git-history-sequence.html) | [archify_S30.md](scenarios/30-forged-git-history/archify_S30.md) |
+| 31 | `31-xz-fixture-smuggling` | [html](scenarios/31-xz-fixture-smuggling/architecture/sc31-xz-fixture-smuggling-architecture.html) | [html](scenarios/31-xz-fixture-smuggling/sequence/sc31-xz-fixture-smuggling-sequence.html) | [archify_S31.md](scenarios/31-xz-fixture-smuggling/archify_S31.md) |
+| 32 | `32-ci-cache-poisoning` | [html](scenarios/32-ci-cache-poisoning/architecture/sc32-ci-cache-poisoning-architecture.html) | [html](scenarios/32-ci-cache-poisoning/sequence/sc32-ci-cache-poisoning-sequence.html) | [archify_S32.md](scenarios/32-ci-cache-poisoning/archify_S32.md) |
+| 33 | `33-terraform-module-takeover` | [html](scenarios/33-terraform-module-takeover/architecture/sc33-terraform-module-takeover-architecture.html) | [html](scenarios/33-terraform-module-takeover/sequence/sc33-terraform-module-takeover-sequence.html) | [archify_S33.md](scenarios/33-terraform-module-takeover/archify_S33.md) |
+| 34 | `34-rust-build-script` | [html](scenarios/34-rust-build-script/architecture/sc34-rust-build-script-architecture.html) | [html](scenarios/34-rust-build-script/sequence/sc34-rust-build-script-sequence.html) | [archify_S34.md](scenarios/34-rust-build-script/archify_S34.md) |
+| 35 | `35-maven-repo-confusion` | [html](scenarios/35-maven-repo-confusion/architecture/sc35-maven-repo-confusion-architecture.html) | [html](scenarios/35-maven-repo-confusion/sequence/sc35-maven-repo-confusion-sequence.html) | [archify_S35.md](scenarios/35-maven-repo-confusion/archify_S35.md) |
+| 36 | `36-gitlab-remote-include` | [html](scenarios/36-gitlab-remote-include/architecture/sc36-gitlab-remote-include-architecture.html) | [html](scenarios/36-gitlab-remote-include/sequence/sc36-gitlab-remote-include-sequence.html) | [archify_S36.md](scenarios/36-gitlab-remote-include/archify_S36.md) |
 

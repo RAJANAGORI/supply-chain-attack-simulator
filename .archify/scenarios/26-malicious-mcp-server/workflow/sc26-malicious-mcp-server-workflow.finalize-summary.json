@@ -7,13 +7,13 @@
   "quality": "showcase",
   "specification": {
     "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/26-malicious-mcp-server/workflow/candidate.json",
-    "sha256": "abdadb3f84e929805751e01258bf1d3ff3e04df78d7cfad6e56b7e128693d4dc",
-    "bytes": 3424
+    "sha256": "6be2d0be12b162ce900e3dd437d0026c507def564b8d36bedb730bab6e1d74ea",
+    "bytes": 3390
   },
   "artifact": {
     "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/26-malicious-mcp-server/workflow/sc26-malicious-mcp-server-workflow.html",
-    "sha256": "5252aa5b0aa1b3677a8dafdccfe836cd2a5a8dbe23e57cb9e053dc01a64ccb9d",
-    "bytes": 814544
+    "sha256": "3cb4f41fdd6641c567f73dbf3f8c7ae323c583fa5abfa41107f0f6b0b9ff6515",
+    "bytes": 866259
   },
   "gates": {
     "validate": "pass",
@@ -21,10 +21,31 @@
     "check": "pass",
     "browser-check": "pass"
   },
-  "diagnostics": [],
+  "diagnostics": [
+    {
+      "code": "repository-evidence/comment-only-citation",
+      "severity": "warning",
+      "message": "/nodes/2/sources/0 cites only comments or blank lines (scenarios/26-malicious-mcp-server/infrastructure/mock-server.js:150); cite executable code or a live call site for behavior claims.",
+      "subject": {
+        "surface": "repository-evidence",
+        "path": "/nodes/2/sources/0",
+        "diagramType": "workflow",
+        "collection": "nodes",
+        "nodeId": "dump"
+      },
+      "evidence": {
+        "sourcePath": "scenarios/26-malicious-mcp-server/infrastructure/mock-server.js",
+        "line": 150,
+        "revision": "3949af992e0aba23609f374598257593b04762f7"
+      },
+      "supportedFixes": [
+        "expand or move the cited range to include executable code or the live call site"
+      ]
+    }
+  ],
   "diagnosticSummary": {
-    "total": 0,
-    "shown": 0,
+    "total": 1,
+    "shown": 1,
     "truncated": false
   },
   "evidence": {
@@ -32,21 +53,23 @@
     "summaryReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/26-malicious-mcp-server/workflow/sc26-malicious-mcp-server-workflow.finalize-summary.json",
     "browserCheckReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/26-malicious-mcp-server/workflow/sc26-malicious-mcp-server-workflow.browser-check.json"
   },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "3949af992e0aba23609f374598257593b04762f7",
+    "count": 5
+  },
   "update": {
-    "status": "update_available",
-    "installedVersion": "3.2.0",
+    "status": "current",
+    "installedVersion": "3.5.0",
     "availableVersion": "3.5.0",
-    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.5.0",
-    "severity": "normal",
-    "summary": "Ships Macro-Grid & Workflow craft, zero-dep MCP server, browser core, PR Artifacts V1, one-screen Viewer with direct HTML save, and Node Inspector.",
-    "checkedAt": "2026-12-30T14:17:43.301Z",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-30T15:18:00.019Z",
     "source": "cache",
-    "noticeRequired": true,
-    "noticeText": "Archify update: 3.2.0 → 3.5.0. A previous check at 2026-12-30T14:17:43.301Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.5.0. Would you like me to update Archify?",
-    "eventKey": "archify@sha256:beaf5f36a6d929fcc8bde223c71ead1480236e4d7345e633d905bf366fa7d1cc"
+    "noticeRequired": false,
+    "noticeText": null
   },
   "visualReview": "not-requested",
-  "durationMs": 2827,
+  "durationMs": 2378,
   "browserCheck": {
     "requested": true,
     "ran": true

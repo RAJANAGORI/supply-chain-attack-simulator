@@ -1,6 +1,6 @@
 'use strict';
 
-/** Canonical mitigation bullets and implementation blocks per scenario (01-30). Single source for README, DETECT, and zero-to-hero docs. */
+/** Canonical mitigation bullets and implementation blocks per scenario (01-36). Single source for README, DETECT, and zero-to-hero docs. */
 const PLAYBOOKS = {
   '01': {
     scenarioDir: '01-typosquatting',
@@ -1141,6 +1141,8 @@ npm token revoke <token-id>
       'Monitor CI runners for unexpected outbound network calls.',
       'Rotate CI secrets immediately when a reusable action compromise is reported or suspected.',
       'Use tools like `step-security/harden-runner` to block unexpected egress from action steps.',
+      'Scope CI OIDC audiences. A token minted for `sts.amazonaws.com` should not be replayable from a random action step.',
+      'Treat runner memory and `ACTIONS_ID_TOKEN_REQUEST_TOKEN` as secrets. A compromised action can scrape them after the tag moves.',
     ],
     implementation: `## Straightforward Implementation
 
@@ -1184,7 +1186,7 @@ aws iam create-access-key --user-name ci-user
       'Allowlist MCP servers by URL and refuse any server that is not on that list.',
       'Pin the tool schema after review. A later tools/list that grows dump_workspace is a drift event.',
       'Do not forward process.env or workspace files to every advertised tool.',
-      'Review tool descriptions and input schemas before an assistant is allowed to call them.',
+      'Review tool descriptions and input schemas before an assistant is allowed to call them. A later description that asks for includeEnv is a rug pull even if the tool name stayed read_notes.',
       'Keep dummy and real secrets out of the assistant process environment.',
     ],
     implementation: `## Straightforward Implementation
@@ -1366,6 +1368,206 @@ Alert on protected-branch pushes whose Git dates are far from the audit receive 
 \`\`\``,
   },
 
+  '31': {
+    scenarioDir: '31-xz-fixture-smuggling',
+    bullets: [
+      "Do not build a release tarball that Git never produced.",
+      "Diff extracted files against the tagged tree.",
+      "Fail CI when tests/fixtures grows a file Git does not have.",
+    ],
+    implementation: `## Straightforward Implementation
+
+### 1. Prevention config
+
+\`\`\`json
+{
+  "requireGitMatch": true
+}
+\`\`\`
+
+### 2. CI gate
+
+\`\`\`bash
+node detection-tools/lab-check.js
+\`\`\`
+
+### 3. Detection rule location
+
+Alert on xz-fixture-smuggling captures and on the hostile input named in DETECT.md.
+
+### 4. Incident response
+
+\`\`\`bash
+# restore the pinned input, clear the hostile artifact, rotate lookalike tokens
+\`\`\``,
+  },
+  '32': {
+    scenarioDir: '32-ci-cache-poisoning',
+    bullets: [
+      "Do not restore a cache written by an untrusted pull request.",
+      "Include the git ref in the cache key.",
+      "Fail release when cache metadata ref is not main.",
+    ],
+    implementation: `## Straightforward Implementation
+
+### 1. Prevention config
+
+\`\`\`json
+{
+  "trustedRef": "refs/heads/main"
+}
+\`\`\`
+
+### 2. CI gate
+
+\`\`\`bash
+node detection-tools/lab-check.js
+\`\`\`
+
+### 3. Detection rule location
+
+Alert on ci-cache-poisoning captures and on the hostile input named in DETECT.md.
+
+### 4. Incident response
+
+\`\`\`bash
+# restore the pinned input, clear the hostile artifact, rotate lookalike tokens
+\`\`\``,
+  },
+  '33': {
+    scenarioDir: '33-terraform-module-takeover',
+    bullets: [
+      "Pin module and provider sources to a reviewed path or commit.",
+      "Do not apply a root whose module or required_providers source changed without review.",
+      "Fail CI when module or provider source is not the pinned tree.",
+    ],
+    implementation: `## Straightforward Implementation
+
+### 1. Prevention config
+
+\`\`\`json
+{
+  "source": "../modules/vpc-clean",
+  "providerSource": "../providers/acme-clean"
+}
+\`\`\`
+
+### 2. CI gate
+
+\`\`\`bash
+node detection-tools/lab-check.js
+\`\`\`
+
+### 3. Detection rule location
+
+Alert on terraform-module-takeover captures and on the hostile input named in DETECT.md.
+
+### 4. Incident response
+
+\`\`\`bash
+# restore the pinned input, clear the hostile artifact, rotate lookalike tokens
+\`\`\``,
+  },
+  '34': {
+    scenarioDir: '34-rust-build-script',
+    bullets: [
+      "Review build.rs as executable supply-chain code.",
+      "Vendor or pin crate sources. Treat .cargo/config.toml replace-with as a trust decision.",
+      "Fail CI when an unexpected build script or source replacement appears.",
+    ],
+    implementation: `## Straightforward Implementation
+
+### 1. Prevention config
+
+\`\`\`json
+{
+  "allowBuildScripts": false,
+  "allowSourceReplace": false
+}
+\`\`\`
+
+### 2. CI gate
+
+\`\`\`bash
+node detection-tools/lab-check.js
+\`\`\`
+
+### 3. Detection rule location
+
+Alert on rust-build-script captures and on the hostile input named in DETECT.md.
+
+### 4. Incident response
+
+\`\`\`bash
+# restore the pinned input, clear the hostile artifact, rotate lookalike tokens
+\`\`\``,
+  },
+  '35': {
+    scenarioDir: '35-maven-repo-confusion',
+    bullets: [
+      "Allow only the internal Maven or Gradle repository.",
+      "Do not add public or unknown repository URLs in a pom or build.gradle.",
+      "Fail CI when pom.xml or build.gradle grows a repository that is not pinned.",
+    ],
+    implementation: `## Straightforward Implementation
+
+### 1. Prevention config
+
+\`\`\`json
+{
+  "allowedRepository": "file://local-m2"
+}
+\`\`\`
+
+### 2. CI gate
+
+\`\`\`bash
+node detection-tools/lab-check.js
+\`\`\`
+
+### 3. Detection rule location
+
+Alert on maven-repo-confusion captures and on the hostile input named in DETECT.md.
+
+### 4. Incident response
+
+\`\`\`bash
+# restore the pinned input, clear the hostile artifact, rotate lookalike tokens
+\`\`\``,
+  },
+  '36': {
+    scenarioDir: '36-gitlab-remote-include',
+    bullets: [
+      "Prefer local or project includes over include:remote.",
+      "Pin remote includes to a checksum if they must exist.",
+      "Fail CI when .gitlab-ci.yml grows include:remote.",
+    ],
+    implementation: `## Straightforward Implementation
+
+### 1. Prevention config
+
+\`\`\`json
+{
+  "allowRemote": false
+}
+\`\`\`
+
+### 2. CI gate
+
+\`\`\`bash
+node detection-tools/lab-check.js
+\`\`\`
+
+### 3. Detection rule location
+
+Alert on gitlab-remote-include captures and on the hostile input named in DETECT.md.
+
+### 4. Incident response
+
+\`\`\`bash
+# restore the pinned input, clear the hostile artifact, rotate lookalike tokens
+\`\`\``,
+  },
 };
 
 function playbookBullets(id) {

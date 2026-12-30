@@ -20,7 +20,7 @@ What "supported" means here: a maintainer has run the path end to end on a clean
 | npm | Bundled with Node 20 | Ships with the pinned Node |
 | Python | 3.11.x (`.python-version` = 3.11.9) | Lab 22 is the Python-heavy one |
 | pnpm | 12.x (`packageManager` field) | Only for the `apps/` workspace |
-| Docker + compose plugin | Current stable | Optional; 23 of 30 labs have compose files |
+| Docker + compose plugin | Current stable | Optional; 23 of 36 labs have compose files |
 | nektos/act | Current stable | Optional; local Actions runner for labs 05 and 25 |
 
 Other Node majors usually run the labs, but the registry simulation in labs 02 and 11 and the workspace install in `apps/` are only verified on 20.x.
@@ -29,8 +29,8 @@ Other Node majors usually run the labs, but the registry simulation in labs 02 a
 
 | Path | Coverage |
 |------|----------|
-| CLI (`setup.sh` per lab) | All 30 labs |
-| Command Center (`:3100` / `:3101`) | All 30 labs |
+| CLI (`setup.sh` per lab) | All 36 labs |
+| Command Center (`:3100` / `:3101`) | All 36 labs |
 | Docker compose per lab | 23 labs; 24-30 are host-only today |
 | Elasticsearch / Kibana observability | Optional add-on for all labs |
 | Floci cloud track | Optional add-on; deepest on the labs listed in `guides/FLOCI_INTEGRATION.md` |

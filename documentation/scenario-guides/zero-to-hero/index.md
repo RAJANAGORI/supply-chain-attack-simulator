@@ -1,10 +1,10 @@
 # Zero-to-hero scenario walkthroughs
 
-> **Which "Zero to Hero" is this?** These are the **30 step-by-step lab walkthroughs**.
+> **Which "Zero to Hero" is this?** These are the **36 step-by-step lab walkthroughs**.
 > - New here and just want to **run your first lab**? → [First lab in 10 minutes](../../getting-started/ZERO_TO_HERO.md)
 > - Want the **conceptual curriculum**? → [Curriculum overview](../../learning-path/SUPPLY_CHAIN_ATTACKS_ZERO_TO_HERO.md)
 
-Step-by-step learner guides for all 30 scenarios. Each guide opens with a "Run this lab" box (Command Center + CLI), then a table of contents, lab steps, detection notes, a Mitigation Playbook (aligned with the scenario README), and an optional Elasticsearch + Kibana sequence diagram.
+Step-by-step learner guides for all 36 scenarios. Each guide opens with a "Run this lab" box (Command Center + CLI), then a table of contents, lab steps, detection notes, a Mitigation Playbook (aligned with the scenario README), and an optional Elasticsearch + Kibana sequence diagram.
 
 | # | Scenario | Guide |
 |---|----------|-------|
@@ -38,6 +38,12 @@ Step-by-step learner guides for all 30 scenarios. Each guide opens with a "Run t
 | 28 | Go module confusion | [ZERO_TO_HERO_SCENARIO_28.md](./ZERO_TO_HERO_SCENARIO_28.md) |
 | 29 | Unsafe ML model artifact | [ZERO_TO_HERO_SCENARIO_29.md](./ZERO_TO_HERO_SCENARIO_29.md) |
 | 30 | Forged Git history | [ZERO_TO_HERO_SCENARIO_30.md](./ZERO_TO_HERO_SCENARIO_30.md) |
+| 31 | XZ-style fixture smuggling | [ZERO_TO_HERO_SCENARIO_31.md](./ZERO_TO_HERO_SCENARIO_31.md) |
+| 32 | CI cache poisoning | [ZERO_TO_HERO_SCENARIO_32.md](./ZERO_TO_HERO_SCENARIO_32.md) |
+| 33 | Terraform module takeover | [ZERO_TO_HERO_SCENARIO_33.md](./ZERO_TO_HERO_SCENARIO_33.md) |
+| 34 | Rust build.rs takeover | [ZERO_TO_HERO_SCENARIO_34.md](./ZERO_TO_HERO_SCENARIO_34.md) |
+| 35 | Maven repository confusion | [ZERO_TO_HERO_SCENARIO_35.md](./ZERO_TO_HERO_SCENARIO_35.md) |
+| 36 | GitLab remote include | [ZERO_TO_HERO_SCENARIO_36.md](./ZERO_TO_HERO_SCENARIO_36.md) |
 
 New to the project? Prefer [Command Center](../../getting-started/COMMAND_CENTER.md), or start with [ZERO_TO_HERO.md](../../getting-started/ZERO_TO_HERO.md) then Scenario 01.
 
