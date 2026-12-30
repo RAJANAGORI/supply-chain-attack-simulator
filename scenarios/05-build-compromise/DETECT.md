@@ -37,7 +37,7 @@ Mock GitHub audit:
 ```json
 {
   "action": "review",
-  "pr": 482,
+  "pr_number": 482,
   "event": "APPROVE",
   "actor": "ci-bot",
   "token_prefix": "ghp_0000"

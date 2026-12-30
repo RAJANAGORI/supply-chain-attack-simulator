@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const { createEsClient, getRepoRoot, INDICES } = require('./client');
 const { parseDetectMarkdown } = require('./parse-detect-md');
+const { applyTemplates } = require('./apply-templates');
 
 function findDetectFiles(repoRoot = getRepoRoot()) {
   const scenariosDir = path.join(repoRoot, 'scenarios');
@@ -11,6 +12,14 @@ function findDetectFiles(repoRoot = getRepoRoot()) {
     .map((entry) => path.join(scenariosDir, entry.name, 'DETECT.md'))
     .filter((filePath) => fs.existsSync(filePath))
     .sort();
+}
+
+async function recreateRulesIndex(client) {
+  await applyTemplates(client);
+  const exists = await client.indices.exists({ index: INDICES.RULES });
+  if (exists) {
+    await client.indices.delete({ index: INDICES.RULES });
+  }
 }
 
 async function loadRunbooks(client = createEsClient(), repoRoot = getRepoRoot()) {
@@ -29,6 +38,10 @@ async function loadRunbooks(client = createEsClient(), repoRoot = getRepoRoot())
   if (operations.length === 0) {
     return { indexed: 0, files: detectFiles.length };
   }
+
+  // Runbooks are rebuilt from DETECT.md. Recreate so a stale mapping cannot
+  // reject a later sample log whose field types differ from an earlier lab.
+  await recreateRulesIndex(client);
 
   const response = await client.bulk({ refresh: true, operations });
   if (response.errors) {

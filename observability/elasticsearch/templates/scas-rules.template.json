@@ -14,7 +14,7 @@
         "sigma": { "type": "text" },
         "yara": { "type": "text" },
         "edr_expectations": { "type": "text" },
-        "sample_logs": { "type": "object", "enabled": true },
+        "sample_logs": { "type": "object", "enabled": false },
         "mitre": {
           "properties": {
             "tactic": { "type": "keyword" },
