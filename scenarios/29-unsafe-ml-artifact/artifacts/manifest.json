@@ -1,0 +1,11 @@
+{
+  "unsafe": {
+    "path": "/models/unsafe.pkl",
+    "format": "pickle"
+  },
+  "clean": {
+    "path": "/models/clean.json",
+    "format": "json-weights",
+    "sha256": "32421e0c391dc009ead6e5d4f9641ab6eb4adb387536eef458ef369c628ec914"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "0a5917af-e496-41bb-8e9b-0bec4a01f177",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/28-go-module-confusion/sequence/candidate.json",
+  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/28-go-module-confusion/sequence/sc28-go-module-confusion-sequence.html",
+  "specification": {
+    "sha256": "427059f9eaf1f13ce98ee9f6fca68226606ef353f632e9bb491128ee4ec81b7f",
+    "bytes": 5840
+  },
+  "artifact": {
+    "sha256": "c70a9bef20a4ffffd18887d2b3fd8a73642909d21a5587f5799e2ab90f88467a",
+    "bytes": 854874
+  }
+}

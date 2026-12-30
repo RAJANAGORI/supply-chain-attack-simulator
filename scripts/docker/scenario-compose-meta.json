@@ -57,7 +57,7 @@
     "c2_runtime": "node",
     "primary_app": "victim-app",
     "trigger": "bash ../run-ci.sh",
-    "verify_grep": "vendor/build-action",
+    "verify_grep": "pull_request_target",
     "setup_in_image": true,
     "npm_install_app": false
   },

@@ -1,0 +1,151 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Scenario 27 npm provenance bypass calls",
+    "subtitle": "index.js installs the forged logger, which calls beacon.",
+    "output": ".archify/scenarios/27-npm-provenance-bypass/workflow/sc27-npm-provenance-bypass-workflow.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/RAJANAGORI/supply-chain-attack-simulator.git",
+      "provider": "github",
+      "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
+    }
+  },
+  "lanes": [
+    {
+      "id": "app",
+      "label": "victim index.js"
+    },
+    {
+      "id": "pkg",
+      "label": "logger-forged"
+    },
+    {
+      "id": "net",
+      "label": "localhost"
+    },
+    {
+      "id": "stop",
+      "label": "early return",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "run",
+    "req",
+    "beac"
+  ],
+  "nodes": [
+    {
+      "id": "run",
+      "lane": "app",
+      "col": 0,
+      "type": "frontend",
+      "label": "main",
+      "sublabel": "fetches packument",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/victim-app/index.js",
+          "line": 12,
+          "label": "HEAD stand-in until 27 is committed"
+        }
+      ]
+    },
+    {
+      "id": "req",
+      "lane": "app",
+      "col": 1,
+      "type": "frontend",
+      "label": "require",
+      "sublabel": "loads forged logger",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/victim-app/index.js",
+          "line": 12,
+          "label": "HEAD stand-in until 27 is committed"
+        }
+      ]
+    },
+    {
+      "id": "beac",
+      "lane": "pkg",
+      "col": 2,
+      "type": "security",
+      "label": "beacon",
+      "sublabel": "POSTs lookalike tokens",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/templates/malicious-package-template.js",
+          "line": 98,
+          "label": "HEAD stand-in until 27 is committed"
+        }
+      ]
+    },
+    {
+      "id": "http",
+      "lane": "net",
+      "col": 3,
+      "type": "backend",
+      "label": "http.request",
+      "sublabel": "POST /collect :3027",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/infrastructure/mock-server.js",
+          "line": 19,
+          "label": "HEAD stand-in until 27 is committed"
+        }
+      ]
+    },
+    {
+      "id": "ret",
+      "lane": "stop",
+      "col": 2,
+      "type": "external",
+      "label": "return",
+      "sublabel": "skips the POST",
+      "sources": [
+        {
+          "path": "scenarios/_shared/enable-testbench.sh",
+          "line": 15,
+          "label": "HEAD stand-in until 27 is committed"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "run",
+      "to": "req",
+      "label": "calls"
+    },
+    {
+      "from": "req",
+      "to": "beac",
+      "label": "calls"
+    },
+    {
+      "from": "beac",
+      "to": "http",
+      "variant": "security"
+    },
+    {
+      "from": "beac",
+      "to": "ret",
+      "variant": "dashed",
+      "role": "error"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Who calls whom",
+      "items": [
+        "The victim trusts provenance.present and writes the forged logger into node_modules.",
+        "beacon returns when TESTBENCH_MODE is off.",
+        "The logger still prints after the beacon."
+      ]
+    }
+  ]
+}

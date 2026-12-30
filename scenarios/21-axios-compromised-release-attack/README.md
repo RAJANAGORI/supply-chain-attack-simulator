@@ -6,15 +6,6 @@
 
 **Inspired by:** Maintainer-account takeover pattern discussed for npm (e.g. unexpected patch semver + transitive `postinstall`), as requested in [GitHub issue #3](https://github.com/RAJANAGORI/supply-chain-attack-simulator/issues/3). This lab uses **fictional** package names (`axios-like`, `plain-crypto-js-like`) and **localhost-only** telemetry-no real malware or external C2.
 
-
-
-
-
-
-
-
-
-
 ## Table of Contents
 
 <div class="doc-toc">
@@ -36,6 +27,7 @@
 </div>
 
 ---
+
 ## Learning objectives
 
 - See how a **trusted parent** can add an **unreferenced transitive** that still executes via **`postinstall`**.

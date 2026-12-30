@@ -1,7 +1,7 @@
 {
   "name": "victim-build-repo",
   "version": "1.0.0",
-  "description": "Victim repo that references a compromised reusable workflow/action [EDUCATIONAL]",
+  "description": "Victim repo whose PR workflow runs untrusted fork code with a write token [EDUCATIONAL]",
   "private": true,
   "scripts": {
     "build": "node build.js",

@@ -1,6 +1,6 @@
 # Scenario 05 + Floci (optional cloud track)
 
-This track adds a local AWS emulator so the workflow injection lab writes evidence to real S3 APIs instead of only the HTTP mock on port 3000.
+This track adds a local AWS emulator so the privileged PR lab writes evidence to real S3 APIs instead of only the HTTP mock on port 3000.
 
 ## Prerequisites
 
@@ -90,6 +90,7 @@ cd scenarios/05-build-compromise
 2. Use emulator credentials: `source .floci.env` from repo root (do not rely on host `~/.aws/credentials`)
 3. Inspect logs: `docker logs scas-floci --tail 80`
 4. Manual upload test (inside container):
+
    ```bash
    docker exec scas-floci aws --endpoint-url http://127.0.0.1:4566 s3 mb s3://scas-sc05-artifacts
    docker cp scenarios/05-build-compromise/victim-app/dist/manifest.json scas-floci:/tmp/m.json

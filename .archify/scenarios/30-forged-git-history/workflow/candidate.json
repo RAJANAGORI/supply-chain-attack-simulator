@@ -1,0 +1,131 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Scenario 30 Forged Git history calls",
+    "subtitle": "index.js trusts git author dates and posts the mismatch.",
+    "output": ".archify/scenarios/30-forged-git-history/workflow/sc30-forged-git-history-workflow.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/RAJANAGORI/supply-chain-attack-simulator.git",
+      "provider": "github",
+      "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
+    }
+  },
+  "lanes": [
+    {
+      "id": "app",
+      "label": "victim index.js"
+    },
+    {
+      "id": "pkg",
+      "label": "work/repo"
+    },
+    {
+      "id": "net",
+      "label": "localhost"
+    },
+    {
+      "id": "stop",
+      "label": "early return",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "run",
+    "trust",
+    "http"
+  ],
+  "nodes": [
+    {
+      "id": "run",
+      "lane": "app",
+      "col": 0,
+      "type": "frontend",
+      "label": "main",
+      "sublabel": "reads git author date",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/victim-app/index.js",
+          "line": 12,
+          "label": "HEAD stand-in until committed"
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "lane": "pkg",
+      "col": 1,
+      "type": "security",
+      "label": "naive check",
+      "sublabel": "treats 2020 as reviewed",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/victim-app/index.js",
+          "line": 12,
+          "label": "HEAD stand-in until committed"
+        }
+      ]
+    },
+    {
+      "id": "http",
+      "lane": "net",
+      "col": 2,
+      "type": "backend",
+      "label": "postCollect",
+      "sublabel": "POST /collect :3030",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/victim-app/index.js",
+          "line": 12,
+          "label": "HEAD stand-in until committed"
+        }
+      ]
+    },
+    {
+      "id": "ret",
+      "lane": "stop",
+      "col": 1,
+      "type": "external",
+      "label": "SAFE MODE",
+      "sublabel": "skips the POST",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/victim-app/index.js",
+          "line": 12,
+          "label": "HEAD stand-in until committed"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "run",
+      "to": "trust",
+      "label": "calls"
+    },
+    {
+      "from": "trust",
+      "to": "http",
+      "variant": "security"
+    },
+    {
+      "from": "trust",
+      "to": "ret",
+      "variant": "dashed",
+      "role": "error"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Who calls whom",
+      "items": [
+        "index.js reads git author date from work/repo.",
+        "The naive check treats 2020 as proof the history is old.",
+        "TESTBENCH_MODE off skips the beacon."
+      ]
+    }
+  ]
+}

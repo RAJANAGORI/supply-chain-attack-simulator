@@ -51,7 +51,13 @@ detection-tools/package-lock.json
 # Captured data (from mock server). .gitignore only applies to untracked files; if
 # you still see changes, run: git rm --cached <path> once, then commit.
 scenarios/**/infrastructure/captured-data.json
+scenarios/**/infrastructure/github-api-audit.json
 scenarios/**/infrastructure/captured-credentials.json
+scenarios/**/victim-app/dependency-guard.json
+scenarios/06-sha-hulud/infrastructure/ci-audit-trail.json
+scenarios/06-sha-hulud/infrastructure/network-monitor.json
+scenarios/06-sha-hulud/infrastructure/registry-db.json
+scenarios/06-sha-hulud/infrastructure/revoked-tokens.json
 
 # Runtime artefacts for hardened scenarios (built by setup.sh / build-*.sh)
 scenarios/10-git-submodule-attack/work/
@@ -61,6 +67,7 @@ scenarios/11-registry-mirror-poisoning/work/
 scenarios/11-registry-mirror-poisoning/corporate-app/package-lock.json
 scenarios/02-dependency-confusion/work/
 scenarios/02-dependency-confusion/corporate-app/package-lock.json
+scenarios/30-forged-git-history/work/
 
 
 logs/*.log

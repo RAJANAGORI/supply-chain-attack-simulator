@@ -1,17 +1,20 @@
 # Detection Runbook: Scenario 16 (Package Cache Poisoning)
 
 ## IOCs
+
 - Repeated compromise after reinstall indicates cache persistence.
 - Dependency source originates from poisoned cache path such as `~/.npm/_cacache`, `~/.cache/pnpm`, or a CI cache restore.
 - Unexpected tarball in Artifactory remote cache with mismatched integrity.
 - Exfil/capture events on `127.0.0.1:3016`.
 
 ## Sample Log Lines
+
 ```json
 {"scenario_id":"16","event_type":"cache_persistence_exec","source":"cached-package","destination":"127.0.0.1:3016","timestamp_utc":"2026-04-20T13:15:00Z"}
 ```
 
 ## Sigma (example)
+
 ```yaml
 title: Persistent Package Compromise Across Reinstall
 detection:
@@ -23,6 +26,7 @@ level: medium
 ```
 
 ## YARA-like Text Rule (example)
+
 ```text
 rule Cache_Poisoning_IOC {
   strings:
@@ -35,12 +39,13 @@ rule Cache_Poisoning_IOC {
 ```
 
 ## EDR/SIEM What To Expect
+
 - Same malicious behavior after fresh `node_modules` removal.
 - Evidence of cache artifact reuse.
 - Detector findings from `cache-poisoning-detector.js`.
 
-
 ## Floci (optional cloud track)
+
 - Unexpected `PutObject` under `s3://scas-sc16-artifacts/exfil/` when `SCAS_FLOCI_ENABLED=1`.
 - Verify: `./infrastructure/floci/verify.sh` or `detection-tools/floci/s3-exfil-check.sh 16`.
 

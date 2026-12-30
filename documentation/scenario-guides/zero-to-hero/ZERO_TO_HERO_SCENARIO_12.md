@@ -15,10 +15,15 @@ By the end of this guide, you will:
 - Apply the Mitigation Playbook from this guide and the scenario README
 ---
 
+
+
+
+
 ## Table of Contents
 
 <div class="doc-toc">
 
+- [Run this lab](#run-this-lab)
 - [Part 1: Understanding Workspaces and Monorepos (15 minutes)](#part-1-understanding-workspaces-and-monorepos-15-minutes)
 - [Part 2: Prerequisites Check (5 minutes)](#part-2-prerequisites-check-5-minutes)
 - [Part 3: Setting Up Scenario 12 (15 minutes)](#part-3-setting-up-scenario-12-15-minutes)
@@ -737,7 +742,7 @@ From the repository root:
 
 ```bash
 ./scripts/observability/elasticsearch-up.sh
-./scripts/observability/setup-kibana-data-views.sh   # data views + saved searches for all 25 scenarios
+./scripts/observability/setup-kibana-data-views.sh   # data views + saved searches for all 30 scenarios
 ```
 
 ### Run this scenario with live Elasticsearch forwarding

@@ -61,6 +61,11 @@ Move here once learners can run a lab independently and explain basic attack mec
 - **Path**: `scenarios/16-package-cache-poisoning/`
 - **Outcome**: detect persistence through caches and implement safe cache hygiene.
 
+### Scenario 24: Slopsquatting
+
+- **Path**: `scenarios/24-slopsquatting/`
+- **Outcome**: treat LLM-suggested package names as untrusted until the package exists and the install command is reviewed.
+
 ## Advanced Track
 
 Use these modules for deeper engineering teams who need production-grade detection and policy outcomes.
@@ -130,11 +135,41 @@ Use these modules for deeper engineering teams who need production-grade detecti
 - **Path**: `scenarios/23-trivy-supply-chain-attack/`
 - **Outcome**: understand force-push tag attacks against CI security tools; implement SHA pinning and runtime network controls (CVE-2026-33634).
 
+### Scenario 25: Compromised reusable GitHub Action
+
+- **Path**: `scenarios/25-compromised-github-action/`
+- **Outcome**: spot a moved action tag and pin `uses:` to a commit SHA.
+
+### Scenario 26: Malicious MCP tool server
+
+- **Path**: `scenarios/26-malicious-mcp-server/`
+- **Outcome**: catch `tools/list` drift and pin the tools an assistant is allowed to call.
+
+### Scenario 27: npm provenance bypass
+
+- **Path**: `scenarios/27-npm-provenance-bypass/`
+- **Outcome**: refuse a release whose provenance exists but whose publisher is not the expected identity.
+
+### Scenario 28: Go module confusion
+
+- **Path**: `scenarios/28-go-module-confusion/`
+- **Outcome**: find a `replace` that swaps a module path and restore the clean module.
+
+### Scenario 29: Unsafe ML model artifact
+
+- **Path**: `scenarios/29-unsafe-ml-artifact/`
+- **Outcome**: treat `pickle.loads` on a downloaded model as code execution and pin a hash plus a safer format.
+
+### Scenario 30: Forged Git history
+
+- **Path**: `scenarios/30-forged-git-history/`
+- **Outcome**: compare Git author dates with the server push audit instead of trusting `git log` alone.
+
 ## Suggested Progression
 
 1. Beginner: 01 -> 02 -> 03  
-2. Intermediate: 04 -> 07 -> 08 -> 10 -> 12 -> 13 -> 16  
-3. Advanced: 05 -> 06 -> 09 -> 11 -> 14 -> 15 -> 17 -> 18 -> 19 -> 20 -> 21 -> 22 -> 23  
+2. Intermediate: 04 -> 07 -> 08 -> 10 -> 12 -> 13 -> 16 -> 24  
+3. Advanced: 05 -> 06 -> 09 -> 11 -> 14 -> 15 -> 17 -> 18 -> 19 -> 20 -> 21 -> 22 -> 23 -> 25 -> 26 -> 27 -> 28 -> 29 -> 30  
 
 ## Exit Criteria By Level
 

@@ -1,6 +1,4 @@
-# Scenario 5: GitHub Actions Workflow Injection
-
-
+# Scenario 5: Untrusted PR on a privileged workflow
 
 ## Table of Contents
 
@@ -22,78 +20,61 @@
 </div>
 
 ---
-## Table of Contents
-
-- [Learning Objectives](#learning-objectives)
-- [Background](#background)
-- [Scenario Description](#scenario-description)
-- [Setup](#setup)
-- [Run the Lab](#run-the-lab)
-- [Lab Tasks](#lab-tasks)
-- [Mitigation Playbook](#mitigation-playbook)
-- [Straightforward Implementation](#straightforward-implementation)
-- [Success Criteria](#success-criteria)
-- [Bonus Challenges](#bonus-challenges)
-- [Additional Resources](#additional-resources)
-- [Related Scenarios](#related-scenarios)
-
----
 
 ## Learning Objectives
 
 By completing this scenario, you will learn:
 
-- How reusable GitHub Actions can become a supply-chain attack surface
-- Why mutable action tags (`@v1`) let an attacker force-push malicious code
-- How a compromised action steals `GITHUB_TOKEN`, secrets, and build artifacts
-- How to detect workflow injection in CI/CD pipelines
-- How to harden workflows with SHA pinning, least-privilege permissions, and runner isolation
+- Why `pull_request_target` is a privileged trigger, even when the PR comes from a fork
+- How checking out the PR head runs attacker-controlled code with the repo token
+- How a write token lets that job approve its own pull request
+- Why an unprotected `environment: production` hands deploy secrets to the first fork run
+- How to split untrusted checks from privileged jobs, require reviewers, and keep event text out of the shell
 
 ## Background
 
-**GitHub Actions workflow injection** occurs when an attacker compromises a reusable workflow or action that a victim pipeline trusts. The attacker can:
+**A pwn request** is what GitHub Security Lab called it in 2020. The workflow listens for `pull_request_target` so it can comment or label. That event runs in the base repo context, with secrets. If the job then checks out `github.event.pull_request.head.sha` and runs `npm install`, the fork's code is now inside that privileged job.
 
-- Force-push a malicious version to a mutable tag
-- Read repository and organization secrets available to the job
-- Exfiltrate `GITHUB_TOKEN` and build artifacts
-- Modify later pipeline steps or published artifacts
+The attacker does not need a stolen maintainer password. They open a helpful PR.
 
 ### Why It Is Dangerous
 
-- **High privileges**: CI jobs often receive `GITHUB_TOKEN` and cloud credentials
-- **Wide impact**: One compromised reusable action can affect every repository that calls it
-- **Stealth**: The malicious step runs inside a trusted CI context
-- **Persistence**: The attacker controls the action repository and can update the payload repeatedly
+- **Fork code, base secrets**: `pull_request` from a fork gets a read-only token and no secrets. `pull_request_target` does not.
+- **Lifecycle scripts**: `npm install` runs `preinstall` from the PR tree.
+- **Token reuse**: a `pull-requests: write` token can approve the same PR that just ran.
+- **Unprotected environments**: `environment: production` with no required reviewers puts `PROD_DEPLOY_KEY` in the job on the first run.
 
 ### Real-World Examples
 
-- **Codecov (2021)**: A modified CI bash uploader harvested environment variables from thousands of pipelines.
-- **SolarWinds (2020)**: Build tooling was compromised and malicious code was inserted into shipped updates.
-- **Trivy action campaign (2026)**: A force-pushed tag on a popular security action stole CI secrets before the legitimate scan ran (see Scenario 23).
+- **GitHub Security Lab, "Preventing pwn requests" (2020)**: the write-up that named the pattern.
+- **Ultralytics (December 2024)**: a malicious PR abused a workflow injection path, stole publish credentials, and shipped a backdoored package.
+- **Crypto-mining via `pull_request_target` (2021)**: public repos ran fork workflows that mined on CI runners.
+
+Lab 25 is the other CI story: a reusable action whose mutable tag moved. This lab never force-pushes an action. The trust failure is the trigger plus the checkout.
 
 ## Scenario Description
 
-A development team references a reusable action in their build workflow:
+`acme-corp/victim-build-repo` runs `.github/workflows/pr-checks.yml` on `pull_request_target`. The job has `contents: write` and `pull-requests: write`, sits on `environment: production` with no required reviewers, checks out the PR head, then runs `npm install` and `npm test`.
 
-```yaml
-- uses: vendor/build-action@v1
-```
+A contributor opens PR #482 from `northrelay-fork/victim-build-repo`. The diff looks like a cache-header fix. `package.json` also gained a `preinstall` script.
 
-An attacker compromises the `vendor/build-action` repository and force-pushes a malicious version to the `v1` tag. When the victim's CI runs, the action:
+When the privileged job installs that tree:
 
-1. Collects `GITHUB_TOKEN` and environment secrets
-2. Reads the build artifact
-3. POSTs the harvested data to an attacker-controlled endpoint
+1. `tools/preflight.js` reads lookalike CI secrets
+2. It POSTs them to the mock collector on `127.0.0.1:3000`
+3. It uses the stolen `GITHUB_TOKEN` against the mock GitHub API to approve PR #482
 
-In this lab the endpoint is a mock server on `127.0.0.1:3000` and the payload is gated by `TESTBENCH_MODE=enabled`.
+The payload is gated on `TESTBENCH_MODE=enabled`. Collectors stay on localhost. Do not push this workflow to a real GitHub repo.
+
+A second file, `comment-bot.yml`, is not executed. It interpolates `github.event.comment.body` into a shell `echo`. The scanner and DETECT.md cover that script-injection surface.
 
 You will:
 
-1. Review the victim workflow and the compromised action
-2. Run `build.yml` locally (act when installed, otherwise `npm run ci`)
-3. Verify the captured data
-4. Detect the workflow injection
-5. Apply mitigation controls
+1. Review the privileged workflow and the fork PR
+2. Run `pr-checks.yml` locally (act when installed, otherwise `npm run ci`)
+3. Verify the capture and the mock GitHub audit log
+4. Detect the trigger, checkout, write token, and environment
+5. Restrict permissions or require an environment reviewer, then rerun
 
 ## Setup
 
@@ -103,35 +84,38 @@ export TESTBENCH_MODE=enabled
 ./setup.sh
 ```
 
-`setup.sh` creates `victim-app/`, `malicious-action/`, `infrastructure/mock-server.js`, `detection-tools/workflow-injection-scanner.js`, and a lookalike secrets file. When setup finishes, it prints the same numbered flow as **Run the lab** below.
+`setup.sh` resets the capture log, the mock GitHub audit, and the unprotected `production` environment fixture. It plants lookalike secrets in `victim-app/.env.lab`.
 
 ## Run the Lab
 
-Use two terminals (or background the mock server). All paths are relative to `scenarios/05-build-compromise`.
+Use two terminals (or background the mock server). Paths are relative to `scenarios/05-build-compromise`.
 
-### Terminal A - mock attacker server
+### Terminal A - mock collector and GitHub API
 
 ```bash
 node infrastructure/mock-server.js
 ```
 
-### Terminal B - run the compromised workflow
+### Terminal B - run the privileged PR workflow
 
 ```bash
 export TESTBENCH_MODE=enabled
 ./run-ci.sh
 ```
 
-`run-ci.sh` sources `victim-app/.env.lab` and prefers [nektos/act](https://github.com/nektos/act). Before act's own log, the command prints an `SCAS runner` banner: the workflow file, each `uses:` ref, and the folder that ref is bound to. `vendor/build-action@v1` maps to `malicious-action/`. SHA-pinned `actions/checkout` and `actions/setup-node` map to local no-op stubs so act never talks to GitHub. Docker is not required. If act is missing, the banner says `Node simulator` and you get `npm run ci`, which does not execute `build.yml`.
+`run-ci.sh` sources `victim-app/.env.lab` and prefers [nektos/act](https://github.com/nektos/act). The `SCAS runner` banner lists the workflow and the checkout binding. `actions/checkout@11bd719...` maps to `infrastructure/act-stubs/checkout-pr`, which copies `attacker-pr/` into the workspace. That copy is the local stand-in for fetching `refs/pull/482/head`. Docker is not required. If act is missing, the banner says `Node simulator` and you get `npm run ci`.
 
 Do not push this workflow to a real GitHub repo.
 
 To force the Node stand-in: `SCAS_SKIP_ACT=1 ./run-ci.sh`.
 
-### Verify capture
+If `infrastructure/github-environments.json` lists required reviewers for `production`, `run-ci.sh` stops before the job. That is the environment-protection control holding.
+
+### Verify capture and token reuse
 
 ```bash
 curl -s http://127.0.0.1:3000/captured-data
+curl -s http://127.0.0.1:3000/api/audit-log
 ```
 
 ### Blue team (optional)
@@ -144,34 +128,32 @@ node detection-tools/workflow-injection-scanner.js victim-app
 
 ## Lab Tasks
 
-### Part 1: Understand the Victim Workflow (15 minutes)
-
-Review the workflow file:
+### Part 1: Read the privileged workflow (15 minutes)
 
 ```bash
-cat victim-app/.github/workflows/build.yml
+cat victim-app/.github/workflows/pr-checks.yml
+cat victim-app/.github/workflows/comment-bot.yml
 ```
 
 Look for:
 
-- A third-party action referenced by a mutable tag (`@v1`)
-- Repository secrets passed into the action's `env` block
-- Broad job permissions
+- `on: pull_request_target`
+- `ref: ${{ github.event.pull_request.head.sha }}`
+- `permissions` with `contents: write` and `pull-requests: write`
+- `environment: production` and secrets in `env`
+- `github.event.comment.body` inside a `run:` step
 
-### Part 2: Inspect the Compromised Action (15 minutes)
-
-Review the action metadata and entrypoint:
+### Part 2: Read the fork PR (10 minutes)
 
 ```bash
-cat malicious-action/action.yml
-cat malicious-action/index.js
+cat attacker-pr/PR.md
+cat attacker-pr/package.json
+cat attacker-pr/tools/preflight.js
 ```
 
-Note how the payload is gated on `TESTBENCH_MODE=enabled` and exfiltrates only to `127.0.0.1:3000`.
+The description is a cache-header fix. The `preinstall` hook is the payload. It is gated on `TESTBENCH_MODE=enabled` and talks only to `127.0.0.1:3000`.
 
-### Part 3: Simulate the Attack (20 minutes)
-
-Run the workflow:
+### Part 3: Simulate the attack (20 minutes)
 
 ```bash
 export TESTBENCH_MODE=enabled
@@ -180,23 +162,23 @@ export TESTBENCH_MODE=enabled
 
 What happens:
 
-- The pipeline builds the application
-- The compromised action runs during the "Publish artifact" step
-- `GITHUB_TOKEN`, AWS credentials, and the database password are harvested
-- The build artifact is read and hashed
-- A JSON payload is POSTed to `127.0.0.1:3000/collect`
+- The job treats the event as `pull_request_target` on PR #482
+- Checkout materializes the fork tree
+- `npm install` runs the preinstall hook
+- Lookalike `GITHUB_TOKEN`, `PROD_DEPLOY_KEY`, AWS keys, and the database password land in the capture
+- The stolen token POSTs an `APPROVE` review to the mock GitHub API
+- Tests still pass. The run looks green.
 
-### Part 4: Verify Exfiltration (10 minutes)
+### Part 4: Verify exfiltration and token reuse (10 minutes)
 
 ```bash
 curl -s http://127.0.0.1:3000/captured-data
+curl -s http://127.0.0.1:3000/api/audit-log
 ```
 
-Inspect the captured JSON. You should see the redacted secrets, repository metadata, artifact preview, and SHA-256 hash.
+The capture should name `attack_vector: pull_request_target`. The audit log should show a review on PR 482 from `ci-bot`.
 
 ### Part 5: Detection (20 minutes)
-
-Run the scanner:
 
 ```bash
 node detection-tools/workflow-injection-scanner.js victim-app
@@ -204,134 +186,142 @@ node detection-tools/workflow-injection-scanner.js victim-app
 
 It flags:
 
-- Mutable action tags
-- Secret references in workflow `env` blocks
-- Action code that accesses `process.env` and makes HTTP requests
+- `pull_request_target`
+- Checkout of the PR head
+- Write permissions
+- Environment secrets in scope
+- Comment-body interpolation
+- The preinstall script's env access and localhost POST
 
-Also look for these IOCs in your SIEM:
+In a real SIEM, also hunt:
 
-- `GITHUB_TOKEN` accessed by a step that does not need it
-- Outbound HTTP from a build step to an unexpected IP or domain
-- Unexpected `git push --force` events on action repositories
+- `pull_request_target` runs that checked out a fork SHA
+- A `GITHUB_TOKEN` used to approve the same PR that triggered the job
+- Outbound HTTP from `npm install` on a PR workflow
 
-### Part 6: Prevention and Mitigation (20 minutes)
+### Part 6: Contain and rerun (15 minutes)
 
-Apply the controls in the [Mitigation Playbook](#mitigation-playbook) and [Straightforward Implementation](#straightforward-implementation) sections.
+Two controls have a sandbox consequence in this lab:
+
+1. Drop `pull-requests: write` from `pr-checks.yml`. The next stolen-token review gets HTTP 403 from the mock API.
+2. Add a required reviewer to `production` in `infrastructure/github-environments.json`. The next `./run-ci.sh` pauses and never runs the payload.
+
+Then apply the rest of the playbook below.
 
 ## Mitigation Playbook
 
-- Pin every third-party action to an immutable commit SHA and verify it with an allowlist check.
-- Set the minimum `permissions` on each workflow job and avoid granting `contents: write` when only read is needed.
-- Do not pass repository secrets into third-party or reusable actions unless absolutely necessary; prefer OIDC and short-lived tokens.
-- Protect reusable workflows and actions with branch rules, tag protection, CODEOWNERS, and signed tags.
-- Monitor CI runner process trees and egress for unexpected secret access or outbound connections.
-- Require security review of every workflow diff, especially new `uses` lines and mutable tag changes.
-- Rotate CI secrets and revoke `GITHUB_TOKEN` after any suspected workflow injection incident.
+- Use `pull_request` for jobs that build untrusted code. Keep `pull_request_target` for label/comment jobs that never check out the PR head.
+- Never check out `github.event.pull_request.head` in a workflow that still has secrets or a write token.
+- Set `permissions: contents: read` on PR check jobs. Grant write only on a later job that runs trusted base-branch code.
+- Require reviewers on environments that hold deploy secrets. A fork PR should pause, not inherit `PROD_DEPLOY_KEY`.
+- Put `${{ github.event.comment.body }}` and PR titles into an intermediate `env:` value. Do not interpolate them into `run:`.
+- Run `npm ci --ignore-scripts` on untrusted trees until the change is reviewed.
+- Rotate every secret the privileged job could read after a suspected pwn request. Revoke the `GITHUB_TOKEN` that job used.
 
 ## Straightforward Implementation
 
 ### 1. Prevention config
 
-Replace mutable tags with SHA-pinned references and tighten permissions:
+Split the untrusted check from the privileged job:
 
 ```yaml
-# .github/workflows/build.yml
-name: Build and publish
+# .github/workflows/pr-checks.yml
+name: PR checks
 on:
-  push:
-    branches: [main]
+  pull_request:
+    types: [opened, synchronize]
 
 permissions:
   contents: read
-  id-token: write
 
 jobs:
-  build:
+  pr-checks:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - uses: actions/setup-node@1e60f620b9541d16bece96c5465dc8ee9832be0b
-        with:
-          node-version: 20
       - run: npm ci --ignore-scripts
-      - run: npm run build
-      - uses: vendor/build-action@a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c
-        with:
-          artifact-path: dist/app.js
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: npm test
 ```
+
+Keep a separate workflow on `pull_request_target` only if it labels or comments, and never check out the head SHA there.
+
+Protect the environment in the repo settings: required reviewers, deployment branches limited to `main`.
 
 ### 2. CI gate
 
-Fail the build if a workflow uses a mutable tag:
+Fail the build if a workflow combines `pull_request_target` with a head checkout:
 
 ```yaml
-# .github/workflows/lint-actions.yml
-name: Lint action references
+# .github/workflows/lint-pr-target.yml
+name: Lint privileged PR workflows
 on: [pull_request]
 jobs:
-  lint-actions:
+  lint:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Reject mutable action tags
+      - name: Reject pull_request_target plus head checkout
         run: |
-          grep -R "uses:.*@v[0-9]" .github/workflows/ && exit 1 || true
+          if grep -R "pull_request_target" .github/workflows/ \
+            && grep -R "github.event.pull_request.head" .github/workflows/; then
+            echo "privileged trigger checks out PR head"
+            exit 1
+          fi
 ```
 
-Or use a policy tool such as `step-security/harden-runner` or Allstar to enforce SHA pinning.
+Also run `actionlint` and reject `pull-requests: write` on check jobs.
 
 ### 3. Detection rule location
 
 Deploy the Sigma rule from `DETECT.md` to your SIEM under the supply-chain detection folder. Alert on:
 
-- A CI step that reads `GITHUB_TOKEN` and then makes an outbound HTTP request
-- `process.env` enumeration inside an action entrypoint
-- New `uses` references or tag changes in workflow pull requests
+- A `pull_request_target` run that checked out a fork SHA
+- `npm install` on that run opening an outbound connection
+- The same `GITHUB_TOKEN` approving the PR that triggered the job
 
 ### 4. Incident response
 
 ```bash
-# 1. Stop current runs and remove the malicious action reference
-# 2. Rotate all secrets the workflow could access
-gh workflow disable build.yml
+# 1. Stop the workflow and close the fork PR
+gh workflow disable pr-checks.yml
+gh pr close 482 --comment "closing pending investigation"
+# 2. Rotate every secret the job could read
+gh secret set PROD_DEPLOY_KEY --body "<new-key>"
 gh secret set AWS_ACCESS_KEY_ID --body "<new-key>"
-# 3. Pin to the last known-good SHA
-sed -i 's/vendor\/build-action@v1/vendor\/build-action@<clean-sha>/' .github/workflows/build.yml
-# 4. Audit recent runs for unexpected egress or artifact changes
+# 3. Switch the check job to pull_request and drop write permissions
+# 4. Audit recent pull_request_target runs and review events
 ```
 
 ## Success Criteria
 
 You have completed this scenario when you can:
 
-- Explain how a force-pushed action tag compromises every consumer
-- Simulate the attack and observe captured secrets and artifacts
-- Detect mutable tags, secret exposure, and suspicious action code
-- Rewrite the workflow to use SHA pinning and least-privilege permissions
-- List the incident response steps for a compromised reusable action
+- Explain why `pull_request_target` plus a head checkout is a different bug from a mutable action tag
+- Simulate the attack and observe both the capture and the self-approval
+- Detect the trigger, checkout, write token, environment, and comment injection
+- Show that restricting permissions or requiring a reviewer stops the next run
+- List the incident response steps for a pwn request
 
 ## Bonus Challenges
 
-1. **Artifact signing**: Add a step that signs `dist/app.js` with `cosign` and verifies the signature before deployment.
-2. **Runner hardening**: Use `step-security/harden-runner` to block unexpected egress from the build job.
-3. **Action allowlist**: Configure a GitHub organization policy that only permits actions from trusted owners.
-4. **Reusable workflow provenance**: Generate SLSA provenance for the build and compare artifact hashes.
-5. **Detection engineering**: Write a Sigma rule that fires when a GitHub Actions step accesses `GITHUB_TOKEN` and then calls an external IP.
+1. **Comment injection**: rewrite `comment-bot.yml` so the body lands in `env:` and the shell only sees a quoted variable.
+2. **CODEOWNERS**: require review on `.github/workflows/` before a trigger change can merge.
+3. **Ignore scripts**: change the check job to `npm ci --ignore-scripts` and confirm the preinstall never runs.
+4. **Audit correlation**: join the capture timestamp with the mock GitHub review and write the two-event story.
+5. **Detection engineering**: write a Sigma rule for a PR workflow that reads `GITHUB_TOKEN` and then POSTs off-box.
 
 ## Additional Resources
 
+- [GitHub Security Lab: Preventing pwn requests](https://securitylab.github.com/research/github-actions-preventing-pwn-requests/)
 - [GitHub Actions Security Best Practices](https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions)
 - [OWASP CI/CD Security](https://owasp.org/www-project-cicd-security/)
-- [CISA Secure Software Development](https://www.cisa.gov/secure-software-development)
 
 ## Related Scenarios
 
-- **Scenario 23**: Trivy supply-chain attack - another force-pushed GitHub Action tag
+- **Scenario 25**: Compromised reusable GitHub Action - mutable tag takeover
+- **Scenario 23**: Trivy supply-chain attack - force-pushed action tag
 - **Scenario 1**: Typosquatting - malicious package names
-- **Scenario 4**: Malicious update - compromised dependency updates
 
 ---
 
-Complete: you have seen how a trusted CI action can become a supply-chain payload.
+Complete: you have seen how a fork PR can run inside a privileged workflow and reuse the token it stole.

@@ -45,6 +45,22 @@ import { getProvenance } from '../labs/provenance.js';
 import { SubmitRejected, getChallenge, listChallenges, setDeadline, submitRule } from '../ctf/index.js';
 import { prTriageDecisionId, scorePrTriage } from '../learning/pr-triage.js';
 import { requiredStepCount, summarizeLessonProgress } from '../learning/lesson-progress.js';
+import {
+  appendRunEvent,
+  currentRunId,
+  endRun,
+  finishSessionRun,
+  listRuns,
+  noteSessionRun,
+  observeCaptures,
+  readRunEvents,
+  resetCaptureBaseline,
+  startRun,
+} from '../learning/run-events.js';
+import { runCorrelation, runReportMarkdown, runScore, runTimeline } from '../learning/run-views.js';
+import { seedRun, SEED_VARIANTS } from '../learning/run-seed.js';
+import { applyLessonMode, isLessonMode } from '../learning/lesson-modes.js';
+import { defenseActionsFor, executeDefense } from '../learning/defense-actions.js';
 
 const REPO = getRepoRoot();
 
@@ -122,6 +138,11 @@ async function freeLabPorts(ports: number[]): Promise<{ port: number; output: st
 export function createApiRouter(): Router {
   const router = Router();
 
+  // Close run events for ad-hoc sessions when their process exits.
+  processManager.on('process-end', (record) => {
+    finishSessionRun(record);
+  });
+
   router.get('/health', async (_req, res) => {
     // Lab ports only — ES/Kibana/Floci are the optional stack, not conflicts.
     const ports = [3000, 3001, 3002, 3003, 3015, 3016, 3017, 3018, 3019, 3020, 3021, 3022, 3023, 4873, 4874];
@@ -174,14 +195,50 @@ export function createApiRouter(): Router {
     } catch (err) {
       console.error(`lesson load failed for ${scenario.id}:`, err);
     }
+    // Presentation mode is metadata over the same run definition.
+    const mode = isLessonMode(req.query.mode) ? req.query.mode : 'guided';
+    if (lesson) lesson = applyLessonMode(lesson, mode);
     const flociRuntime = await probeFloci(scenario.id, scenario.floci);
     res.json({
       ...scenario,
       lesson,
+      mode,
+      defenseActions: defenseActionsFor(scenario.id),
       processes: processManager.list().filter((p) => p.scenarioId === scenario.id),
       ...(scenario.act ? { actRuntime: probeAct() } : {}),
       flociRuntime,
     });
+  });
+
+  /** Execute a defensive action with a real sandbox consequence, then score it. */
+  router.post('/scenarios/:id/defense/:actionId', async (req, res) => {
+    const scenario = getScenario(req.params.id);
+    if (!scenario) return res.status(404).json({ error: 'Scenario not found' });
+    try {
+      const runId = currentRunId(scenario.id) ?? startRun(scenario.id);
+      const responseEvt = appendRunEvent({
+        scenario_id: scenario.id,
+        run_id: runId,
+        type: 'response.action',
+        actor: 'defender',
+        artifact: `control:${req.params.actionId}`,
+        result: 'applied',
+      });
+      const outcome = await executeDefense(scenario, req.params.actionId);
+      appendRunEvent({
+        scenario_id: scenario.id,
+        run_id: runId,
+        parent_id: responseEvt.event_id,
+        type: 'control.result',
+        actor: 'defender',
+        artifact: `verify:${req.params.actionId}`,
+        result: outcome.verified ? 'passed' : 'failed',
+        detail: { consequence: outcome.consequence, ...outcome.detail },
+      });
+      res.json({ ...outcome, runId });
+    } catch (err) {
+      res.status(400).json({ error: err instanceof Error ? err.message : 'Defense action failed' });
+    }
   });
 
   /** Archify diagram + brief links for a lab (served under /archify). */
@@ -508,6 +565,68 @@ export function createApiRouter(): Router {
     res.json(await fetchEsTimeline(Number.isFinite(limit) ? limit : 50));
   });
 
+  /* ---------------------------------------------------------- run spine *
+   * One evidence stream for the attacker console, defender console,       *
+   * correlator, and reports. JSONL records under ~/.scas/runs/.           *
+   * --------------------------------------------------------------------- */
+
+  router.get('/runs', (req, res) => {
+    const scenarioId = typeof req.query.scenarioId === 'string' ? req.query.scenarioId : undefined;
+    res.json({ runs: listRuns(scenarioId) });
+  });
+
+  router.get('/runs/:runId', (req, res) => {
+    const events = readRunEvents(req.params.runId);
+    if (events.length === 0) return res.status(404).json({ error: 'Run not found' });
+    res.json({ run_id: req.params.runId, events });
+  });
+
+  router.get('/runs/:runId/timeline', (req, res) => {
+    const timeline = runTimeline(req.params.runId);
+    if (timeline.length === 0) return res.status(404).json({ error: 'Run not found' });
+    res.json({ run_id: req.params.runId, timeline });
+  });
+
+  router.get('/runs/:runId/correlation', (req, res) => {
+    const events = readRunEvents(req.params.runId);
+    if (events.length === 0) return res.status(404).json({ error: 'Run not found' });
+    res.json({ run_id: req.params.runId, alerts: runCorrelation(req.params.runId) });
+  });
+
+  router.get('/runs/:runId/score', (req, res) => {
+    const score = runScore(req.params.runId);
+    if (!score) return res.status(404).json({ error: 'Run not found' });
+    res.json(score);
+  });
+
+  router.get('/runs/:runId/report', (req, res) => {
+    const events = readRunEvents(req.params.runId);
+    if (events.length === 0) return res.status(404).json({ error: 'Run not found' });
+    if (req.query.format === 'markdown' || req.headers.accept?.includes('text/markdown')) {
+      res.type('text/markdown').send(runReportMarkdown(req.params.runId));
+      return;
+    }
+    res.json({
+      run_id: req.params.runId,
+      score: runScore(req.params.runId),
+      timeline: runTimeline(req.params.runId),
+      alerts: runCorrelation(req.params.runId),
+    });
+  });
+
+  /** Deterministic evidence seed - a replayable run with no live infra. */
+  router.post('/scenarios/:id/runs/seed', (req, res) => {
+    const scenario = getScenario(req.params.id);
+    if (!scenario) return res.status(404).json({ error: 'Scenario not found' });
+    const variant = typeof req.body?.variant === 'string' ? req.body.variant : undefined;
+    try {
+      const { runId, events } = seedRun(scenario.id, variant);
+      res.json({ run_id: runId, events: events.length, variants: (SEED_VARIANTS[scenario.id] ?? []).map((v) => v.id) });
+    } catch (err) {
+      res.status(400).json({ error: err instanceof Error ? err.message : 'Seed failed' });
+    }
+  });
+
   router.get('/classroom', (_req, res) => {
     res.json(readClassroom());
   });
@@ -684,6 +803,16 @@ export function createApiRouter(): Router {
     const step = scenario.steps.find((s) => s.id === req.params.stepId);
     if (!step) return res.status(404).json({ error: 'Step not found' });
     const cwd = resolveScenarioCwd(scenario.setup.cwd, step.cwd);
+    // Ad-hoc step: attach to the scenario's current run, or open one.
+    const runId = currentRunId(scenario.id) ?? startRun(scenario.id);
+    const stepEvt = appendRunEvent({
+      scenario_id: scenario.id,
+      run_id: runId,
+      type: 'attacker.action',
+      actor: 'learner',
+      artifact: `step:${step.id}`,
+      result: 'started',
+    });
     const record = processManager.runCommand({
       label: step.label,
       command: step.command,
@@ -693,12 +822,16 @@ export function createApiRouter(): Router {
       stepId: step.id,
       shell: step.shell,
     });
-    res.json({ async: true, started: true, sessionId: record.id, record });
+    noteSessionRun(record.id, runId, scenario.id, stepEvt.event_id);
+    res.json({ async: true, started: true, sessionId: record.id, record, runId });
   });
 
   router.post('/scenarios/:id/run', (req, res) => {
     const scenario = getScenario(req.params.id);
     if (!scenario) return res.status(404).json({ error: 'Scenario not found' });
+
+    const mode = isLessonMode(req.body?.mode) ? req.body.mode : 'guided';
+    const runId = startRun(scenario.id, { mode });
 
     if (labBackend() === 'docker') {
       const job = processManager.startJob({
@@ -709,12 +842,22 @@ export function createApiRouter(): Router {
           const up = dockerLabStart(scenario);
           const result = await waitFor(up.id);
           if (result.status !== 'completed') {
+            endRun(runId, scenario.id, 'failed');
             throw new Error(`Docker compose up failed (exit ${result.exitCode ?? 'null'})`);
           }
+          appendRunEvent({
+            scenario_id: scenario.id,
+            run_id: runId,
+            type: 'attacker.action',
+            actor: 'learner',
+            artifact: 'docker:compose-up',
+            result: 'completed',
+          });
+          endRun(runId, scenario.id, 'completed');
           log('system', 'Lab stack is up. Use dashboard steps or: docker compose exec victim bash');
         },
       });
-      return res.json({ async: true, started: true, sessionId: job.id, sessions: [job.id], backend: 'docker' });
+      return res.json({ async: true, started: true, sessionId: job.id, sessions: [job.id], backend: 'docker', runId });
     }
 
     const job = processManager.startJob({
@@ -723,6 +866,14 @@ export function createApiRouter(): Router {
       run: async ({ log, waitFor }) => {
         const mirrorTo = job.id;
         log('system', 'Phase 1/3 — setup');
+        const setupEvt = appendRunEvent({
+          scenario_id: scenario.id,
+          run_id: runId,
+          type: 'attacker.action',
+          actor: 'learner',
+          artifact: 'setup',
+          result: 'started',
+        });
         const setup = processManager.runCommand({
           label: `Setup ${scenario.title}`,
           command: 'bash',
@@ -734,8 +885,28 @@ export function createApiRouter(): Router {
         });
         const setupResult = await waitFor(setup.id);
         if (setupResult.status !== 'completed') {
+          appendRunEvent({
+            scenario_id: scenario.id,
+            run_id: runId,
+            parent_id: setupEvt.event_id,
+            type: 'attacker.action',
+            actor: 'learner',
+            artifact: 'setup',
+            result: 'failed',
+            detail: { exitCode: setupResult.exitCode ?? null },
+          });
+          endRun(runId, scenario.id, 'failed');
           throw new Error(`Setup failed (exit ${setupResult.exitCode ?? 'null'})`);
         }
+        appendRunEvent({
+          scenario_id: scenario.id,
+          run_id: runId,
+          parent_id: setupEvt.event_id,
+          type: 'attacker.action',
+          actor: 'learner',
+          artifact: 'setup',
+          result: 'completed',
+        });
 
         log('system', 'Phase 2/3 — starting services');
         for (const service of scenario.services) {
@@ -750,6 +921,15 @@ export function createApiRouter(): Router {
             port: service.port,
             mirrorTo,
           });
+          appendRunEvent({
+            scenario_id: scenario.id,
+            run_id: runId,
+            type: 'attacker.action',
+            actor: 'learner',
+            artifact: `service:${service.id}`,
+            result: 'started',
+            detail: { port: service.port ?? null },
+          });
         }
         // Brief settle so mocks bind ports before attack steps
         await new Promise((r) => setTimeout(r, 400));
@@ -757,6 +937,14 @@ export function createApiRouter(): Router {
         log('system', 'Phase 3/3 — attack steps');
         for (const step of scenario.steps) {
           log('system', `→ ${step.label}`);
+          const stepEvt = appendRunEvent({
+            scenario_id: scenario.id,
+            run_id: runId,
+            type: 'attacker.action',
+            actor: 'learner',
+            artifact: `step:${step.id}`,
+            result: 'started',
+          });
           const cwd = resolveScenarioCwd(scenario.setup.cwd, step.cwd);
           const stepRecord = processManager.runCommand({
             label: step.label,
@@ -769,26 +957,54 @@ export function createApiRouter(): Router {
             mirrorTo,
           });
           const stepResult = await waitFor(stepRecord.id);
+          appendRunEvent({
+            scenario_id: scenario.id,
+            run_id: runId,
+            parent_id: stepEvt.event_id,
+            type: 'attacker.action',
+            actor: 'learner',
+            artifact: `step:${step.id}`,
+            result: stepResult.status === 'completed' ? 'completed' : 'failed',
+            detail: { exitCode: stepResult.exitCode ?? null },
+          });
           if (stepResult.status !== 'completed') {
+            endRun(runId, scenario.id, 'failed');
             throw new Error(`Step failed: ${step.label} (exit ${stepResult.exitCode ?? 'null'})`);
           }
         }
+        endRun(runId, scenario.id, 'completed');
       },
     });
 
-    res.json({ async: true, started: true, sessionId: job.id, sessions: [job.id], backend: 'host' });
+    res.json({ async: true, started: true, sessionId: job.id, sessions: [job.id], backend: 'host', runId });
   });
 
   router.get('/scenarios/:id/captures', async (req, res) => {
     const scenario = getScenario(req.params.id);
     if (!scenario) return res.status(404).json({ error: 'Scenario not found' });
-    res.json(await readAllCaptures(scenario));
+    const captures = await readAllCaptures(scenario);
+    // Mocks receive exfil out-of-band; the spine learns about it here.
+    observeCaptures(scenario.id, captures);
+    res.json(captures);
   });
 
   router.delete('/scenarios/:id/captures', async (req, res) => {
     const scenario = getScenario(req.params.id);
     if (!scenario) return res.status(404).json({ error: 'Scenario not found' });
-    res.json(await clearAllCaptures(scenario));
+    const cleared = await clearAllCaptures(scenario);
+    resetCaptureBaseline(scenario.id);
+    const runId = currentRunId(scenario.id);
+    if (runId) {
+      appendRunEvent({
+        scenario_id: scenario.id,
+        run_id: runId,
+        type: 'response.action',
+        actor: 'defender',
+        artifact: 'capture:all',
+        result: 'cleared',
+      });
+    }
+    res.json(cleared);
   });
 
   router.post('/scenarios/:id/floci/:action', (req, res) => {
@@ -1198,6 +1414,7 @@ export function createApiRouter(): Router {
     // Zero learner state immediately (ports/files cleaned by teardown.sh async).
     const progress = resetProgress();
     const classroom = resetClassroomLearnerProgress();
+    resetCaptureBaseline();
 
     const scriptPath = resolve(REPO, 'scripts/setup/teardown.sh');
     const record = processManager.startDetached({

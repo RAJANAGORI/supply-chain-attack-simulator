@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "sequence",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/27-npm-provenance-bypass/sequence/candidate.json",
+    "sha256": "8f14b6f6c3143196e5b6c02bc0fe8ff7f6cab0fb38406e59793640f213eefb09",
+    "bytes": 5847
+  },
+  "artifact": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/27-npm-provenance-bypass/sequence/sc27-npm-provenance-bypass-sequence.html",
+    "sha256": "73c3bd87795fc5db9a48dc847157846bf596a16b80f610c22d4837f61f244bbd",
+    "bytes": 853582
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/27-npm-provenance-bypass/sequence/review-3.5.0/sc27-npm-provenance-bypass-sequence.finalize.json",
+    "summaryReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/27-npm-provenance-bypass/sequence/review-3.5.0/sc27-npm-provenance-bypass-sequence.finalize-summary.json",
+    "browserCheckReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/27-npm-provenance-bypass/sequence/review-3.5.0/sc27-npm-provenance-bypass-sequence.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f",
+    "count": 5
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.5.0",
+    "availableVersion": "3.5.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-30T15:18:00.019Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2274,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

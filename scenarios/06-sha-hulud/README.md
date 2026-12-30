@@ -2,9 +2,6 @@
 
 > **Simulation scope:** This is a simplified educational model. The install-time payload runs only when `TESTBENCH_MODE=enabled` and only targets `127.0.0.1` mock servers. No real npm or GitHub API calls are made.
 
-
-
-
 ## Table of Contents
 
 <div class="doc-toc">
@@ -25,6 +22,7 @@
 </div>
 
 ---
+
 ## Learning Objectives
 
 By completing this scenario, you will learn:

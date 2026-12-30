@@ -1,15 +1,6 @@
 # Scenario 7: Transitive Dependency Attack 🎯
 
-
-
-
-> **Simulation scope:** The malicious transitive dependency is introduced by replacing `node_modules/data-processor` with the compromised copy (modeling a poisoned package pulled in through a trusted parent). Because the package is already on disk, its `postinstall` is triggered explicitly in "Run the lab" - re-running `npm install` alone will not re-fire it.
-
-
-
-
-
-
+> Simulation scope: The malicious transitive dependency is introduced by replacing `node_modules/data-processor` with the compromised copy (modeling a poisoned package pulled in through a trusted parent). Because the package is already on disk, its `postinstall` is triggered explicitly in "Run the lab" - re-running `npm install` alone will not re-fire it.
 
 ## Table of Contents
 
@@ -32,9 +23,11 @@
 </div>
 
 ---
+
 ## 🎓 Learning Objectives
 
 By completing this scenario, you will learn:
+
 - How transitive dependency attacks work
 - Why transitive dependencies are hard to detect
 - How to audit entire dependency trees
@@ -48,41 +41,42 @@ By completing this scenario, you will learn:
 
 ### Why This Attack is Dangerous
 
-1. **Hidden from View**: Victims don't directly control transitive dependencies
-2. **Hard to Detect**: Victim never installed the malicious package directly
-3. **Wide Impact**: Affects all packages that depend on the compromised package
-4. **Automatic Execution**: Postinstall scripts run automatically during `npm install`
-5. **Trust Chain**: Victim trusts the parent package, not the transitive dependency
+1. Hidden from View: Victims don't directly control transitive dependencies
+2. Hard to Detect: Victim never installed the malicious package directly
+3. Wide Impact: Affects all packages that depend on the compromised package
+4. Automatic Execution: Postinstall scripts run automatically during `npm install`
+5. Trust Chain: Victim trusts the parent package, not the transitive dependency
 
 ### Real-World Examples
 
-- **event-stream → flatmap-stream (2018)**:
+- event-stream → flatmap-stream (2018):
   - `event-stream` (2M weekly downloads) depended on `flatmap-stream`
   - Attacker compromised `flatmap-stream` and added cryptocurrency stealer
   - Affected Copay Bitcoin wallet and thousands of projects
   - Went undetected for weeks
 
-- **Multiple npm packages (2021)**:
+- Multiple npm packages (2021):
   - Several packages compromised through transitive dependencies
   - Affected React, Vue, Angular projects
   - Credential theft and data exfiltration
 
-- **coa & rc (2021)**:
+- coa & rc (2021):
   - Maintainer account compromised
   - Password stealer injected
   - Spread through transitive dependencies to major frameworks
 
 ## 🎯 Scenario Description
 
-**Scenario**: You are a developer using the `web-utils` package (legitimate, trusted). However, `web-utils` depends on `data-processor` (a transitive dependency). An attacker has compromised `data-processor` and published a malicious version. Your task is to:
+Scenario: You are a developer using the `web-utils` package (legitimate, trusted). However, `web-utils` depends on `data-processor` (a transitive dependency). An attacker has compromised `data-processor` and published a malicious version. Your task is to:
 
-1. **Red Team**: Execute a transitive dependency attack
-2. **Blue Team**: Detect the compromised transitive dependency
-3. **Security Team**: Implement defenses and incident response
+1. Red Team: Execute a transitive dependency attack
+2. Blue Team: Detect the compromised transitive dependency
+3. Security Team: Implement defenses and incident response
 
 ## 🔧 Setup
 
 ### Prerequisites
+
 - Node.js 16+ and npm installed
 - Basic understanding of npm dependencies
 
@@ -142,15 +136,16 @@ The sections below expand on **Run the lab** with analysis, detection, and preve
 
 ### Part 1: Understanding the Dependency Tree (15 minutes)
 
-**Dependency Structure**:
+Dependency Structure:
 
-```
+```text
 victim-app
 └── web-utils (direct dependency)
     └── data-processor (transitive dependency) ⚠️ COMPROMISED
 ```
 
-**Your Tasks**:
+Your Tasks:
+
 - Examine the victim application at `./victim-app/`
 - Review the parent package `web-utils` at `./legitimate-packages/web-utils/`
 - Understand the dependency relationship
@@ -168,29 +163,33 @@ cat ../legitimate-packages/web-utils/package.json
 cat ../legitimate-packages/data-processor/package.json
 ```
 
-**Questions**:
+Questions:
+
 - What is the direct dependency?
 - What is the transitive dependency?
 - Why doesn't the victim directly control the transitive dependency?
 
 ### Part 2: The Attack (20 minutes)
 
-**Attacker Perspective**: How does the attack work?
+Attacker Perspective: How does the attack work?
 
-1. **Compromise the Transitive Dependency**:
+1. Compromise the Transitive Dependency:
+
    ```bash
    # Review the compromised version
    cat ../compromised-packages/data-processor/package.json
    cat ../compromised-packages/data-processor/postinstall.js
    ```
 
-2. **Start the Mock Attacker Server**:
+2. Start the Mock Attacker Server:
+
    ```bash
    # In a separate terminal
    node infrastructure/mock-server.js
    ```
 
-3. **Install the Compromised Dependency**:
+3. Install the Compromised Dependency:
+
    ```bash
    cd victim-app
    
@@ -208,12 +207,13 @@ cat ../legitimate-packages/data-processor/package.json
    node node_modules/data-processor/postinstall.js
    ```
 
-4. **Observe the Attack**:
+4. Observe the Attack:
    - The postinstall script executes (here triggered explicitly; in a real install npm runs it automatically)
    - Data is exfiltrated to the attacker server
    - Check the mock server console for captured data
 
-**What Happens**:
+What Happens:
+
 - Victim installs `web-utils` (legitimate, trusted package)
 - npm automatically installs `data-processor` as a transitive dependency
 - Malicious postinstall script in `data-processor` executes
@@ -223,7 +223,7 @@ cat ../legitimate-packages/data-processor/package.json
 
 ### Part 3: Detection Methods (25 minutes)
 
-**Your Task**: Detect the compromised transitive dependency
+Your Task: Detect the compromised transitive dependency
 
 #### Detection Method 1: Dependency Tree Analysis
 
@@ -232,7 +232,8 @@ cat ../legitimate-packages/data-processor/package.json
 node detection-tools/dependency-tree-scanner.js victim-app
 ```
 
-**What to Look For**:
+What to Look For:
+
 - Transitive dependencies with postinstall scripts
 - Unexpected packages in dependency tree
 - Suspicious version numbers
@@ -282,7 +283,8 @@ curl http://localhost:3000/captured-data
 cat infrastructure/captured-data.json
 ```
 
-**Detection Checklist**:
+Detection Checklist:
+
 - [ ] Identify all transitive dependencies
 - [ ] Check for postinstall scripts in transitive deps
 - [ ] Verify package versions match expectations
@@ -292,7 +294,7 @@ cat infrastructure/captured-data.json
 
 ### Part 4: Investigation & Forensics (20 minutes)
 
-**The Attack Has Been Detected. Investigate!**
+The attack has been detected. Investigate.
 
 #### Investigation Step 1: Dependency Tree Reconstruction
 
@@ -309,7 +311,8 @@ npm ls --json > dependency-tree.json
 npm ls --depth=10 | grep -E "└|├" | grep -v "node_modules"
 ```
 
-**Questions**:
+Questions:
+
 - What is the complete dependency tree?
 - Which packages are direct dependencies?
 - Which packages are transitive dependencies?
@@ -360,7 +363,8 @@ ls -la node_modules/data-processor
 cat ../infrastructure/captured-data.json
 ```
 
-**Build Timeline**:
+Build Timeline:
+
 - When was the package compromised?
 - When was it installed in this project?
 - What data was exfiltrated?
@@ -368,7 +372,7 @@ cat ../infrastructure/captured-data.json
 
 ### Part 5: Incident Response & Mitigation (30 minutes)
 
-**The Attack Has Been Confirmed. Respond!**
+The attack has been confirmed. Respond.
 
 #### Response Step 1: Immediate Containment
 
@@ -417,9 +421,10 @@ npm audit fix
 
 #### Response Step 4: Long-term Defenses
 
-**Implement Multiple Layers**:
+Implement Multiple Layers:
 
-1. **Dependency Pinning**:
+1. Dependency Pinning:
+
    ```json
    {
      "dependencies": {
@@ -428,26 +433,29 @@ npm audit fix
    }
    ```
 
-2. **Automated Scanning**:
+2. Automated Scanning:
+
    ```bash
    # Add to CI/CD pipeline
    npm audit
    npm audit --production
    ```
 
-3. **Dependency Tree Monitoring**:
+3. Dependency Tree Monitoring:
+
    ```bash
    # Regular dependency tree scans
    node detection-tools/dependency-tree-scanner.js .
    ```
 
-4. **SBOM Generation**:
+4. SBOM Generation:
+
    ```bash
    # Generate Software Bill of Materials
    npm ls --json > sbom.json
    ```
 
-5. **Postinstall Script Monitoring**:
+5. Postinstall Script Monitoring:
    - Monitor for postinstall scripts in all dependencies
    - Alert on unexpected postinstall execution
    - Block postinstall scripts in production (if possible)
@@ -456,27 +464,27 @@ npm audit fix
 
 ### Prevention
 
-1. **Dependency Pinning**: Use exact versions, not ranges
-2. **Package Lock Files**: Always commit `package-lock.json`
-3. **Automated Scanning**: Regular `npm audit` in CI/CD
-4. **SBOM Generation**: Maintain Software Bill of Materials
-5. **Dependency Review**: Regular review of dependency tree
+1. Dependency Pinning: Use exact versions, not ranges
+2. Package Lock Files: Always commit `package-lock.json`
+3. Automated Scanning: Regular `npm audit` in CI/CD
+4. SBOM Generation: Maintain Software Bill of Materials
+5. Dependency Review: Regular review of dependency tree
 
 ### Detection
 
-1. **Dependency Tree Scanning**: Regular scans of entire dependency tree
-2. **Postinstall Monitoring**: Monitor for postinstall script execution
-3. **Network Monitoring**: Detect unexpected network requests
-4. **Behavioral Analysis**: Monitor for unusual package behavior
-5. **Version Verification**: Verify package versions match expectations
+1. Dependency Tree Scanning: Regular scans of entire dependency tree
+2. Postinstall Monitoring: Monitor for postinstall script execution
+3. Network Monitoring: Detect unexpected network requests
+4. Behavioral Analysis: Monitor for unusual package behavior
+5. Version Verification: Verify package versions match expectations
 
 ### Response
 
-1. **Immediate Containment**: Remove compromised packages
-2. **Impact Assessment**: Determine scope of compromise
-3. **Package Replacement**: Find and install legitimate alternatives
-4. **Credential Rotation**: Rotate any potentially compromised credentials
-5. **Incident Documentation**: Document the attack and response
+1. Immediate Containment: Remove compromised packages
+2. Impact Assessment: Determine scope of compromise
+3. Package Replacement: Find and install legitimate alternatives
+4. Credential Rotation: Rotate any potentially compromised credentials
+5. Incident Documentation: Document the attack and response
 
 ## Straightforward Implementation
 
@@ -512,11 +520,11 @@ npm ls --all > dependency-tree.txt
 
 ### Why Transitive Dependencies Are Risky
 
-1. **Hidden from View**: Not directly visible in package.json
-2. **Automatic Installation**: Installed automatically without explicit action
-3. **Trust Chain**: Trust in parent package extends to transitive deps
-4. **Wide Impact**: One compromise affects many projects
-5. **Hard to Detect**: Requires deep dependency tree analysis
+1. Hidden from View: Not directly visible in package.json
+2. Automatic Installation: Installed automatically without explicit action
+3. Trust Chain: Trust in parent package extends to transitive deps
+4. Wide Impact: One compromise affects many projects
+5. Hard to Detect: Requires deep dependency tree analysis
 
 ### Best Practices
 
@@ -532,32 +540,35 @@ npm ls --all > dependency-tree.txt
 
 ### Statistics
 
-- **Average npm project**: 80+ transitive dependencies
-- **Typical dependency depth**: 3-5 levels deep
-- **Most projects**: Don't audit transitive dependencies
-- **Attack success rate**: High due to lack of visibility
+- Average npm project: 80+ transitive dependencies
+- Typical dependency depth: 3-5 levels deep
+- Most projects: Don't audit transitive dependencies
+- Attack success rate: High due to lack of visibility
 
 ### Case Studies
 
-1. **event-stream (2018)**: 2M weekly downloads, weeks undetected
-2. **coa & rc (2021)**: Affected React, Vue, Angular
-3. **Multiple packages (2021)**: Credential theft through transitive deps
+1. event-stream (2018): 2M weekly downloads, weeks undetected
+2. coa & rc (2021): Affected React, Vue, Angular
+3. Multiple packages (2021): Credential theft through transitive deps
 
 ## 🎓 Advanced Exercises
 
 ### Exercise 1: Deep Dependency Analysis
+
 - Map the complete dependency tree
 - Identify all transitive dependencies
 - Calculate dependency depth
 - Find packages with postinstall scripts
 
 ### Exercise 2: Automated Detection
+
 - Create a CI/CD pipeline check
 - Automate dependency tree scanning
 - Set up alerts for suspicious packages
 - Implement SBOM generation
 
 ### Exercise 3: Defense Implementation
+
 - Implement dependency pinning
 - Set up automated scanning
 - Create monitoring outputs
@@ -572,7 +583,7 @@ npm ls --all > dependency-tree.txt
 
 ## ⚠️ Safety & Ethics
 
-**IMPORTANT**: This scenario is for **educational purposes only**.
+IMPORTANT: This scenario is for **educational purposes only**.
 
 - ✅ Use ONLY in isolated test environments
 - ✅ Never deploy malicious code to production
@@ -581,8 +592,6 @@ npm ls --all > dependency-tree.txt
 
 ---
 
-**Remember**: Transitive dependencies are a critical attack vector. Always audit your entire dependency tree, not just direct dependencies!
+Remember: Transitive dependencies are a critical attack vector. Always audit your entire dependency tree, not just direct dependencies!
 
 🔐 Happy Learning!
-
-

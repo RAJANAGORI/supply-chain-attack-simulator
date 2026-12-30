@@ -5,16 +5,16 @@
   "status": "pass",
   "type": "workflow",
   "quality": "showcase",
-  "startedAt": "2026-11-22T18:19:43.870Z",
+  "startedAt": "2026-12-30T14:18:48.158Z",
   "specification": {
     "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/05-build-compromise/workflow/candidate.json",
-    "sha256": "12de88a5ece64284381d253637fb44e26ced62a5af1f227b0ce6ea62c177f96c",
-    "bytes": 2953
+    "sha256": "310be82cd1889604b0f0171f1d6055f9f52af6a09bc53b9c81920fdae0dd508f",
+    "bytes": 3129
   },
   "artifact": {
     "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/05-build-compromise/workflow/sc05-build-compromise-workflow.html",
-    "sha256": "48234a8e9d2c4311cdc1ea323e094a4a3cbae0bb6d947e3ec063ffb978a3b430",
-    "bytes": 812588
+    "sha256": "2ce3a2014c690633c540ad407990d69e5bc80ab4ad080d95d7d01a1050b6a8a3",
+    "bytes": 812818
   },
   "stages": {
     "validate": {
@@ -40,8 +40,8 @@
         "ok": true,
         "command": "validate",
         "specification": {
-          "sha256": "12de88a5ece64284381d253637fb44e26ced62a5af1f227b0ce6ea62c177f96c",
-          "bytes": 2953
+          "sha256": "310be82cd1889604b0f0171f1d6055f9f52af6a09bc53b9c81920fdae0dd508f",
+          "bytes": 3129
         },
         "validation": {
           "checksPassed": 9,
@@ -56,7 +56,7 @@
     "deliver": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 5592,
+      "durationMs": 468,
       "command": [
         "/Users/rajanagori/.nvm/versions/node/v22.15.0/bin/node",
         "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.agents/skills/archify/bin/archify.mjs",
@@ -72,19 +72,19 @@
       ],
       "receipt": {
         "schemaVersion": 1,
-        "receiptId": "d389995f-2b42-4c37-a0f9-aa934c28afe9",
+        "receiptId": "51d0e600-6e5f-476f-ade3-b38d330f925e",
         "ok": true,
         "command": "deliver",
         "type": "workflow",
         "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/05-build-compromise/workflow/candidate.json",
         "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/05-build-compromise/workflow/sc05-build-compromise-workflow.html",
         "specification": {
-          "sha256": "12de88a5ece64284381d253637fb44e26ced62a5af1f227b0ce6ea62c177f96c",
-          "bytes": 2953
+          "sha256": "310be82cd1889604b0f0171f1d6055f9f52af6a09bc53b9c81920fdae0dd508f",
+          "bytes": 3129
         },
         "artifact": {
-          "sha256": "48234a8e9d2c4311cdc1ea323e094a4a3cbae0bb6d947e3ec063ffb978a3b430",
-          "bytes": 812588
+          "sha256": "2ce3a2014c690633c540ad407990d69e5bc80ab4ad080d95d7d01a1050b6a8a3",
+          "bytes": 812818
         },
         "validation": {
           "checksPassed": 9,
@@ -97,7 +97,7 @@
         "evidence": {
           "verified": true,
           "repository": "https://github.com/RAJANAGORI/supply-chain-attack-simulator",
-          "revision": "681c4d000271b0df0c7c3521a98a25931362dc49",
+          "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f",
           "references": 4
         },
         "update": {
@@ -116,7 +116,7 @@
     "check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 1086,
+      "durationMs": 170,
       "command": [
         "/Users/rajanagori/.nvm/versions/node/v22.15.0/bin/node",
         "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.agents/skills/archify/bin/archify.mjs",
@@ -128,8 +128,8 @@
         "ok": true,
         "file": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/05-build-compromise/workflow/sc05-build-compromise-workflow.html",
         "artifact": {
-          "sha256": "48234a8e9d2c4311cdc1ea323e094a4a3cbae0bb6d947e3ec063ffb978a3b430",
-          "bytes": 812588
+          "sha256": "2ce3a2014c690633c540ad407990d69e5bc80ab4ad080d95d7d01a1050b6a8a3",
+          "bytes": 812818
         },
         "checks": [
           {
@@ -199,7 +199,7 @@
             "minLabelRouteClearance": 145.8,
             "desktopReadabilityIssues": 0,
             "viewportHeightIssues": 0,
-            "minProjectedNodeTextPx": 7.7,
+            "minProjectedNodeTextPx": 6,
             "maxBends": 0,
             "routesOverSuggestedBends": 0,
             "maxStretch": 1,
@@ -237,22 +237,22 @@
             "hardFloorMet": true,
             "minimumOwner": {
               "kind": "node",
-              "id": "req"
+              "id": "ret"
             },
-            "minimumSourceTextPx": 7.7,
-            "minimumProjectedTextPx": 7.7,
+            "minimumSourceTextPx": 6,
+            "minimumProjectedTextPx": 6,
             "semanticTextCount": 9
           },
           "issues": []
         },
         "provenance": "current",
-        "deliveryReceiptId": "d389995f-2b42-4c37-a0f9-aa934c28afe9"
+        "deliveryReceiptId": "51d0e600-6e5f-476f-ade3-b38d330f925e"
       }
     },
     "browser-check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 20316,
+      "durationMs": 1732,
       "command": [
         "/Users/rajanagori/.nvm/versions/node/v22.15.0/bin/node",
         "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.agents/skills/archify/bin/archify.mjs",
@@ -270,11 +270,11 @@
         "status": "pass",
         "visualReview": "not-requested",
         "provenance": "current",
-        "deliveryReceiptId": "d389995f-2b42-4c37-a0f9-aa934c28afe9",
+        "deliveryReceiptId": "51d0e600-6e5f-476f-ade3-b38d330f925e",
         "artifact": {
           "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/05-build-compromise/workflow/sc05-build-compromise-workflow.html",
-          "sha256": "48234a8e9d2c4311cdc1ea323e094a4a3cbae0bb6d947e3ec063ffb978a3b430",
-          "bytes": 812588
+          "sha256": "2ce3a2014c690633c540ad407990d69e5bc80ab4ad080d95d7d01a1050b6a8a3",
+          "bytes": 812818
         },
         "state": {
           "detail": "read",
@@ -322,7 +322,7 @@
                   "heightPx": 156,
                   "nodeCount": 1,
                   "nodeIds": [
-                    "req"
+                    "npm"
                   ],
                   "nodeSpanPx": 78,
                   "spaceAboveNodesPx": 62,
@@ -362,14 +362,14 @@
                   "spaceBelowNodesPx": 17
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.7,
-              "minimumProjectedNonEdgeTextPx": 7.7,
+              "minimumProjectedNodeTextPx": 6,
+              "minimumProjectedNonEdgeTextPx": 6,
               "minimumProjectedEdgeTextPx": 8,
-              "minimumProjectedNodeText": "loads build-action",
+              "minimumProjectedNodeText": "preflight checks passed",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
-                "id": "req"
+                "id": "ret"
               },
               "minimumRequiredNodeTextPx": 6,
               "readabilityOk": true,
@@ -418,7 +418,7 @@
                   "heightPx": 156,
                   "nodeCount": 1,
                   "nodeIds": [
-                    "req"
+                    "npm"
                   ],
                   "nodeSpanPx": 78,
                   "spaceAboveNodesPx": 62,
@@ -458,14 +458,14 @@
                   "spaceBelowNodesPx": 17
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.7,
-              "minimumProjectedNonEdgeTextPx": 7.7,
+              "minimumProjectedNodeTextPx": 6,
+              "minimumProjectedNonEdgeTextPx": 6,
               "minimumProjectedEdgeTextPx": 8,
-              "minimumProjectedNodeText": "loads build-action",
+              "minimumProjectedNodeText": "preflight checks passed",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
-                "id": "req"
+                "id": "ret"
               },
               "minimumRequiredNodeTextPx": 6,
               "readabilityOk": true,
@@ -514,7 +514,7 @@
                   "heightPx": 156,
                   "nodeCount": 1,
                   "nodeIds": [
-                    "req"
+                    "npm"
                   ],
                   "nodeSpanPx": 78,
                   "spaceAboveNodesPx": 62,
@@ -554,14 +554,14 @@
                   "spaceBelowNodesPx": 17
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.7,
-              "minimumProjectedNonEdgeTextPx": 7.7,
+              "minimumProjectedNodeTextPx": 6,
+              "minimumProjectedNonEdgeTextPx": 6,
               "minimumProjectedEdgeTextPx": 8,
-              "minimumProjectedNodeText": "loads build-action",
+              "minimumProjectedNodeText": "preflight checks passed",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
-                "id": "req"
+                "id": "ret"
               },
               "minimumRequiredNodeTextPx": 6,
               "readabilityOk": true,
@@ -610,7 +610,7 @@
                   "heightPx": 156,
                   "nodeCount": 1,
                   "nodeIds": [
-                    "req"
+                    "npm"
                   ],
                   "nodeSpanPx": 78,
                   "spaceAboveNodesPx": 62,
@@ -650,14 +650,14 @@
                   "spaceBelowNodesPx": 17
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.7,
-              "minimumProjectedNonEdgeTextPx": 7.7,
+              "minimumProjectedNodeTextPx": 6,
+              "minimumProjectedNonEdgeTextPx": 6,
               "minimumProjectedEdgeTextPx": 8,
-              "minimumProjectedNodeText": "loads build-action",
+              "minimumProjectedNodeText": "preflight checks passed",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
-                "id": "req"
+                "id": "ret"
               },
               "minimumRequiredNodeTextPx": 6,
               "readabilityOk": true,
@@ -759,7 +759,7 @@
                   "heightPx": 156,
                   "nodeCount": 1,
                   "nodeIds": [
-                    "req"
+                    "npm"
                   ],
                   "nodeSpanPx": 78,
                   "spaceAboveNodesPx": 62,
@@ -799,14 +799,14 @@
                   "spaceBelowNodesPx": 17
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.7,
-              "minimumProjectedNonEdgeTextPx": 7.7,
+              "minimumProjectedNodeTextPx": 6,
+              "minimumProjectedNonEdgeTextPx": 6,
               "minimumProjectedEdgeTextPx": 8,
-              "minimumProjectedNodeText": "loads build-action",
+              "minimumProjectedNodeText": "preflight checks passed",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
-                "id": "req"
+                "id": "ret"
               },
               "minimumRequiredNodeTextPx": 6,
               "readabilityOk": true,
@@ -855,7 +855,7 @@
                   "heightPx": 156,
                   "nodeCount": 1,
                   "nodeIds": [
-                    "req"
+                    "npm"
                   ],
                   "nodeSpanPx": 78,
                   "spaceAboveNodesPx": 62,
@@ -895,14 +895,14 @@
                   "spaceBelowNodesPx": 17
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.7,
-              "minimumProjectedNonEdgeTextPx": 7.7,
+              "minimumProjectedNodeTextPx": 6,
+              "minimumProjectedNonEdgeTextPx": 6,
               "minimumProjectedEdgeTextPx": 8,
-              "minimumProjectedNodeText": "loads build-action",
+              "minimumProjectedNodeText": "preflight checks passed",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
-                "id": "req"
+                "id": "ret"
               },
               "minimumRequiredNodeTextPx": 6,
               "readabilityOk": true,
@@ -951,7 +951,7 @@
                   "heightPx": 156,
                   "nodeCount": 1,
                   "nodeIds": [
-                    "req"
+                    "npm"
                   ],
                   "nodeSpanPx": 78,
                   "spaceAboveNodesPx": 62,
@@ -991,14 +991,14 @@
                   "spaceBelowNodesPx": 17
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.7,
-              "minimumProjectedNonEdgeTextPx": 7.7,
+              "minimumProjectedNodeTextPx": 6,
+              "minimumProjectedNonEdgeTextPx": 6,
               "minimumProjectedEdgeTextPx": 8,
-              "minimumProjectedNodeText": "loads build-action",
+              "minimumProjectedNodeText": "preflight checks passed",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
-                "id": "req"
+                "id": "ret"
               },
               "minimumRequiredNodeTextPx": 6,
               "readabilityOk": true,
@@ -1047,7 +1047,7 @@
                   "heightPx": 156,
                   "nodeCount": 1,
                   "nodeIds": [
-                    "req"
+                    "npm"
                   ],
                   "nodeSpanPx": 78,
                   "spaceAboveNodesPx": 62,
@@ -1087,14 +1087,14 @@
                   "spaceBelowNodesPx": 17
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.7,
-              "minimumProjectedNonEdgeTextPx": 7.7,
+              "minimumProjectedNodeTextPx": 6,
+              "minimumProjectedNonEdgeTextPx": 6,
               "minimumProjectedEdgeTextPx": 8,
-              "minimumProjectedNodeText": "loads build-action",
+              "minimumProjectedNodeText": "preflight checks passed",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
-                "id": "req"
+                "id": "ret"
               },
               "minimumRequiredNodeTextPx": 6,
               "readabilityOk": true,
@@ -1148,7 +1148,7 @@
                   "heightPx": 156,
                   "nodeCount": 1,
                   "nodeIds": [
-                    "req"
+                    "npm"
                   ],
                   "nodeSpanPx": 78,
                   "spaceAboveNodesPx": 62,
@@ -1188,14 +1188,14 @@
                   "spaceBelowNodesPx": 17
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.7,
-              "minimumProjectedNonEdgeTextPx": 7.7,
+              "minimumProjectedNodeTextPx": 6,
+              "minimumProjectedNonEdgeTextPx": 6,
               "minimumProjectedEdgeTextPx": 8,
-              "minimumProjectedNodeText": "loads build-action",
+              "minimumProjectedNodeText": "preflight checks passed",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
-                "id": "req"
+                "id": "ret"
               },
               "minimumRequiredNodeTextPx": 6,
               "readabilityOk": true,
@@ -1244,7 +1244,7 @@
                   "heightPx": 156,
                   "nodeCount": 1,
                   "nodeIds": [
-                    "req"
+                    "npm"
                   ],
                   "nodeSpanPx": 78,
                   "spaceAboveNodesPx": 62,
@@ -1284,14 +1284,14 @@
                   "spaceBelowNodesPx": 17
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.7,
-              "minimumProjectedNonEdgeTextPx": 7.7,
+              "minimumProjectedNodeTextPx": 6,
+              "minimumProjectedNonEdgeTextPx": 6,
               "minimumProjectedEdgeTextPx": 8,
-              "minimumProjectedNodeText": "loads build-action",
+              "minimumProjectedNodeText": "preflight checks passed",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
-                "id": "req"
+                "id": "ret"
               },
               "minimumRequiredNodeTextPx": 6,
               "readabilityOk": true,
@@ -1340,7 +1340,7 @@
                   "heightPx": 156,
                   "nodeCount": 1,
                   "nodeIds": [
-                    "req"
+                    "npm"
                   ],
                   "nodeSpanPx": 78,
                   "spaceAboveNodesPx": 62,
@@ -1380,14 +1380,14 @@
                   "spaceBelowNodesPx": 17
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.7,
-              "minimumProjectedNonEdgeTextPx": 7.7,
+              "minimumProjectedNodeTextPx": 6,
+              "minimumProjectedNonEdgeTextPx": 6,
               "minimumProjectedEdgeTextPx": 8,
-              "minimumProjectedNodeText": "loads build-action",
+              "minimumProjectedNodeText": "preflight checks passed",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
-                "id": "req"
+                "id": "ret"
               },
               "minimumRequiredNodeTextPx": 6,
               "readabilityOk": true,
@@ -1436,7 +1436,7 @@
                   "heightPx": 156,
                   "nodeCount": 1,
                   "nodeIds": [
-                    "req"
+                    "npm"
                   ],
                   "nodeSpanPx": 78,
                   "spaceAboveNodesPx": 62,
@@ -1476,14 +1476,14 @@
                   "spaceBelowNodesPx": 17
                 }
               ],
-              "minimumProjectedNodeTextPx": 7.7,
-              "minimumProjectedNonEdgeTextPx": 7.7,
+              "minimumProjectedNodeTextPx": 6,
+              "minimumProjectedNonEdgeTextPx": 6,
               "minimumProjectedEdgeTextPx": 8,
-              "minimumProjectedNodeText": "loads build-action",
+              "minimumProjectedNodeText": "preflight checks passed",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
-                "id": "req"
+                "id": "ret"
               },
               "minimumRequiredNodeTextPx": 6,
               "readabilityOk": true,
@@ -1524,16 +1524,19 @@
     "browserCheckReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/05-build-compromise/workflow/sc05-build-compromise-workflow.browser-check.json"
   },
   "visualReview": "not-requested",
-  "finishedAt": "2026-11-22T18:20:11.811Z",
-  "durationMs": 27940,
+  "finishedAt": "2026-12-30T14:18:50.766Z",
+  "durationMs": 2607,
   "update": {
-    "status": "current",
+    "status": "update_available",
     "installedVersion": "3.2.0",
-    "availableVersion": "3.2.0",
-    "releaseNotes": null,
-    "checkedAt": "2026-11-22T10:02:04.311Z",
+    "availableVersion": "3.5.0",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.5.0",
+    "severity": "normal",
+    "summary": "Ships Macro-Grid & Workflow craft, zero-dep MCP server, browser core, PR Artifacts V1, one-screen Viewer with direct HTML save, and Node Inspector.",
+    "checkedAt": "2026-12-30T14:17:43.301Z",
     "source": "cache",
-    "noticeRequired": false,
-    "noticeText": null
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.5.0. A previous check at 2026-12-30T14:17:43.301Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.5.0. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:beaf5f36a6d929fcc8bde223c71ead1480236e4d7345e633d905bf366fa7d1cc"
   }
 }

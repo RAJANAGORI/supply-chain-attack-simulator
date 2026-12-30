@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "sequence",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/09-package-signing-bypass/sequence/candidate.json",
+    "sha256": "355d915938a6378f1b1f969351d66896f55baaf364fe80b756781ae7ee039653",
+    "bytes": 5440
+  },
+  "artifact": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/09-package-signing-bypass/sequence/sc09-package-signing-bypass-sequence.html",
+    "sha256": "adf31438c7f23e07452c59e491e70824d60b99b65400ea460a772cb97d685a7d",
+    "bytes": 853499
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/09-package-signing-bypass/sequence/review-3.5.0-2/sc09-package-signing-bypass-sequence.finalize.json",
+    "summaryReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/09-package-signing-bypass/sequence/review-3.5.0-2/sc09-package-signing-bypass-sequence.finalize-summary.json",
+    "browserCheckReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/09-package-signing-bypass/sequence/review-3.5.0-2/sc09-package-signing-bypass-sequence.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "71a87109b510ca824ad5077975365ea4659c6597",
+    "count": 5
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.5.0",
+    "availableVersion": "3.5.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-30T15:18:00.019Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2145,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

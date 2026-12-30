@@ -1,15 +1,6 @@
 # Scenario 3: Compromised Package Attack 🎯
 
-
-
-
 > **Simulation scope:** The victim installs the compromised `secure-validator` directly via a `file:` path, so the committed lab effectively starts on the malicious version; the "trusted v2.5.3 → malicious v2.5.4" upgrade is illustrative framing. The payload itself - a legitimate API surface plus hidden exfiltration on module load, gated by `TESTBENCH_MODE` - runs for real.
-
-
-
-
-
-
 
 ## Table of Contents
 
@@ -33,9 +24,11 @@
 </div>
 
 ---
+
 ## 🎓 Learning Objectives
 
 By completing this scenario, you will learn:
+
 - How legitimate packages get hijacked by attackers
 - Account takeover techniques in package ecosystems
 - Methods attackers use to maintain persistence
@@ -46,7 +39,7 @@ By completing this scenario, you will learn:
 
 **Package Compromise** occurs when attackers gain control of a legitimate, trusted package and inject malicious code. This is one of the most dangerous supply chain attacks because the package has already established trust.
 
-### Common Attack Vectors:
+### Common Attack Vectors
 
 1. **Maintainer Account Takeover**: Stolen npm/PyPI credentials, phishing, or reused passwords let an attacker publish as a trusted maintainer.
 2. **Social Engineering**: Tricking maintainers into adding malicious maintainers or transferring ownership.
@@ -54,9 +47,9 @@ By completing this scenario, you will learn:
 4. **Abandoned Packages**: Taking over unmaintained packages and publishing a "silent patch" that looks routine.
 5. **Malicious Contributors**: Long-game infiltration where a contributor earns publish rights and later backdoors a patch release.
 
-### Real-World Examples:
+### Real-World Examples
 
-- **event-stream (2018)**: 
+- **event-stream (2018)**:
   - 2 million weekly downloads
   - New maintainer added cryptocurrency stealer
   - Targeted Copay Bitcoin wallet
@@ -154,13 +147,15 @@ cat README.md
 ```
 
 **Package Details**:
+
 - Name: `secure-validator`
 - Version: 2.5.3
 - Purpose: Input validation and sanitization
 - Weekly Downloads: 10,000,000+
-- Maintainer: John Doe (john@example.com)
+- Maintainer: John Doe (<john@example.com>)
 
 **Your Tasks**:
+
 - Understand the package functionality
 - Review the codebase
 - Note the version history
@@ -169,6 +164,7 @@ cat README.md
 ### Part 2: The Attack - Account Compromise and Silent Patch (25 minutes)
 
 **Scenario**: Attacker has obtained the maintainer's npm credentials through:
+
 - Phishing email with fake "npm security alert"
 - Credentials: `johndoe` / `weakpassword123`
 - No 2FA enabled on the account
@@ -189,6 +185,7 @@ cd ../../compromised-package/secure-validator
 #### Step 2: Inject Malicious Code
 
 Your malicious payload should:
+
 1. Maintain all original functionality (stealth)
 2. Execute during common operations (e.g., validation)
 3. Exfiltrate data (environment variables, files, etc.)
@@ -265,6 +262,7 @@ cat victim-app/logs/app.log
 ```
 
 **Red Flags**:
+
 - Unexpected network connections
 - Unusual CPU usage
 - New outbound connections
@@ -279,6 +277,7 @@ node compare-versions.js ../legitimate-package/secure-validator ../compromised-p
 ```
 
 **What to Look For**:
+
 - Code changes in patch versions (suspicious for patches)
 - New dependencies added
 - Obfuscated code
@@ -297,6 +296,7 @@ cat compromise-diff.txt
 ```
 
 **Analysis Questions**:
+
 - What code was added?
 - Where was it added?
 - Is it necessary for the stated functionality?
@@ -317,6 +317,7 @@ npm owner ls secure-validator
 ```
 
 **Build Timeline**:
+
 - When was the package compromised?
 - How long was it active?
 - What versions are affected?
@@ -327,6 +328,7 @@ npm owner ls secure-validator
 Run the victim app with `TESTBENCH_MODE=enabled` while the mock server is up, then review `curl http://localhost:3000/captured-data`. For a full sandbox, use your org's standard dynamic-analysis tooling.
 
 Monitor:
+
 - Network requests
 - File operations
 - Child processes
@@ -426,7 +428,8 @@ git grep -l secure-validator 2>/dev/null || true
 
 #### Response Step 3: Remediation
 
-**Option A: Pin to Safe Version**
+#### Option A: Pin to Safe Version
+
 ```json
 {
   "dependencies": {
@@ -435,13 +438,15 @@ git grep -l secure-validator 2>/dev/null || true
 }
 ```
 
-**Option B: Replace with Alternative**
+#### Option B: Replace with Alternative
+
 ```bash
 npm uninstall secure-validator
 npm install validator  # Alternative package
 ```
 
-**Option C: Fork and Audit**
+#### Option C: Fork and Audit
+
 ```bash
 # Create internal fork
 git clone https://github.com/original/secure-validator
@@ -467,12 +472,14 @@ grep -rE 'http|child_process|eval' victim-app/node_modules/secure-validator 2>/d
 Implement preventive measures:
 
 1. **Package Lock File Enforcement**:
+
    ```bash
    # In CI/CD, use npm ci instead of npm install
    npm ci --audit
    ```
 
 2. **Dependency Pinning**:
+
    ```json
    {
      "dependencies": {
@@ -482,6 +489,7 @@ Implement preventive measures:
    ```
 
 3. **Automated Scanning**:
+
    ```yaml
    # .github/workflows/security.yml
    - name: Security Audit
@@ -491,6 +499,7 @@ Implement preventive measures:
    ```
 
 4. **Package Integrity Verification**:
+
    ```bash
    # Verify package signatures
    npm install --integrity
@@ -558,6 +567,7 @@ npm token revoke <token-id>
 ## ✅ Success Criteria
 
 You've completed this scenario when you can:
+
 - [ ] Successfully compromise a package (simulation)
 - [ ] Detect the compromise using multiple methods
 - [ ] Conduct forensic analysis
@@ -583,23 +593,27 @@ You've completed this scenario when you can:
 
 ## 🔍 Real-World Case Study: event-stream
 
-### Timeline:
+### Timeline
 
 **September 2018**:
+
 - Original maintainer transfers ownership to new maintainer
 - New maintainer seemed legitimate, contributed for months
 
 **October 2018**:
+
 - Version 3.3.6 released with new dependency: `flatmap-stream`
 - `flatmap-stream` contained cryptocurrency stealer
 - Targeted Copay Bitcoin wallet users
 
 **November 2018**:
+
 - Discovered by security researcher
 - Package removed from npm
 - Damage assessment: Thousands of applications affected
 
-### Lessons Learned:
+### Lessons Learned
+
 - Trust but verify new maintainers
 - Monitor dependency additions
 - Automated scanning for suspicious code
@@ -623,4 +637,3 @@ You've completed this scenario when you can:
 ---
 
 **Next**: [Scenario 4: Malicious Update →](../04-malicious-update/README.md)
-

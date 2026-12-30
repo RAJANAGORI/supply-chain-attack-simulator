@@ -4,7 +4,7 @@ Welcome! This guide walks you through Scenario 24 end to end: understanding the 
 
 **Note**: This lab uses a fictional package name and **127.0.0.1:3024** HTTP only. No real credentials are stolen and no external network calls are made.
 
-## What You'll Learn
+## 📚 What You'll Learn
 
 By the end of this guide, you will:
 
@@ -15,23 +15,25 @@ By the end of this guide, you will:
 
 ---
 
+
+
 ## Table of Contents
 
 <div class="doc-toc">
 
+- [Run this lab](#run-this-lab)
 - [Part 1: Understanding the Attack](#part-1-understanding-the-attack)
 - [Part 2: Setup](#part-2-setup)
 - [Part 3: Run the Attack](#part-3-run-the-attack)
 - [Part 4: Lab Tasks and Detection](#part-4-lab-tasks-and-detection)
+- [Code-level workflow](#code-level-workflow)
 - [Mitigation Playbook](#mitigation-playbook)
 - [Straightforward Implementation](#straightforward-implementation)
-- [Code-level workflow](#code-level-workflow)
 - [Elasticsearch + Kibana observability (optional)](#elasticsearch--kibana-observability-optional)
 
 </div>
 
 ---
-
 ## Run this lab
 
 Same attack either way. Pick a driver, then come back here for the teaching narrative.
@@ -254,7 +256,7 @@ From the repository root:
 
 ```bash
 ./scripts/observability/elasticsearch-up.sh
-./scripts/observability/setup-kibana-data-views.sh   # data views + saved searches for all 25 scenarios
+./scripts/observability/setup-kibana-data-views.sh   # data views + saved searches for all 30 scenarios
 ```
 
 ### Run this scenario with live Elasticsearch forwarding
@@ -307,4 +309,3 @@ curl -s "http://localhost:9200/scas-detections/_search?pretty" \
 4. Ask: *Does each capture field match an IOC or Sigma condition in the runbook?*
 
 See [observability/README.md](../../../observability/README.md) for stack details.
-

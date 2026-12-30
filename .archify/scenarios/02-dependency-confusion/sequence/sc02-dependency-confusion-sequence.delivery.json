@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "5eb38886-c502-41b8-a858-a16ada5f0c39",
+  "receiptId": "63c2e2dd-7484-479f-9aac-1d7dc28c5112",
   "status": "current",
   "command": "deliver",
   "type": "sequence",
-  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/sequence-sc02-registry-race-20261103-192118/candidate.json",
-  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/sequence-sc02-registry-race-20261103-192118/sc02-registry-race-sequence.html",
+  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/02-dependency-confusion/sequence/candidate.json",
+  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/02-dependency-confusion/sequence/sc02-dependency-confusion-sequence.html",
   "specification": {
-    "sha256": "07c3ccdd81fa04b073429893ea6c256a09f89696a2dfab2a2330f0ee1cb4838a",
-    "bytes": 6147
+    "sha256": "191cb026d0da61eb6acd093b9ff5eeca1ba3c3d302610b390cc660316efc7dbc",
+    "bytes": 6171
   },
   "artifact": {
-    "sha256": "05ccf96de77a7db9bac7e7f84af0ad93aefaa904fe592290fd1873dea5270b2a",
-    "bytes": 820154
+    "sha256": "cdc1cf01629a4137742d227fd3758b3d18582fefabb9985216fdb21f12f3b09c",
+    "bytes": 856755
   }
 }

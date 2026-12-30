@@ -12,7 +12,7 @@ Guide: [Zero-to-Hero Scenario 21](https://simulator.rajanagori.in/guide.html?p=s
 | Lab topology | [`architecture/sc21-axios-compromised-release-attack-architecture.html`](architecture/sc21-axios-compromised-release-attack-architecture.html) | Control Center, install script, victim app, axios-like parent, bundled transitive with postinstall, beacon server, capture files |
 | Attack sequence | [`sequence/sc21-axios-compromised-release-attack-sequence.html`](sequence/sc21-axios-compromised-release-attack-sequence.html) | Install tarball → bundled dep postinstall → beacon → write IOC → manifest swap |
 
-Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were re-finalized with Archify **3.2.0** (showcase validate, deliver, check, browser-check). Perceptual screenshot review was not requested. 3.2.0 receipts live under each folder's `review-3.2.0/`.
+Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were re-finalized with Archify **3.5.0** (showcase validate, deliver, check, browser-check). Perceptual screenshot review was not requested. 3.5.0 receipts live under each folder's `review-3.5.0/`.
 
 Candidates live next to each HTML as `candidate.json` if you need to re-render.
 

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "12a87be1-bb43-41d4-859e-b823e5e13119",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/30-forged-git-history/architecture/candidate.json",
+  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/30-forged-git-history/architecture/sc30-forged-git-history-architecture.html",
+  "specification": {
+    "sha256": "46e933bf054fae744bfb83971011e6034c559dc1d929bec90558e1ff5e839c63",
+    "bytes": 5922
+  },
+  "artifact": {
+    "sha256": "e521b787db635e6c758de04029dd4d4ef5313e220a8c4aa6d8797cfa56b95f2f",
+    "bytes": 863971
+  }
+}

@@ -5,7 +5,7 @@ alwaysApply: true
 
 # SCAS
 
-25 localhost-only supply-chain attack labs (`scenarios/01-`...`25-`). Docs hub: `documentation/index.md` - `docs/` is a GitHub Pages mirror; do not edit both.
+30 localhost-only supply-chain attack labs (`scenarios/01-`...`30-`). Docs hub: `documentation/index.md` - `docs/` is a GitHub Pages mirror; do not edit both.
 
 Two drivers, same labs:
 
@@ -44,7 +44,7 @@ Learner path: `documentation/getting-started/COMMAND_CENTER.md`. Maintainer UI n
 
 Control plane layout after the immersive merge: `apps/control-plane/src/{labs,learning,ctf,registry,routes}/`. Dashboard app: `apps/dashboard/`.
 
-Shared-pattern edits: implement in **01** (or exception), `grep` `scenarios/` + `documentation/scenario-guides/`, apply the same diff - do not open all 25 folders.
+Shared-pattern edits: implement in **01** (or exception), `grep` `scenarios/` + `documentation/scenario-guides/`, apply the same diff - do not open all 30 folders.
 
 **Public-count drift:** after adding/removing a lab, run `node scripts/docs/check-info-consistency.js` (CI-enforced in `smoke.yml`).
 **Lessons:** after `lesson.yaml` edits, run `node scripts/docs/check-lesson-yaml.js`.

@@ -24,6 +24,7 @@ npm audit signatures secure-utils
 **This package demonstrates a signing bypass attack!**
 
 The signature verification PASSES because:
+
 - The package IS signed with legitimate keys
 - The key fingerprint matches expected values
 - The signature is valid
@@ -34,6 +35,7 @@ The attacker is using the legitimate keys to sign malicious packages.
 ## Detection
 
 This attack can only be detected by:
+
 1. Behavioral analysis (package behavior differs)
 2. Key compromise detection (monitoring key usage)
 3. Timestamp analysis (unusual signing times)
@@ -42,4 +44,3 @@ This attack can only be detected by:
 ---
 
 **Status**: ✅ Signature valid, ⚠️ Keys compromised, 🚨 Package malicious
-

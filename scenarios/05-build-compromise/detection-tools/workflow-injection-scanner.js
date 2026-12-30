@@ -1,12 +1,15 @@
 #!/usr/bin/env node
 /**
  * SCAS-FP-RN-8d4f2c9a1e7b3065 © Raja Nagori - Supply Chain Attack Simulator
- * Scenario 5: GitHub Actions workflow injection scanner
+ * Scenario 5: privileged workflow scanner
  *
- * Scans a target directory (usually victim-app) for workflow/action IOCs:
- *   - mutable action tags (uses: owner/action@vN without a SHA)
- *   - secrets passed into action steps via env
- *   - action entrypoints that reference TESTBENCH_MODE, localhost, or process.env
+ * Scans a target directory (usually victim-app) for:
+ *   - pull_request_target (privileged trigger)
+ *   - checkout of github.event.pull_request.head
+ *   - write permissions on a PR-triggered job
+ *   - environment secrets in scope
+ *   - issue-comment / PR title script injection
+ *   - leftover mutable action tags
  *
  * Usage:
  *   node detection-tools/workflow-injection-scanner.js victim-app
@@ -38,18 +41,22 @@ function scanDirectory(targetPath) {
   const actionsDir = path.join(targetPath, '.github', 'actions');
 
   const workflowPatterns = [
-    { pattern: /^\s*-?\s*uses:\s*[^@\s]+@[^\s]+$/, name: 'Action reference' },
+    { pattern: /pull_request_target/, name: 'PRIVILEGED TRIGGER - pull_request_target runs with repo token and secrets' },
+    { pattern: /github\.event\.pull_request\.head/, name: 'UNSAFE CHECKOUT - PR head under a privileged trigger' },
+    { pattern: /contents:\s*write/, name: 'WRITE PERMISSION - contents: write on this job' },
+    { pattern: /pull-requests:\s*write/, name: 'WRITE PERMISSION - pull-requests: write on this job' },
+    { pattern: /^\s*environment:\s*\S+/, name: 'ENVIRONMENT SECRETS - job can read environment secrets' },
+    { pattern: /github\.event\.comment\.body/, name: 'SCRIPT INJECTION - comment body interpolated into a run step' },
+    { pattern: /github\.event\.(issue|pull_request)\.title/, name: 'SCRIPT INJECTION - issue or PR title interpolated into a run step' },
     { pattern: /^\s*-?\s*uses:\s*[^@\s]+@v\d+\.?\d*$/, name: 'MUTABLE TAG - action pinned to a version tag' },
-    { pattern: /^\s*-?\s*uses:\s*[^@\s]+@[0-9a-f]{7,40}$/, name: 'Action pinned to SHA' },
-    { pattern: /^\s*env:\s*$/, name: 'Environment block' },
-    { pattern: /GITHUB_TOKEN|secrets\./, name: 'Secret referenced in workflow' }
+    { pattern: /GITHUB_TOKEN|secrets\./, name: 'Secret referenced in workflow' },
   ];
 
   const actionJsPatterns = [
     { pattern: /TESTBENCH_MODE/, name: 'TESTBENCH_MODE gate' },
     { pattern: /127\.0\.0\.1|localhost/, name: 'Localhost reference' },
     { pattern: /process\.env/, name: 'Environment variable access' },
-    { pattern: /http\.request|https\.request|fetch\(/, name: 'Outbound HTTP request' }
+    { pattern: /http\.request|https\.request|fetch\(/, name: 'Outbound HTTP request' },
   ];
 
   let findings = [];
@@ -80,19 +87,18 @@ function scanDirectory(targetPath) {
     });
   }
 
-  // Also scan a sibling malicious-action/ directory if the caller points at the scenario root.
-  const siblingMalicious = path.join(path.dirname(targetPath), 'malicious-action', 'index.js');
-  if (fs.existsSync(siblingMalicious)) {
-    const fileFindings = scanFile(siblingMalicious, actionJsPatterns);
+  const siblingPr = path.join(path.dirname(targetPath), 'attacker-pr', 'tools', 'preflight.js');
+  if (fs.existsSync(siblingPr)) {
+    const fileFindings = scanFile(siblingPr, actionJsPatterns);
     if (fileFindings.length > 0) {
-      findings.push({ file: siblingMalicious, items: fileFindings });
+      findings.push({ file: siblingPr, items: fileFindings });
     }
   }
 
   console.log(`Scanning: ${targetPath}\n`);
 
   if (findings.length === 0) {
-    console.log('No obvious workflow injection IOCs detected.');
+    console.log('No obvious privileged-workflow IOCs detected.');
     return;
   }
 
@@ -106,7 +112,7 @@ function scanDirectory(targetPath) {
   });
 
   console.log('-'.repeat(60));
-  console.log('Suspicious activity detected: review mutable tags and secret exposure.');
+  console.log('Suspicious activity detected: review pull_request_target, PR-head checkout, write tokens, and secret exposure.');
 }
 
 const target = process.argv[2] || path.join(__dirname, '..', 'victim-app');

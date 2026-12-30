@@ -28,4 +28,3 @@ The key is stored securely and used only for signing legitimate releases.
 ---
 
 **Status**: ✅ Legitimate signature
-

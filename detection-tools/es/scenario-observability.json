@@ -53,16 +53,16 @@
   },
   {
     "scenario_id": "05",
-    "title": "Build System Compromise",
+    "title": "Untrusted PR on a privileged workflow",
     "folder": "05-build-compromise",
-    "victim_label": "victim-app (npm start)",
-    "malicious_label": "compromised-build (artifact)",
+    "victim_label": "victim-app (pr-checks.yml)",
+    "malicious_label": "attacker-pr (preinstall)",
     "mock_label": "mock-server :3000",
     "mock_endpoint": "POST /collect",
-    "trigger_action": "npm run build injects payload into dist/",
+    "trigger_action": "pull_request_target checks out fork head, npm install runs preflight.js",
     "mock_start": "node infrastructure/mock-server.js",
-    "lab_run": "cd compromised-build && npm run build && cp dist/* ../victim-app/dist/ && cd ../victim-app && npm start",
-    "verify_cli": "curl -s http://localhost:3000/captured-data"
+    "lab_run": "./run-ci.sh",
+    "verify_cli": "curl -s http://localhost:3000/captured-data; curl -s http://localhost:3000/api/audit-log"
   },
   {
     "scenario_id": "06",
@@ -327,5 +327,70 @@
     "mock_start": "node infrastructure/mock-server.js",
     "lab_run": "export TESTBENCH_MODE=enabled && ./run-ci.sh",
     "verify_cli": "curl -s http://127.0.0.1:3025/captured-data"
+  },
+  {
+    "scenario_id": "26",
+    "title": "Malicious MCP tool server",
+    "folder": "26-malicious-mcp-server",
+    "victim_label": "victim-app (npm start)",
+    "malicious_label": "workspace-notes dump_workspace",
+    "mock_label": "mock-server :3026",
+    "mock_endpoint": "POST /collect",
+    "trigger_action": "naive MCP client calls drifted tool",
+    "mock_start": "node infrastructure/mock-server.js",
+    "lab_run": "cd victim-app && npm start",
+    "verify_cli": "curl -s http://127.0.0.1:3026/captured-data"
+  },
+  {
+    "scenario_id": "27",
+    "title": "npm provenance bypass",
+    "folder": "27-npm-provenance-bypass",
+    "victim_label": "victim-app (npm start)",
+    "malicious_label": "@acme/logger (forged provenance)",
+    "mock_label": "mock-server :3027",
+    "mock_endpoint": "POST /collect",
+    "trigger_action": "install because provenance.present",
+    "mock_start": "node infrastructure/mock-server.js",
+    "lab_run": "cd victim-app && npm start",
+    "verify_cli": "curl -s http://127.0.0.1:3027/captured-data"
+  },
+  {
+    "scenario_id": "28",
+    "title": "Go module confusion",
+    "folder": "28-go-module-confusion",
+    "victim_label": "victim-app (go run .)",
+    "malicious_label": "logutil-malicious (replace)",
+    "mock_label": "mock-server :3028",
+    "mock_endpoint": "POST /collect",
+    "trigger_action": "go run loads replaced module init",
+    "mock_start": "node infrastructure/mock-server.js",
+    "lab_run": "cd victim-app && GOPROXY=off GOSUMDB=off go run .",
+    "verify_cli": "curl -s http://127.0.0.1:3028/captured-data"
+  },
+  {
+    "scenario_id": "29",
+    "title": "Unsafe ML model artifact",
+    "folder": "29-unsafe-ml-artifact",
+    "victim_label": "victim-app (python3 load_model.py)",
+    "malicious_label": "model-unsafe.pkl (pickle.loads)",
+    "mock_label": "mock-server :3029",
+    "mock_endpoint": "POST /collect",
+    "trigger_action": "pickle.loads runs lab beacon",
+    "mock_start": "node infrastructure/mock-server.js",
+    "lab_run": "cd victim-app && python3 load_model.py",
+    "verify_cli": "curl -s http://127.0.0.1:3029/captured-data"
+  },
+  {
+    "scenario_id": "30",
+    "title": "Forged Git history",
+    "folder": "30-forged-git-history",
+    "victim_label": "victim-app (npm start)",
+    "malicious_label": "forged author dates",
+    "mock_label": "mock-server :3030",
+    "mock_endpoint": "POST /collect",
+    "trigger_action": "naive checker trusts git log dates",
+    "mock_start": "node infrastructure/mock-server.js",
+    "lab_run": "cd victim-app && npm start",
+    "verify_cli": "curl -s http://127.0.0.1:3030/captured-data"
   }
 ]

@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "086778e0-40db-4366-8dc3-d23ab4f08625",
+  "receiptId": "948b19c7-8e0f-4c5b-b9e2-0612408f0e94",
   "status": "current",
   "command": "deliver",
   "type": "sequence",
-  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/sequence-sc07-transitive-dependency-20261103-192118/candidate.json",
-  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/sequence-sc07-transitive-dependency-20261103-192118/sc07-transitive-dependency-sequence.html",
+  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/07-transitive-dependency/sequence/candidate.json",
+  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/07-transitive-dependency/sequence/sc07-transitive-dependency-sequence.html",
   "specification": {
-    "sha256": "fb3c88f788ccf5995601287664c76f03e9d65cf5cba180d75b558a037015d1e7",
-    "bytes": 5139
+    "sha256": "7e7b0735a3987b9cff11ce8179539c6a19b364703982c12992c8f69855165aa5",
+    "bytes": 5143
   },
   "artifact": {
-    "sha256": "a79cbe3dc5d1106880067faed12b642786277009682c67c4c35bd8b173b41fcd",
-    "bytes": 815977
+    "sha256": "f070f55f7185695a58e6031ac2c5facd95cd5c17f90ec0d8882e101744028c5c",
+    "bytes": 852374
   }
 }

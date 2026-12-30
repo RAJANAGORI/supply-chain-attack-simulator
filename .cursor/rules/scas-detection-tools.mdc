@@ -29,7 +29,7 @@ Mock servers call: `forwardCaptureIfEnabled(__dirname, captureEntry).catch(() =>
 - `es/scenario-observability.json` - Kibana / doc-gen metadata
 - `es/scenario-diagram-steps.js` - lab flow steps; edit before `generate-observability-section.js`
 
-## Floci track (all 25 scenarios; extended helpers on several)
+## Floci track (all 30 scenarios; extended helpers on several)
 
 Helpers in `floci/` - `floci-exfil.js`, `floci_exfil.py`, `s3-exfil-check.sh`, `cloudtrail-hunt.sh`, etc. See `documentation/guides/FLOCI_INTEGRATION.md`.
 

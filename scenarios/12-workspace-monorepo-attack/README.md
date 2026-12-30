@@ -2,15 +2,6 @@
 
 > **Important:** This directory only contains `README.md` and `setup.sh` (plus embedded templates) until you run **`./setup.sh`**. That script generates the workspace root `package.json`, `packages/`, `legitimate-packages/`, `compromised-package/`, `victim-app/`, `infrastructure/mock-server.js`, `detection-tools/`, and other lab files. Run it once before commands like `cat package.json` or `ls packages/` below.
 
-
-
-
-
-
-
-
-
-
 ## Table of Contents
 
 <div class="doc-toc">
@@ -30,9 +21,11 @@
 </div>
 
 ---
+
 ## 🎓 Learning Objectives
 
 By completing this scenario, you will learn:
+
 - How npm workspaces and monorepos work
 - How attackers compromise workspace packages to affect entire monorepos
 - Why workspace dependencies are a critical attack vector
@@ -74,6 +67,7 @@ Tools such as Nx and Turborepo add task orchestration and dependency graphs. Att
 ## 🔧 Setup
 
 ### Prerequisites
+
 - Node.js 16+ and npm installed
 - Basic understanding of npm workspaces
 - Understanding of monorepo structure
@@ -140,12 +134,14 @@ The sections below expand on **Run the lab** with analysis, detection, and preve
 ### Part 1: Understanding Workspaces (20 minutes)
 
 **Workspace Basics**:
+
 - npm workspaces allow multiple packages in one repository
 - Packages can depend on each other using the workspace protocol or (in this lab) relative **`file:`** links between `packages/*` peers so installs work consistently on current npm (e.g. npm 11)
 - Workspace packages share the same `node_modules` (by default)
 - Postinstall scripts in workspace packages execute during workspace install
 
 **Your Tasks**:
+
 - Examine the workspace structure
 - Understand how workspace dependencies work
 - Review workspace configuration
@@ -177,6 +173,7 @@ cat compromised-package/utils/postinstall.js
 ```
 
 **What Happens**:
+
 1. Attacker gains access to workspace repository
 2. Compromises `@devcorp/utils` package
 3. Adds malicious postinstall script
@@ -187,6 +184,7 @@ cat compromised-package/utils/postinstall.js
 ### Part 3: Detection Methods (40 minutes)
 
 **Detection Techniques**:
+
 - Workspace package scanning
 - Postinstall script analysis
 - Dependency tree analysis
@@ -198,6 +196,7 @@ See detection tools and README for detailed detection methods.
 ### Part 4: Incident Response (30 minutes)
 
 **Response Steps**:
+
 1. Identify compromised workspace package
 2. Remove compromised package from workspace
 3. Restore legitimate version

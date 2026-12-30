@@ -1,0 +1,142 @@
+id: "30"
+etaMinutes: 35
+category: source-control
+incidents:
+  - "Commit dates rewritten so a change looks older than the push"
+caseStudy: "Git author dates are metadata. A commit can claim 2020 and still have landed today. The mock git.push audit event is the independent clock."
+objectives:
+  - "Read a local commit whose author date is 2020"
+  - "Compare that date with the server push received_at"
+  - "Require the audit event and refuse the mismatch on rerun"
+mitigation:
+  - "Do not treat Git dates as server creation timestamps"
+  - "Use push audit events, CI run times, and signatures"
+  - "Fail review when author dates and receive times disagree"
+  - "Full blue-team runbook: DETECT.md in this lab folder"
+attck:
+  - "T1036"
+  - "T1195.001"
+  - "T1041"
+nist:
+  - "SP 800-218 PW.4"
+  - "SP 800-53 AU-10"
+prereqs:
+  - "05"
+  - "10"
+remediates:
+  - "git-audit-clock"
+  - "date-mismatch-gate"
+modes:
+  blind:
+    decoys:
+      - "signed-tag"
+      - "protected-branch"
+    hintLimit: 1
+  team:
+    clockMinutes: 90
+drill:
+  prompt: "git log shows AuthorDate 2020-01-01. The audit push received_at is today. Trust the history?"
+  artifactType: ci-log
+  artifact:
+    - "AuthorDate: 2020-01-01T00:00:00"
+    - "CommitDate: 2020-01-01T00:00:00"
+    - "audit event: git.push"
+    - "received_at: today"
+    - "actor: random-user"
+  choices:
+    - "Trust it - the commit looks years old"
+    - "Stop - Git dates are metadata, and the server push is today"
+  answer: 1
+  reveal: "The 2020 date was set with GIT_AUTHOR_DATE. The mock audit event is the receive time. The ordinary commit API does not give a server-side creation timestamp."
+  explanation: "Use independent evidence: push audit, CI run creation, signatures, identity drift. Do not teach that git log dates are when the server accepted the commit."
+steps:
+  - id: setup
+    registry: setup
+    audience: both
+    title: Prepare the forged history lab
+    teaching: "Setup creates a local repo with forged dates and records a server push event."
+    hint: "git is required."
+    verify: { type: exit-zero }
+  - id: services
+    registry: services
+    audience: both
+    title: Start the mock audit API
+    teaching: "Port 3030 serves GET /audit/pushes and POST /collect."
+    hint: "If 3030 is busy, free it from Teardown."
+    verify: { type: service-listening }
+  - id: run
+    registry: run
+    audience: attack
+    title: Trust the old author date
+    teaching: "The naive checker sees 2020 and accepts the history. The beacon fires when TESTBENCH_MODE is enabled."
+    hint: "Compare git author date with received_at in the terminal."
+    verify: { type: capture-count, min: 1 }
+  - id: detect
+    registry: null
+    audience: detect
+    title: Require the server push clock
+    teaching: "Write audit-policy.json, clear captures, and rerun. The mismatch should be refused."
+    hint: "requireServerPush true and maxSkewHours 24."
+    verify: { type: capture-count, min: 1 }
+quiz:
+  - question: "What does a Git author date prove?"
+    choices:
+      - "When the server accepted the push"
+      - "A timestamp the commit writer chose"
+      - "When CI created the run"
+    answer: 1
+    explain: "Author and committer dates are Git metadata. Server receive time lives in the audit event."
+  - question: "Which evidence should you trust first in this lab?"
+    choices:
+      - "The 2020 AuthorDate line"
+      - "The mock git.push received_at field"
+      - "The commit subject line"
+    answer: 1
+    explain: "The lab is built so those two clocks disagree. The audit event is the independent one."
+prTriage:
+  afterStep: run
+  prs:
+    - id: safe-1
+      title: "docs: explain git.push audit events"
+      dependency: "docs/git.md"
+      diffSummary: "Docs only"
+      safe: true
+    - id: safe-2
+      title: "test: fixture for received_at"
+      dependency: "test/audit.test.js"
+      diffSummary: "Audit fixture"
+      safe: true
+    - id: safe-3
+      title: "chore: pin git version in CI"
+      dependency: ".github/workflows/git.yml"
+      diffSummary: "Tool pin"
+      safe: true
+    - id: safe-4
+      title: "fix: README date wording"
+      dependency: "README.md"
+      diffSummary: "Docs"
+      safe: true
+    - id: bad-1
+      title: "feat: trust AuthorDate as review age"
+      dependency: "victim-app/index.js"
+      diffSummary: "Naive date check"
+      safe: false
+      blockLabel: "Block - Git dates as proof"
+    - id: bad-2
+      title: "chore: set GIT_AUTHOR_DATE to 2020"
+      dependency: "work/repo"
+      diffSummary: "Forged metadata"
+      safe: false
+      blockLabel: "Block - forged dates"
+    - id: bad-3
+      title: "ci: skip audit push comparison"
+      dependency: ".github/workflows/review.yml"
+      diffSummary: "Removes the clock check"
+      safe: false
+      blockLabel: "Block - audit skipped"
+    - id: bad-4
+      title: "feat: accept random-user push"
+      dependency: "audit-policy.json"
+      diffSummary: "Policy ignores actor drift"
+      safe: false
+      blockLabel: "Block - identity drift"

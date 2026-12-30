@@ -7,13 +7,13 @@
   "quality": "showcase",
   "specification": {
     "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/05-build-compromise/workflow/candidate.json",
-    "sha256": "12de88a5ece64284381d253637fb44e26ced62a5af1f227b0ce6ea62c177f96c",
-    "bytes": 2953
+    "sha256": "310be82cd1889604b0f0171f1d6055f9f52af6a09bc53b9c81920fdae0dd508f",
+    "bytes": 3129
   },
   "artifact": {
     "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/05-build-compromise/workflow/sc05-build-compromise-workflow.html",
-    "sha256": "48234a8e9d2c4311cdc1ea323e094a4a3cbae0bb6d947e3ec063ffb978a3b430",
-    "bytes": 812588
+    "sha256": "2ce3a2014c690633c540ad407990d69e5bc80ab4ad080d95d7d01a1050b6a8a3",
+    "bytes": 812818
   },
   "gates": {
     "validate": "pass",
@@ -33,17 +33,20 @@
     "browserCheckReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/05-build-compromise/workflow/sc05-build-compromise-workflow.browser-check.json"
   },
   "update": {
-    "status": "current",
+    "status": "update_available",
     "installedVersion": "3.2.0",
-    "availableVersion": "3.2.0",
-    "releaseNotes": null,
-    "checkedAt": "2026-11-22T10:02:04.311Z",
+    "availableVersion": "3.5.0",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.5.0",
+    "severity": "normal",
+    "summary": "Ships Macro-Grid & Workflow craft, zero-dep MCP server, browser core, PR Artifacts V1, one-screen Viewer with direct HTML save, and Node Inspector.",
+    "checkedAt": "2026-12-30T14:17:43.301Z",
     "source": "cache",
-    "noticeRequired": false,
-    "noticeText": null
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.5.0. A previous check at 2026-12-30T14:17:43.301Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.5.0. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:beaf5f36a6d929fcc8bde223c71ead1480236e4d7345e633d905bf366fa7d1cc"
   },
   "visualReview": "not-requested",
-  "durationMs": 27940,
+  "durationMs": 2607,
   "browserCheck": {
     "requested": true,
     "ran": true

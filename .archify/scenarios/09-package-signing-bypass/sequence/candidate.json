@@ -107,7 +107,7 @@
       "id": "verify-request",
       "from": "learner",
       "to": "verify-sig",
-      "y": 160,
+      "y": 176,
       "label": "verify-signature.js compromised-package/secure-utils",
       "variant": "default"
     },
@@ -172,7 +172,7 @@
   "activations": [
     {
       "participant": "verify-sig",
-      "from": 160,
+      "from": 176,
       "to": 210,
       "type": "backend"
     },

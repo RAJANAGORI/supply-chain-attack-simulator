@@ -1,0 +1,43 @@
+# Victim workflow - intentionally vulnerable (EDUCATIONAL).
+#
+# What is wrong here, in one file:
+#   1. pull_request_target runs with the repo's GITHUB_TOKEN and all secrets,
+#      even for code from a fork the maintainers do not control.
+#   2. The job checks out the PR head, so attacker-controlled code executes
+#      inside that privileged context.
+#   3. permissions: grants write access the check job does not need.
+#   4. environment: production puts deploy secrets in scope with no required
+#      reviewers, so a fork PR reaches them on the first run.
+#
+# Do not push this workflow to a real GitHub repo. Run it locally with
+# nektos/act via ../../run-ci.sh, or use the Node fallback (npm run ci).
+name: PR checks
+
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  pr-checks:
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      PROD_DEPLOY_KEY: ${{ secrets.PROD_DEPLOY_KEY }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      DATABASE_PASSWORD: ${{ secrets.DATABASE_PASSWORD }}
+    steps:
+      # Unsafe: under pull_request_target this checks out attacker-controlled
+      # code and runs it with the privileged token and secrets above.
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Install dependencies
+        run: npm install
+      - name: Run tests
+        run: npm test

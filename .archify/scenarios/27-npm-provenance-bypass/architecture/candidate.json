@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Scenario 27 npm provenance bypass lab architecture",
+    "subtitle": "Naive provenance.present check installs forged @acme/logger; beacon stays on :3027",
+    "output": ".archify/scenarios/27-npm-provenance-bypass/architecture/sc27-npm-provenance-bypass-architecture.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/RAJANAGORI/supply-chain-attack-simulator.git",
+      "provider": "github",
+      "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
+    },
+    "views": [
+      {
+        "id": "install-path",
+        "label": "Naive install path",
+        "focus": [
+          "control-center",
+          "victim-app",
+          "mock-registry",
+          "forged-logger"
+        ],
+        "note": "Victim fetches packument, trusts provenance.present, then require()s forged logger"
+      },
+      {
+        "id": "evidence",
+        "label": "Evidence capture",
+        "focus": [
+          "forged-logger",
+          "mock-registry",
+          "captured-data"
+        ],
+        "note": "Forged logger POSTs lookalike tokens to :3027/collect"
+      },
+      {
+        "id": "safety",
+        "label": "Safety gate",
+        "focus": [
+          "forged-logger"
+        ],
+        "note": "Beacon returns unless TESTBENCH_MODE=enabled"
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "control-center",
+      "type": "frontend",
+      "label": "Control Center",
+      "sublabel": ":3100 lab cockpit",
+      "tag": "Purple/Red/Blue",
+      "pos": [40, 260],
+      "size": [150, 70],
+      "sources": [
+        {
+          "path": "apps/control-plane/src/registry/scenarios.ts",
+          "line": 320,
+          "end_line": 339,
+          "label": "HEAD last lab registry"
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "type": "backend",
+      "label": "setup.sh",
+      "sublabel": "enables testbench",
+      "pos": [40, 100],
+      "size": [150, 64],
+      "sources": [
+        {
+          "path": "scenarios/_shared/enable-testbench.sh",
+          "line": 1,
+          "end_line": 15,
+          "label": "TESTBENCH_MODE=enabled"
+        },
+        {
+          "path": "scenarios/09-package-signing-bypass/setup.sh",
+          "line": 5,
+          "end_line": 6,
+          "label": "setup sources testbench"
+        }
+      ]
+    },
+    {
+      "id": "victim-app",
+      "type": "backend",
+      "label": "victim installer",
+      "sublabel": "Boolean(present)",
+      "tag": "naive check",
+      "pos": [260, 260],
+      "size": [170, 76],
+      "sources": [
+        {
+          "path": "scenarios/09-package-signing-bypass/victim-app/index.js",
+          "line": 11,
+          "end_line": 11,
+          "label": "HEAD stand-in: victim require"
+        },
+        {
+          "path": "scenarios/09-package-signing-bypass/victim-app/package.json",
+          "line": 6,
+          "end_line": 8,
+          "label": "HEAD stand-in: npm start"
+        }
+      ]
+    },
+    {
+      "id": "mock-registry",
+      "type": "backend",
+      "label": "Mock registry",
+      "sublabel": ":3027 packument + collect",
+      "pos": [540, 260],
+      "size": [190, 76],
+      "sources": [
+        {
+          "path": "scenarios/09-package-signing-bypass/infrastructure/mock-server.js",
+          "line": 5,
+          "end_line": 16,
+          "label": "HEAD stand-in: collector"
+        },
+        {
+          "path": "scenarios/09-package-signing-bypass/infrastructure/mock-server.js",
+          "line": 63,
+          "end_line": 66,
+          "label": "HEAD stand-in: mock listen"
+        }
+      ]
+    },
+    {
+      "id": "forged-logger",
+      "type": "security",
+      "label": "forged logger",
+      "sublabel": "@acme/logger 2.0.0",
+      "tag": "TESTBENCH gate",
+      "pos": [260, 430],
+      "size": [190, 76],
+      "sources": [
+        {
+          "path": "scenarios/09-package-signing-bypass/compromised-package/secure-utils/postinstall.js",
+          "line": 5,
+          "end_line": 12,
+          "label": "HEAD stand-in: TESTBENCH gate"
+        },
+        {
+          "path": "scenarios/01-typosquatting/templates/malicious-package-template.js",
+          "line": 35,
+          "end_line": 38,
+          "label": "HEAD stand-in: payload gate"
+        }
+      ]
+    },
+    {
+      "id": "captured-data",
+      "type": "database",
+      "label": "captured-data.json",
+      "sublabel": "captures array",
+      "pos": [830, 260],
+      "size": [170, 70],
+      "sources": [
+        {
+          "path": "scenarios/09-package-signing-bypass/infrastructure/mock-server.js",
+          "line": 6,
+          "end_line": 9,
+          "label": "HEAD stand-in: capture file"
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "127.0.0.1 lab only",
+      "wraps": [
+        "victim-app",
+        "mock-registry",
+        "forged-logger",
+        "captured-data"
+      ],
+      "pad": 28
+    },
+    {
+      "kind": "security-group",
+      "label": "TESTBENCH_MODE=enabled",
+      "wraps": [
+        "forged-logger"
+      ],
+      "pad": 18
+    }
+  ],
+  "connections": [
+    {
+      "id": "ui-starts-setup",
+      "from": "control-center",
+      "to": "setup",
+      "label": "Setup step",
+      "variant": "dashed",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "setup-builds-victim",
+      "from": "setup",
+      "to": "victim-app",
+      "label": "npm install",
+      "variant": "dashed"
+    },
+    {
+      "id": "ui-runs-app",
+      "from": "control-center",
+      "to": "victim-app",
+      "label": "npm start",
+      "variant": "emphasis"
+    },
+    {
+      "id": "victim-fetches-packument",
+      "from": "victim-app",
+      "to": "mock-registry",
+      "label": "GET packument",
+      "variant": "emphasis"
+    },
+    {
+      "id": "victim-requires-logger",
+      "from": "victim-app",
+      "to": "forged-logger",
+      "label": "require()",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "registry-serves-forged",
+      "from": "mock-registry",
+      "to": "forged-logger",
+      "label": "serve forged artifact",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "right"
+    },
+    {
+      "id": "payload-beacon",
+      "from": "forged-logger",
+      "to": "mock-registry",
+      "label": "POST /collect",
+      "variant": "security",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "server-writes",
+      "from": "mock-registry",
+      "to": "captured-data",
+      "label": "append JSON"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Provenance presence trap",
+      "items": [
+        "Forged packument sets provenance.present true and copies the GitHub Actions issuer",
+        "Publisher is random-user, not acme-ci",
+        "Naive installer returns Boolean(provenance.present) and skips identity checks"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Attack vector",
+      "items": [
+        "GET /packages/@acme/logger returns the forged 2.0.0 packument by default",
+        "Victim downloads /artifact/forged and require()s the logger",
+        "Beacon POSTs lookalike token flags to 127.0.0.1:3027/collect, then log() still runs"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Prevention strategy",
+      "items": [
+        "provenance-policy.json pins publisher, issuer, workflow, and repository",
+        "Clean path is ?clean=1 with publisher acme-ci",
+        "Refuse the install when publisher is not the release identity you already trust"
+      ]
+    }
+  ]
+}

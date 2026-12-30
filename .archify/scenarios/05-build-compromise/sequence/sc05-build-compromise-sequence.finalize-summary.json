@@ -6,14 +6,14 @@
   "type": "sequence",
   "quality": "showcase",
   "specification": {
-    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/sequence-sc05-workflow-inject-20261103-192118/candidate.json",
-    "sha256": "15f8db84d525c248ac564e3f8b0ebe92134946f9f39d080f49f41d9396492c7a",
-    "bytes": 4914
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/05-build-compromise/sequence/candidate.json",
+    "sha256": "491b2f4dd8055368ccdb136ef66b3efca2cb9f4e1ee429b4d7747f1552f4b3c7",
+    "bytes": 4903
   },
   "artifact": {
-    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/sequence-sc05-workflow-inject-20261103-192118/sc05-workflow-inject-sequence.html",
-    "sha256": "6a8e935373683e65bcad79e0a9126efb25e1491c7b9173c37e8fe0e8ee74da44",
-    "bytes": 815224
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/05-build-compromise/sequence/sc05-build-compromise-sequence.html",
+    "sha256": "e7b6690f2b113199b87368c7b75ba88bec55e4b3cd7dd0cad01a88f9c5a1231c",
+    "bytes": 815254
   },
   "gates": {
     "validate": "pass",
@@ -28,22 +28,25 @@
     "truncated": false
   },
   "evidence": {
-    "receipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/sequence-sc05-workflow-inject-20261103-192118/sc05-workflow-inject-sequence.finalize.json",
-    "summaryReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/sequence-sc05-workflow-inject-20261103-192118/sc05-workflow-inject-sequence.finalize-summary.json",
-    "browserCheckReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/sequence-sc05-workflow-inject-20261103-192118/sc05-workflow-inject-sequence.browser-check.json"
+    "receipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/05-build-compromise/sequence/sc05-build-compromise-sequence.finalize.json",
+    "summaryReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/05-build-compromise/sequence/sc05-build-compromise-sequence.finalize-summary.json",
+    "browserCheckReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/05-build-compromise/sequence/sc05-build-compromise-sequence.browser-check.json"
   },
   "update": {
-    "status": "current",
+    "status": "update_available",
     "installedVersion": "3.2.0",
-    "availableVersion": "3.2.0",
-    "releaseNotes": null,
-    "checkedAt": "2026-11-03T13:44:40.327Z",
+    "availableVersion": "3.5.0",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.5.0",
+    "severity": "normal",
+    "summary": "Ships Macro-Grid & Workflow craft, zero-dep MCP server, browser core, PR Artifacts V1, one-screen Viewer with direct HTML save, and Node Inspector.",
+    "checkedAt": "2026-12-30T14:17:43.301Z",
     "source": "cache",
-    "noticeRequired": false,
-    "noticeText": null
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.5.0. A previous check at 2026-12-30T14:17:43.301Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.5.0. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:beaf5f36a6d929fcc8bde223c71ead1480236e4d7345e633d905bf366fa7d1cc"
   },
   "visualReview": "not-requested",
-  "durationMs": 1966,
+  "durationMs": 2876,
   "browserCheck": {
     "requested": true,
     "ran": true

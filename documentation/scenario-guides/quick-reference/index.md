@@ -29,6 +29,11 @@ Command cheat sheets for live teaching and fast practice. Each card includes a *
 | 23 | Trivy supply chain attack | [QUICK_REFERENCE_SCENARIO_23.md](./QUICK_REFERENCE_SCENARIO_23.md) |
 | 24 | Slopsquatting | [QUICK_REFERENCE_SCENARIO_24.md](./QUICK_REFERENCE_SCENARIO_24.md) |
 | 25 | Compromised reusable GitHub Action | [QUICK_REFERENCE_SCENARIO_25.md](./QUICK_REFERENCE_SCENARIO_25.md) |
+| 26 | Malicious MCP tool server | [QUICK_REFERENCE_SCENARIO_26.md](./QUICK_REFERENCE_SCENARIO_26.md) |
+| 27 | npm provenance bypass | [QUICK_REFERENCE_SCENARIO_27.md](./QUICK_REFERENCE_SCENARIO_27.md) |
+| 28 | Go module confusion | [QUICK_REFERENCE_SCENARIO_28.md](./QUICK_REFERENCE_SCENARIO_28.md) |
+| 29 | Unsafe ML model artifact | [QUICK_REFERENCE_SCENARIO_29.md](./QUICK_REFERENCE_SCENARIO_29.md) |
+| 30 | Forged Git history | [QUICK_REFERENCE_SCENARIO_30.md](./QUICK_REFERENCE_SCENARIO_30.md) |
 
 **Navigation hub:** [QUICK_REFERENCE.md](../../platform/QUICK_REFERENCE.md) · **Walkthroughs:** [zero-to-hero/index.md](../zero-to-hero/index.md)
 

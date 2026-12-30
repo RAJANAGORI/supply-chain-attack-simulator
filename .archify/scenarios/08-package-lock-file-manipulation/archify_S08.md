@@ -12,7 +12,7 @@ Guide: [Zero-to-Hero Scenario 08](https://simulator.rajanagori.in/guide.html?p=s
 | Lab topology | [`architecture/sc08-package-lock-file-manipulation-architecture.html`](architecture/sc08-package-lock-file-manipulation-architecture.html) | Control Center, victim app, manipulated lockfile, evil-utils file: dep, mock C2, capture file, lock-file-validator.js |
 | Attack sequence | [`sequence/sc08-package-lock-file-manipulation-sequence.html`](sequence/sc08-package-lock-file-manipulation-sequence.html) | npm reads lockfile → installs evil-utils → postinstall exfil → app runs |
 
-Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were finalized with Archify **3.2.0** (showcase validate, deliver, check, browser-check). Automated checks passed; not visually reviewed.
+Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were finalized with Archify **3.5.0** (showcase validate, deliver, check, browser-check). Automated checks passed; not visually reviewed.
 
 Candidates live next to each HTML as `candidate.json` if you need to re-render.
 

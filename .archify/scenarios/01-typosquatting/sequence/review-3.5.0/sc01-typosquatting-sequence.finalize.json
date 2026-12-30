@@ -1,0 +1,2096 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "sequence",
+  "quality": "showcase",
+  "startedAt": "2026-12-30T15:18:51.260Z",
+  "specification": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/01-typosquatting/sequence/candidate.json",
+    "sha256": "d7decd3e4a34b1cd643a00bf5e697c48d2e23779d3e16fec1c8d1f6dea98d6c6",
+    "bytes": 4294
+  },
+  "artifact": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/01-typosquatting/sequence/sc01-typosquatting-sequence.html",
+    "sha256": "c6562d4fd548da2661e5b0973f2c98cb1ce7ca15f831fe30c8f7a86c9b332a73",
+    "bytes": 849386
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "/Users/rajanagori/.nvm/versions/node/v22.15.0/bin/node",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "sequence",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/01-typosquatting/sequence/candidate.json",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/01-typosquatting/sequence/sc01-typosquatting-sequence.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "d7decd3e4a34b1cd643a00bf5e697c48d2e23779d3e16fec1c8d1f6dea98d6c6",
+          "bytes": 4294
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 341,
+      "command": [
+        "/Users/rajanagori/.nvm/versions/node/v22.15.0/bin/node",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "sequence",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/01-typosquatting/sequence/candidate.json",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/01-typosquatting/sequence/sc01-typosquatting-sequence.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "5a0198e9-76f9-42a1-b6aa-06309fc7386d",
+        "ok": true,
+        "command": "deliver",
+        "type": "sequence",
+        "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/01-typosquatting/sequence/candidate.json",
+        "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/01-typosquatting/sequence/sc01-typosquatting-sequence.html",
+        "specification": {
+          "sha256": "d7decd3e4a34b1cd643a00bf5e697c48d2e23779d3e16fec1c8d1f6dea98d6c6",
+          "bytes": 4294
+        },
+        "artifact": {
+          "sha256": "c6562d4fd548da2661e5b0973f2c98cb1ce7ca15f831fe30c8f7a86c9b332a73",
+          "bytes": 849386
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "evidence": {
+          "verified": true,
+          "repository": "https://github.com/RAJANAGORI/supply-chain-attack-simulator",
+          "revision": "71a87109b510ca824ad5077975365ea4659c6597",
+          "references": 4
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 170,
+      "command": [
+        "/Users/rajanagori/.nvm/versions/node/v22.15.0/bin/node",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.agents/skills/archify/bin/archify.mjs",
+        "check",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/01-typosquatting/sequence/sc01-typosquatting-sequence.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/01-typosquatting/sequence/sc01-typosquatting-sequence.html",
+        "artifact": {
+          "sha256": "c6562d4fd548da2661e5b0973f2c98cb1ce7ca15f831fe30c8f7a86c9b332a73",
+          "bytes": 849386
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 0,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 15,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 10,
+            "maxBends": 0,
+            "routesOverSuggestedBends": 0,
+            "maxStretch": 1,
+            "routesOverSuggestedStretch": 0,
+            "minSegmentPx": 200.3,
+            "minInteriorSegmentPx": null,
+            "shortSegmentCount": 0,
+            "shortEndpointSegmentCount": 0,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [],
+            "detours": []
+          },
+          "leadingSpace": {
+            "measured": false,
+            "reviewSuggested": false
+          },
+          "sequenceColumnSpace": {
+            "measured": true,
+            "columnFit": "spread",
+            "participantCount": 4,
+            "occupiedRight": 880,
+            "viewBoxLeft": 0,
+            "canvasWidth": 920,
+            "emptyRightPx": 40,
+            "emptyRightRatio": 0.043,
+            "typicalParticipantWidth": 175,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "recognized-declared-wide",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 930,
+            "actualBudgetPx": 930,
+            "actualReaderWidth": 960,
+            "desiredReaderWidth": 960,
+            "viewportCap": 1376,
+            "limit": "source-size",
+            "requestedTargetPx": 10,
+            "requestedTargetMet": true,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "node",
+              "id": "learner"
+            },
+            "minimumSourceTextPx": 10,
+            "minimumProjectedTextPx": 10,
+            "semanticTextCount": 14
+          },
+          "issues": []
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "5a0198e9-76f9-42a1-b6aa-06309fc7386d"
+      }
+    },
+    "browser-check": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": 1567,
+      "command": [
+        "/Users/rajanagori/.nvm/versions/node/v22.15.0/bin/node",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.agents/skills/archify/bin/archify.mjs",
+        "browser-check",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/01-typosquatting/sequence/sc01-typosquatting-sequence.html",
+        "--json",
+        "--require-provenance",
+        "--out-dir",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/01-typosquatting/sequence/review-3.5.0"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "fail",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "5a0198e9-76f9-42a1-b6aa-06309fc7386d",
+        "artifact": {
+          "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/01-typosquatting/sequence/sc01-typosquatting-sequence.html",
+          "sha256": "c6562d4fd548da2661e5b0973f2c98cb1ce7ca15f831fe30c8f7a86c9b332a73",
+          "bytes": 849386
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "available",
+          "executable": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+        },
+        "diagnostics": [
+          {
+            "code": "viewer/primary-label-collision",
+            "severity": "error",
+            "message": "Label \"Install\" spills outside its bounds or overlaps other rendered content.",
+            "subject": {
+              "artifact": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/01-typosquatting/sequence/sc01-typosquatting-sequence.html",
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "theme": "light"
+              },
+              "diagramType": "sequence"
+            },
+            "evidence": {
+              "label": "Install",
+              "role": "sequence-segment",
+              "owner": "0",
+              "qualityProfile": "showcase",
+              "collisions": [
+                {
+                  "line": 1,
+                  "coordinateUnit": "svg",
+                  "rect": {
+                    "left": 62,
+                    "top": 114.43,
+                    "right": 99.81,
+                    "bottom": 126.61
+                  },
+                  "kind": "overlap",
+                  "competitor": "node:learner",
+                  "box": {
+                    "left": 62,
+                    "top": 72,
+                    "right": 237,
+                    "bottom": 132
+                  },
+                  "overlapWidth": 37.81,
+                  "overlapHeight": 12.19
+                }
+              ]
+            },
+            "supportedFixes": [
+              "shorten the segment caption or adjust its range so the title clears the participant cards, deliver the updated source, and rerun browser-check"
+            ]
+          },
+          {
+            "code": "viewer/primary-label-collision",
+            "severity": "error",
+            "message": "Label \"Install\" spills outside its bounds or overlaps other rendered content.",
+            "subject": {
+              "artifact": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/01-typosquatting/sequence/sc01-typosquatting-sequence.html",
+              "viewport": {
+                "width": 1600,
+                "height": 1000,
+                "theme": "light"
+              },
+              "diagramType": "sequence"
+            },
+            "evidence": {
+              "label": "Install",
+              "role": "sequence-segment",
+              "owner": "0",
+              "qualityProfile": "showcase",
+              "collisions": [
+                {
+                  "line": 1,
+                  "coordinateUnit": "svg",
+                  "rect": {
+                    "left": 62,
+                    "top": 114.82,
+                    "right": 99.8,
+                    "bottom": 126.5
+                  },
+                  "kind": "overlap",
+                  "competitor": "node:learner",
+                  "box": {
+                    "left": 62,
+                    "top": 72,
+                    "right": 237,
+                    "bottom": 132
+                  },
+                  "overlapWidth": 37.8,
+                  "overlapHeight": 11.69
+                }
+              ]
+            },
+            "supportedFixes": [
+              "shorten the segment caption or adjust its range so the title clears the participant cards, deliver the updated source, and rerun browser-check"
+            ]
+          },
+          {
+            "code": "viewer/primary-label-collision",
+            "severity": "error",
+            "message": "Label \"Install\" spills outside its bounds or overlaps other rendered content.",
+            "subject": {
+              "artifact": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/01-typosquatting/sequence/sc01-typosquatting-sequence.html",
+              "viewport": {
+                "width": 1920,
+                "height": 1080,
+                "theme": "light"
+              },
+              "diagramType": "sequence"
+            },
+            "evidence": {
+              "label": "Install",
+              "role": "sequence-segment",
+              "owner": "0",
+              "qualityProfile": "showcase",
+              "collisions": [
+                {
+                  "line": 1,
+                  "coordinateUnit": "svg",
+                  "rect": {
+                    "left": 62,
+                    "top": 115,
+                    "right": 99.79,
+                    "bottom": 126.46
+                  },
+                  "kind": "overlap",
+                  "competitor": "node:learner",
+                  "box": {
+                    "left": 62,
+                    "top": 72,
+                    "right": 237,
+                    "bottom": 132
+                  },
+                  "overlapWidth": 37.79,
+                  "overlapHeight": 11.46
+                }
+              ]
+            },
+            "supportedFixes": [
+              "shorten the segment caption or adjust its range so the title clears the participant cards, deliver the updated source, and rerun browser-check"
+            ]
+          },
+          {
+            "code": "viewer/primary-label-collision",
+            "severity": "error",
+            "message": "Label \"Install\" spills outside its bounds or overlaps other rendered content.",
+            "subject": {
+              "artifact": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/01-typosquatting/sequence/sc01-typosquatting-sequence.html",
+              "viewport": {
+                "width": 2048,
+                "height": 1320,
+                "theme": "light"
+              },
+              "diagramType": "sequence"
+            },
+            "evidence": {
+              "label": "Install",
+              "role": "sequence-segment",
+              "owner": "0",
+              "qualityProfile": "showcase",
+              "collisions": [
+                {
+                  "line": 1,
+                  "coordinateUnit": "svg",
+                  "rect": {
+                    "left": 62,
+                    "top": 114.52,
+                    "right": 99.78,
+                    "bottom": 126.92
+                  },
+                  "kind": "overlap",
+                  "competitor": "node:learner",
+                  "box": {
+                    "left": 62,
+                    "top": 72,
+                    "right": 237,
+                    "bottom": 132
+                  },
+                  "overlapWidth": 37.78,
+                  "overlapHeight": 12.39
+                }
+              ]
+            },
+            "supportedFixes": [
+              "shorten the segment caption or adjust its range so the title clears the participant cards, deliver the updated source, and rerun browser-check"
+            ]
+          },
+          {
+            "code": "viewer/primary-label-collision",
+            "severity": "error",
+            "message": "Label \"Install\" spills outside its bounds or overlaps other rendered content.",
+            "subject": {
+              "artifact": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/01-typosquatting/sequence/sc01-typosquatting-sequence.html",
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "theme": "dark"
+              },
+              "diagramType": "sequence"
+            },
+            "evidence": {
+              "label": "Install",
+              "role": "sequence-segment",
+              "owner": "0",
+              "qualityProfile": "showcase",
+              "collisions": [
+                {
+                  "line": 1,
+                  "coordinateUnit": "svg",
+                  "rect": {
+                    "left": 62,
+                    "top": 114.43,
+                    "right": 99.81,
+                    "bottom": 126.61
+                  },
+                  "kind": "overlap",
+                  "competitor": "node:learner",
+                  "box": {
+                    "left": 62,
+                    "top": 72,
+                    "right": 237,
+                    "bottom": 132
+                  },
+                  "overlapWidth": 37.81,
+                  "overlapHeight": 12.19
+                }
+              ]
+            },
+            "supportedFixes": [
+              "shorten the segment caption or adjust its range so the title clears the participant cards, deliver the updated source, and rerun browser-check"
+            ]
+          },
+          {
+            "code": "viewer/primary-label-collision",
+            "severity": "error",
+            "message": "Label \"Install\" spills outside its bounds or overlaps other rendered content.",
+            "subject": {
+              "artifact": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/01-typosquatting/sequence/sc01-typosquatting-sequence.html",
+              "viewport": {
+                "width": 2048,
+                "height": 1320,
+                "theme": "dark"
+              },
+              "diagramType": "sequence"
+            },
+            "evidence": {
+              "label": "Install",
+              "role": "sequence-segment",
+              "owner": "0",
+              "qualityProfile": "showcase",
+              "collisions": [
+                {
+                  "line": 1,
+                  "coordinateUnit": "svg",
+                  "rect": {
+                    "left": 62,
+                    "top": 114.52,
+                    "right": 99.78,
+                    "bottom": 126.92
+                  },
+                  "kind": "overlap",
+                  "competitor": "node:learner",
+                  "box": {
+                    "left": 62,
+                    "top": 72,
+                    "right": 237,
+                    "bottom": 132
+                  },
+                  "overlapWidth": 37.78,
+                  "overlapHeight": 12.39
+                }
+              ]
+            },
+            "supportedFixes": [
+              "shorten the segment caption or adjust its range so the title clears the participant cards, deliver the updated source, and rerun browser-check"
+            ]
+          }
+        ],
+        "containment": {
+          "status": "pass",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "width-first",
+              "diagramType": "sequence",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [
+                {
+                  "role": "sequence-segment",
+                  "owner": "0",
+                  "label": "Install",
+                  "collisions": [
+                    {
+                      "line": 1,
+                      "coordinateUnit": "svg",
+                      "rect": {
+                        "left": 62,
+                        "top": 114.43,
+                        "right": 99.81,
+                        "bottom": 126.61
+                      },
+                      "kind": "overlap",
+                      "competitor": "node:learner",
+                      "box": {
+                        "left": 62,
+                        "top": 72,
+                        "right": 237,
+                        "bottom": 132
+                      },
+                      "overlapWidth": 37.81,
+                      "overlapHeight": 12.19
+                    }
+                  ]
+                }
+              ],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1087,
+              "diagramWidth": 1057,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 78,
+                "diagramChromePx": 78,
+                "svgPx": 566,
+                "cardsPx": 164,
+                "viewBoxHeight": 493
+              },
+              "viewBoxWidth": 920,
+              "minimumProjectedNodeTextPx": 10,
+              "minimumProjectedNonEdgeTextPx": 10,
+              "minimumProjectedEdgeTextPx": 11,
+              "minimumProjectedNodeText": "lab UI",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "learner"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": false,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1000,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "width-first",
+              "diagramType": "sequence",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [
+                {
+                  "role": "sequence-segment",
+                  "owner": "0",
+                  "label": "Install",
+                  "collisions": [
+                    {
+                      "line": 1,
+                      "coordinateUnit": "svg",
+                      "rect": {
+                        "left": 62,
+                        "top": 114.82,
+                        "right": 99.8,
+                        "bottom": 126.5
+                      },
+                      "kind": "overlap",
+                      "competitor": "node:learner",
+                      "box": {
+                        "left": 62,
+                        "top": 72,
+                        "right": 237,
+                        "bottom": 132
+                      },
+                      "overlapWidth": 37.8,
+                      "overlapHeight": 11.69
+                    }
+                  ]
+                }
+              ],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1132,
+              "diagramWidth": 1102,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 86,
+                "diagramChromePx": 84,
+                "svgPx": 591,
+                "cardsPx": 174,
+                "viewBoxHeight": 493
+              },
+              "viewBoxWidth": 920,
+              "minimumProjectedNodeTextPx": 10,
+              "minimumProjectedNonEdgeTextPx": 10,
+              "minimumProjectedEdgeTextPx": 11,
+              "minimumProjectedNodeText": "lab UI",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "learner"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": false,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1080,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "width-first",
+              "diagramType": "sequence",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [
+                {
+                  "role": "sequence-segment",
+                  "owner": "0",
+                  "label": "Install",
+                  "collisions": [
+                    {
+                      "line": 1,
+                      "coordinateUnit": "svg",
+                      "rect": {
+                        "left": 62,
+                        "top": 115,
+                        "right": 99.79,
+                        "bottom": 126.46
+                      },
+                      "kind": "overlap",
+                      "competitor": "node:learner",
+                      "box": {
+                        "left": 62,
+                        "top": 72,
+                        "right": 237,
+                        "bottom": 132
+                      },
+                      "overlapWidth": 37.79,
+                      "overlapHeight": 11.46
+                    }
+                  ]
+                }
+              ],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1154,
+              "diagramWidth": 1124,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 86,
+                "diagramChromePx": 84,
+                "svgPx": 602,
+                "cardsPx": 174,
+                "viewBoxHeight": 493
+              },
+              "viewBoxWidth": 920,
+              "minimumProjectedNodeTextPx": 10,
+              "minimumProjectedNonEdgeTextPx": 10,
+              "minimumProjectedEdgeTextPx": 11,
+              "minimumProjectedNodeText": "lab UI",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "learner"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": false,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "width-first",
+              "diagramType": "sequence",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [
+                {
+                  "role": "sequence-segment",
+                  "owner": "0",
+                  "label": "Install",
+                  "collisions": [
+                    {
+                      "line": 1,
+                      "coordinateUnit": "svg",
+                      "rect": {
+                        "left": 62,
+                        "top": 114.52,
+                        "right": 99.78,
+                        "bottom": 126.92
+                      },
+                      "kind": "overlap",
+                      "competitor": "node:learner",
+                      "box": {
+                        "left": 62,
+                        "top": 72,
+                        "right": 237,
+                        "bottom": 132
+                      },
+                      "overlapWidth": 37.78,
+                      "overlapHeight": 12.39
+                    }
+                  ]
+                }
+              ],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1312,
+              "diagramWidth": 1262,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 94,
+                "diagramChromePx": 94,
+                "svgPx": 676,
+                "cardsPx": 173,
+                "viewBoxHeight": 493
+              },
+              "viewBoxWidth": 920,
+              "minimumProjectedNodeTextPx": 10,
+              "minimumProjectedNonEdgeTextPx": 10,
+              "minimumProjectedEdgeTextPx": 11,
+              "minimumProjectedNodeText": "lab UI",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "learner"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": false,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "themeStates": {
+          "status": "pass",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1440,
+              "height": 900,
+              "requestedTheme": "dark",
+              "resolvedTheme": "dark",
+              "ok": true
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "requestedTheme": "dark",
+              "resolvedTheme": "dark",
+              "ok": true
+            }
+          ]
+        },
+        "readability": {
+          "status": "fail",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "width-first",
+              "diagramType": "sequence",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [
+                {
+                  "role": "sequence-segment",
+                  "owner": "0",
+                  "label": "Install",
+                  "collisions": [
+                    {
+                      "line": 1,
+                      "coordinateUnit": "svg",
+                      "rect": {
+                        "left": 62,
+                        "top": 114.43,
+                        "right": 99.81,
+                        "bottom": 126.61
+                      },
+                      "kind": "overlap",
+                      "competitor": "node:learner",
+                      "box": {
+                        "left": 62,
+                        "top": 72,
+                        "right": 237,
+                        "bottom": 132
+                      },
+                      "overlapWidth": 37.81,
+                      "overlapHeight": 12.19
+                    }
+                  ]
+                }
+              ],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1087,
+              "diagramWidth": 1057,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 78,
+                "diagramChromePx": 78,
+                "svgPx": 566,
+                "cardsPx": 164,
+                "viewBoxHeight": 493
+              },
+              "viewBoxWidth": 920,
+              "minimumProjectedNodeTextPx": 10,
+              "minimumProjectedNonEdgeTextPx": 10,
+              "minimumProjectedEdgeTextPx": 11,
+              "minimumProjectedNodeText": "lab UI",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "learner"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": false,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1000,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "width-first",
+              "diagramType": "sequence",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [
+                {
+                  "role": "sequence-segment",
+                  "owner": "0",
+                  "label": "Install",
+                  "collisions": [
+                    {
+                      "line": 1,
+                      "coordinateUnit": "svg",
+                      "rect": {
+                        "left": 62,
+                        "top": 114.82,
+                        "right": 99.8,
+                        "bottom": 126.5
+                      },
+                      "kind": "overlap",
+                      "competitor": "node:learner",
+                      "box": {
+                        "left": 62,
+                        "top": 72,
+                        "right": 237,
+                        "bottom": 132
+                      },
+                      "overlapWidth": 37.8,
+                      "overlapHeight": 11.69
+                    }
+                  ]
+                }
+              ],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1132,
+              "diagramWidth": 1102,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 86,
+                "diagramChromePx": 84,
+                "svgPx": 591,
+                "cardsPx": 174,
+                "viewBoxHeight": 493
+              },
+              "viewBoxWidth": 920,
+              "minimumProjectedNodeTextPx": 10,
+              "minimumProjectedNonEdgeTextPx": 10,
+              "minimumProjectedEdgeTextPx": 11,
+              "minimumProjectedNodeText": "lab UI",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "learner"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": false,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1080,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "width-first",
+              "diagramType": "sequence",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [
+                {
+                  "role": "sequence-segment",
+                  "owner": "0",
+                  "label": "Install",
+                  "collisions": [
+                    {
+                      "line": 1,
+                      "coordinateUnit": "svg",
+                      "rect": {
+                        "left": 62,
+                        "top": 115,
+                        "right": 99.79,
+                        "bottom": 126.46
+                      },
+                      "kind": "overlap",
+                      "competitor": "node:learner",
+                      "box": {
+                        "left": 62,
+                        "top": 72,
+                        "right": 237,
+                        "bottom": 132
+                      },
+                      "overlapWidth": 37.79,
+                      "overlapHeight": 11.46
+                    }
+                  ]
+                }
+              ],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1154,
+              "diagramWidth": 1124,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 86,
+                "diagramChromePx": 84,
+                "svgPx": 602,
+                "cardsPx": 174,
+                "viewBoxHeight": 493
+              },
+              "viewBoxWidth": 920,
+              "minimumProjectedNodeTextPx": 10,
+              "minimumProjectedNonEdgeTextPx": 10,
+              "minimumProjectedEdgeTextPx": 11,
+              "minimumProjectedNodeText": "lab UI",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "learner"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": false,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "width-first",
+              "diagramType": "sequence",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [
+                {
+                  "role": "sequence-segment",
+                  "owner": "0",
+                  "label": "Install",
+                  "collisions": [
+                    {
+                      "line": 1,
+                      "coordinateUnit": "svg",
+                      "rect": {
+                        "left": 62,
+                        "top": 114.52,
+                        "right": 99.78,
+                        "bottom": 126.92
+                      },
+                      "kind": "overlap",
+                      "competitor": "node:learner",
+                      "box": {
+                        "left": 62,
+                        "top": 72,
+                        "right": 237,
+                        "bottom": 132
+                      },
+                      "overlapWidth": 37.78,
+                      "overlapHeight": 12.39
+                    }
+                  ]
+                }
+              ],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1312,
+              "diagramWidth": 1262,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 94,
+                "diagramChromePx": 94,
+                "svgPx": 676,
+                "cardsPx": 173,
+                "viewBoxHeight": 493
+              },
+              "viewBoxWidth": 920,
+              "minimumProjectedNodeTextPx": 10,
+              "minimumProjectedNonEdgeTextPx": 10,
+              "minimumProjectedEdgeTextPx": 11,
+              "minimumProjectedNodeText": "lab UI",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "learner"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": false,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "dark",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "width-first",
+              "diagramType": "sequence",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [
+                {
+                  "role": "sequence-segment",
+                  "owner": "0",
+                  "label": "Install",
+                  "collisions": [
+                    {
+                      "line": 1,
+                      "coordinateUnit": "svg",
+                      "rect": {
+                        "left": 62,
+                        "top": 114.43,
+                        "right": 99.81,
+                        "bottom": 126.61
+                      },
+                      "kind": "overlap",
+                      "competitor": "node:learner",
+                      "box": {
+                        "left": 62,
+                        "top": 72,
+                        "right": 237,
+                        "bottom": 132
+                      },
+                      "overlapWidth": 37.81,
+                      "overlapHeight": 12.19
+                    }
+                  ]
+                }
+              ],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1087,
+              "diagramWidth": 1057,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 78,
+                "diagramChromePx": 78,
+                "svgPx": 566,
+                "cardsPx": 164,
+                "viewBoxHeight": 493
+              },
+              "viewBoxWidth": 920,
+              "minimumProjectedNodeTextPx": 10,
+              "minimumProjectedNonEdgeTextPx": 10,
+              "minimumProjectedEdgeTextPx": 11,
+              "minimumProjectedNodeText": "lab UI",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "learner"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": false,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "dark"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "dark",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "width-first",
+              "diagramType": "sequence",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [
+                {
+                  "role": "sequence-segment",
+                  "owner": "0",
+                  "label": "Install",
+                  "collisions": [
+                    {
+                      "line": 1,
+                      "coordinateUnit": "svg",
+                      "rect": {
+                        "left": 62,
+                        "top": 114.52,
+                        "right": 99.78,
+                        "bottom": 126.92
+                      },
+                      "kind": "overlap",
+                      "competitor": "node:learner",
+                      "box": {
+                        "left": 62,
+                        "top": 72,
+                        "right": 237,
+                        "bottom": 132
+                      },
+                      "overlapWidth": 37.78,
+                      "overlapHeight": 12.39
+                    }
+                  ]
+                }
+              ],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1312,
+              "diagramWidth": 1262,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 94,
+                "diagramChromePx": 94,
+                "svgPx": 676,
+                "cardsPx": 173,
+                "viewBoxHeight": 493
+              },
+              "viewBoxWidth": 920,
+              "minimumProjectedNodeTextPx": 10,
+              "minimumProjectedNonEdgeTextPx": 10,
+              "minimumProjectedEdgeTextPx": 11,
+              "minimumProjectedNodeText": "lab UI",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "learner"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": false,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "dark"
+            }
+          ]
+        },
+        "viewerChrome": {
+          "status": "pass",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "width-first",
+              "diagramType": "sequence",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [
+                {
+                  "role": "sequence-segment",
+                  "owner": "0",
+                  "label": "Install",
+                  "collisions": [
+                    {
+                      "line": 1,
+                      "coordinateUnit": "svg",
+                      "rect": {
+                        "left": 62,
+                        "top": 114.43,
+                        "right": 99.81,
+                        "bottom": 126.61
+                      },
+                      "kind": "overlap",
+                      "competitor": "node:learner",
+                      "box": {
+                        "left": 62,
+                        "top": 72,
+                        "right": 237,
+                        "bottom": 132
+                      },
+                      "overlapWidth": 37.81,
+                      "overlapHeight": 12.19
+                    }
+                  ]
+                }
+              ],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1087,
+              "diagramWidth": 1057,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 78,
+                "diagramChromePx": 78,
+                "svgPx": 566,
+                "cardsPx": 164,
+                "viewBoxHeight": 493
+              },
+              "viewBoxWidth": 920,
+              "minimumProjectedNodeTextPx": 10,
+              "minimumProjectedNonEdgeTextPx": 10,
+              "minimumProjectedEdgeTextPx": 11,
+              "minimumProjectedNodeText": "lab UI",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "learner"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": false,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1000,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "width-first",
+              "diagramType": "sequence",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [
+                {
+                  "role": "sequence-segment",
+                  "owner": "0",
+                  "label": "Install",
+                  "collisions": [
+                    {
+                      "line": 1,
+                      "coordinateUnit": "svg",
+                      "rect": {
+                        "left": 62,
+                        "top": 114.82,
+                        "right": 99.8,
+                        "bottom": 126.5
+                      },
+                      "kind": "overlap",
+                      "competitor": "node:learner",
+                      "box": {
+                        "left": 62,
+                        "top": 72,
+                        "right": 237,
+                        "bottom": 132
+                      },
+                      "overlapWidth": 37.8,
+                      "overlapHeight": 11.69
+                    }
+                  ]
+                }
+              ],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1132,
+              "diagramWidth": 1102,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 86,
+                "diagramChromePx": 84,
+                "svgPx": 591,
+                "cardsPx": 174,
+                "viewBoxHeight": 493
+              },
+              "viewBoxWidth": 920,
+              "minimumProjectedNodeTextPx": 10,
+              "minimumProjectedNonEdgeTextPx": 10,
+              "minimumProjectedEdgeTextPx": 11,
+              "minimumProjectedNodeText": "lab UI",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "learner"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": false,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1080,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "width-first",
+              "diagramType": "sequence",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [
+                {
+                  "role": "sequence-segment",
+                  "owner": "0",
+                  "label": "Install",
+                  "collisions": [
+                    {
+                      "line": 1,
+                      "coordinateUnit": "svg",
+                      "rect": {
+                        "left": 62,
+                        "top": 115,
+                        "right": 99.79,
+                        "bottom": 126.46
+                      },
+                      "kind": "overlap",
+                      "competitor": "node:learner",
+                      "box": {
+                        "left": 62,
+                        "top": 72,
+                        "right": 237,
+                        "bottom": 132
+                      },
+                      "overlapWidth": 37.79,
+                      "overlapHeight": 11.46
+                    }
+                  ]
+                }
+              ],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1154,
+              "diagramWidth": 1124,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 86,
+                "diagramChromePx": 84,
+                "svgPx": 602,
+                "cardsPx": 174,
+                "viewBoxHeight": 493
+              },
+              "viewBoxWidth": 920,
+              "minimumProjectedNodeTextPx": 10,
+              "minimumProjectedNonEdgeTextPx": 10,
+              "minimumProjectedEdgeTextPx": 11,
+              "minimumProjectedNodeText": "lab UI",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "learner"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": false,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "width-first",
+              "diagramType": "sequence",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [
+                {
+                  "role": "sequence-segment",
+                  "owner": "0",
+                  "label": "Install",
+                  "collisions": [
+                    {
+                      "line": 1,
+                      "coordinateUnit": "svg",
+                      "rect": {
+                        "left": 62,
+                        "top": 114.52,
+                        "right": 99.78,
+                        "bottom": 126.92
+                      },
+                      "kind": "overlap",
+                      "competitor": "node:learner",
+                      "box": {
+                        "left": 62,
+                        "top": 72,
+                        "right": 237,
+                        "bottom": 132
+                      },
+                      "overlapWidth": 37.78,
+                      "overlapHeight": 12.39
+                    }
+                  ]
+                }
+              ],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1312,
+              "diagramWidth": 1262,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 94,
+                "diagramChromePx": 94,
+                "svgPx": 676,
+                "cardsPx": 173,
+                "viewBoxHeight": 493
+              },
+              "viewBoxWidth": 920,
+              "minimumProjectedNodeTextPx": 10,
+              "minimumProjectedNonEdgeTextPx": 10,
+              "minimumProjectedEdgeTextPx": 11,
+              "minimumProjectedNodeText": "lab UI",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "learner"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": false,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "directory": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/01-typosquatting/sequence/review-3.5.0",
+          "receipt": "sc01-typosquatting-sequence.browser-check.json",
+          "files": []
+        }
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "diagnostics": [
+    {
+      "code": "viewer/primary-label-collision",
+      "severity": "error",
+      "message": "Label \"Install\" spills outside its bounds or overlaps other rendered content.",
+      "subject": {
+        "artifact": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/01-typosquatting/sequence/sc01-typosquatting-sequence.html",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "theme": "light"
+        },
+        "diagramType": "sequence"
+      },
+      "evidence": {
+        "label": "Install",
+        "role": "sequence-segment",
+        "owner": "0",
+        "qualityProfile": "showcase",
+        "collisions": [
+          {
+            "line": 1,
+            "coordinateUnit": "svg",
+            "rect": {
+              "left": 62,
+              "top": 114.43,
+              "right": 99.81,
+              "bottom": 126.61
+            },
+            "kind": "overlap",
+            "competitor": "node:learner",
+            "box": {
+              "left": 62,
+              "top": 72,
+              "right": 237,
+              "bottom": 132
+            },
+            "overlapWidth": 37.81,
+            "overlapHeight": 12.19
+          }
+        ]
+      },
+      "supportedFixes": [
+        "shorten the segment caption or adjust its range so the title clears the participant cards, deliver the updated source, and rerun browser-check"
+      ]
+    },
+    {
+      "code": "viewer/primary-label-collision",
+      "severity": "error",
+      "message": "Label \"Install\" spills outside its bounds or overlaps other rendered content.",
+      "subject": {
+        "artifact": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/01-typosquatting/sequence/sc01-typosquatting-sequence.html",
+        "viewport": {
+          "width": 1600,
+          "height": 1000,
+          "theme": "light"
+        },
+        "diagramType": "sequence"
+      },
+      "evidence": {
+        "label": "Install",
+        "role": "sequence-segment",
+        "owner": "0",
+        "qualityProfile": "showcase",
+        "collisions": [
+          {
+            "line": 1,
+            "coordinateUnit": "svg",
+            "rect": {
+              "left": 62,
+              "top": 114.82,
+              "right": 99.8,
+              "bottom": 126.5
+            },
+            "kind": "overlap",
+            "competitor": "node:learner",
+            "box": {
+              "left": 62,
+              "top": 72,
+              "right": 237,
+              "bottom": 132
+            },
+            "overlapWidth": 37.8,
+            "overlapHeight": 11.69
+          }
+        ]
+      },
+      "supportedFixes": [
+        "shorten the segment caption or adjust its range so the title clears the participant cards, deliver the updated source, and rerun browser-check"
+      ]
+    },
+    {
+      "code": "viewer/primary-label-collision",
+      "severity": "error",
+      "message": "Label \"Install\" spills outside its bounds or overlaps other rendered content.",
+      "subject": {
+        "artifact": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/01-typosquatting/sequence/sc01-typosquatting-sequence.html",
+        "viewport": {
+          "width": 1920,
+          "height": 1080,
+          "theme": "light"
+        },
+        "diagramType": "sequence"
+      },
+      "evidence": {
+        "label": "Install",
+        "role": "sequence-segment",
+        "owner": "0",
+        "qualityProfile": "showcase",
+        "collisions": [
+          {
+            "line": 1,
+            "coordinateUnit": "svg",
+            "rect": {
+              "left": 62,
+              "top": 115,
+              "right": 99.79,
+              "bottom": 126.46
+            },
+            "kind": "overlap",
+            "competitor": "node:learner",
+            "box": {
+              "left": 62,
+              "top": 72,
+              "right": 237,
+              "bottom": 132
+            },
+            "overlapWidth": 37.79,
+            "overlapHeight": 11.46
+          }
+        ]
+      },
+      "supportedFixes": [
+        "shorten the segment caption or adjust its range so the title clears the participant cards, deliver the updated source, and rerun browser-check"
+      ]
+    },
+    {
+      "code": "viewer/primary-label-collision",
+      "severity": "error",
+      "message": "Label \"Install\" spills outside its bounds or overlaps other rendered content.",
+      "subject": {
+        "artifact": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/01-typosquatting/sequence/sc01-typosquatting-sequence.html",
+        "viewport": {
+          "width": 2048,
+          "height": 1320,
+          "theme": "light"
+        },
+        "diagramType": "sequence"
+      },
+      "evidence": {
+        "label": "Install",
+        "role": "sequence-segment",
+        "owner": "0",
+        "qualityProfile": "showcase",
+        "collisions": [
+          {
+            "line": 1,
+            "coordinateUnit": "svg",
+            "rect": {
+              "left": 62,
+              "top": 114.52,
+              "right": 99.78,
+              "bottom": 126.92
+            },
+            "kind": "overlap",
+            "competitor": "node:learner",
+            "box": {
+              "left": 62,
+              "top": 72,
+              "right": 237,
+              "bottom": 132
+            },
+            "overlapWidth": 37.78,
+            "overlapHeight": 12.39
+          }
+        ]
+      },
+      "supportedFixes": [
+        "shorten the segment caption or adjust its range so the title clears the participant cards, deliver the updated source, and rerun browser-check"
+      ]
+    },
+    {
+      "code": "viewer/primary-label-collision",
+      "severity": "error",
+      "message": "Label \"Install\" spills outside its bounds or overlaps other rendered content.",
+      "subject": {
+        "artifact": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/01-typosquatting/sequence/sc01-typosquatting-sequence.html",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "theme": "dark"
+        },
+        "diagramType": "sequence"
+      },
+      "evidence": {
+        "label": "Install",
+        "role": "sequence-segment",
+        "owner": "0",
+        "qualityProfile": "showcase",
+        "collisions": [
+          {
+            "line": 1,
+            "coordinateUnit": "svg",
+            "rect": {
+              "left": 62,
+              "top": 114.43,
+              "right": 99.81,
+              "bottom": 126.61
+            },
+            "kind": "overlap",
+            "competitor": "node:learner",
+            "box": {
+              "left": 62,
+              "top": 72,
+              "right": 237,
+              "bottom": 132
+            },
+            "overlapWidth": 37.81,
+            "overlapHeight": 12.19
+          }
+        ]
+      },
+      "supportedFixes": [
+        "shorten the segment caption or adjust its range so the title clears the participant cards, deliver the updated source, and rerun browser-check"
+      ]
+    },
+    {
+      "code": "viewer/primary-label-collision",
+      "severity": "error",
+      "message": "Label \"Install\" spills outside its bounds or overlaps other rendered content.",
+      "subject": {
+        "artifact": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/01-typosquatting/sequence/sc01-typosquatting-sequence.html",
+        "viewport": {
+          "width": 2048,
+          "height": 1320,
+          "theme": "dark"
+        },
+        "diagramType": "sequence"
+      },
+      "evidence": {
+        "label": "Install",
+        "role": "sequence-segment",
+        "owner": "0",
+        "qualityProfile": "showcase",
+        "collisions": [
+          {
+            "line": 1,
+            "coordinateUnit": "svg",
+            "rect": {
+              "left": 62,
+              "top": 114.52,
+              "right": 99.78,
+              "bottom": 126.92
+            },
+            "kind": "overlap",
+            "competitor": "node:learner",
+            "box": {
+              "left": 62,
+              "top": 72,
+              "right": 237,
+              "bottom": 132
+            },
+            "overlapWidth": 37.78,
+            "overlapHeight": 12.39
+          }
+        ]
+      },
+      "supportedFixes": [
+        "shorten the segment caption or adjust its range so the title clears the participant cards, deliver the updated source, and rerun browser-check"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/01-typosquatting/sequence/review-3.5.0/sc01-typosquatting-sequence.finalize.json",
+    "summaryReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/01-typosquatting/sequence/review-3.5.0/sc01-typosquatting-sequence.finalize-summary.json",
+    "browserCheckReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/01-typosquatting/sequence/review-3.5.0/sc01-typosquatting-sequence.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "browser-check",
+  "finishedAt": "2026-12-30T15:18:53.532Z",
+  "durationMs": 2272,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.5.0",
+    "availableVersion": "3.5.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-30T15:18:00.019Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

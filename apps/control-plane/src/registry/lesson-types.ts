@@ -2,6 +2,29 @@
 
 export type LessonAudience = 'attack' | 'detect' | 'both';
 
+/** Presentation modes over one run definition - same lab, three ways to run it. */
+export const LESSON_MODES = ['guided', 'blind', 'team'] as const;
+export type LessonMode = (typeof LESSON_MODES)[number];
+
+/** Mode metadata. The runtime never changes; only what the learner sees does. */
+export interface LessonModes {
+  /**
+   * Blind assessment: no attack labels, randomized evidence, decoys, limited
+   * hints. Target 45-60 minutes vs 20-30 guided.
+   */
+  blind?: {
+    /** Decoy artifact names mixed into evidence so signal must be separated from noise. */
+    decoys?: string[];
+    /** Maximum hints the learner may open. Default 1. */
+    hintLimit?: number;
+  };
+  /** Team crisis: shared clock, role decisions, containment, debrief. ~90 min. */
+  team?: {
+    /** Shared clock length in minutes. Default 90. */
+    clockMinutes?: number;
+  };
+}
+
 export type LessonVerify =
   | { type: 'exit-zero' }
   | { type: 'service-listening' }
@@ -148,6 +171,8 @@ export interface LessonDefinition {
   prTriage?: LessonPrTriage;
   /** Opt-in Tarball-vs-Git diff workbench backed by in-repo fixture files. */
   diffWorkbench?: LessonDiffWorkbench;
+  /** Optional presentation modes (guided default; blind assessment; team crisis). */
+  modes?: LessonModes;
 }
 
 /**

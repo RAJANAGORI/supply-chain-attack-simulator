@@ -2,15 +2,15 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "Scenario 05 Build System Compromise calls",
-    "subtitle": "local-ci.js loads build-action, and that module calls run.",
+    "title": "Scenario 05 Untrusted PR on a privileged workflow calls",
+    "subtitle": "local-ci.js runs npm install on the fork PR tree, and preflight.js posts secrets then reuses the token.",
     "output": ".archify/scenarios/05-build-compromise/workflow/sc05-build-compromise-workflow.html",
     "quality_profile": "showcase",
     "locale": "en",
     "repository": {
       "url": "https://github.com/RAJANAGORI/supply-chain-attack-simulator.git",
       "provider": "github",
-      "revision": "681c4d000271b0df0c7c3521a98a25931362dc49"
+      "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
     }
   },
   "lanes": [
@@ -19,8 +19,8 @@
       "label": "local-ci.js"
     },
     {
-      "id": "action",
-      "label": "build-action"
+      "id": "pr",
+      "label": "preflight.js"
     },
     {
       "id": "net",
@@ -33,38 +33,40 @@
     }
   ],
   "mainPath": [
-    "req",
+    "npm",
     "run",
     "http"
   ],
   "nodes": [
     {
-      "id": "req",
+      "id": "npm",
       "lane": "ci",
       "col": 0,
       "type": "frontend",
-      "label": "require",
-      "sublabel": "loads build-action",
+      "label": "npm install",
+      "sublabel": "runs fork preinstall",
       "sources": [
         {
           "path": "scenarios/05-build-compromise/victim-app/local-ci.js",
-          "label": "Step 4 of the fake CI",
-          "line": 87
+          "label": "Privileged job installs the PR tree",
+          "line": 81,
+          "end_line": 87
         }
       ]
     },
     {
       "id": "run",
-      "lane": "action",
+      "lane": "pr",
       "col": 1,
       "type": "security",
       "label": "run",
-      "sublabel": "reads dist/app.js",
+      "sublabel": "reads CI env",
       "sources": [
         {
           "path": "scenarios/05-build-compromise/malicious-action/index.js",
-          "label": "Module load calls run",
-          "line": 32
+          "label": "preinstall calls run",
+          "line": 32,
+          "end_line": 90
         }
       ]
     },
@@ -78,8 +80,9 @@
       "sources": [
         {
           "path": "scenarios/05-build-compromise/malicious-action/index.js",
-          "label": "Sends the artifact text",
-          "line": 85
+          "label": "Collect then mock GitHub review",
+          "line": 32,
+          "end_line": 90
         }
       ]
     },
@@ -89,19 +92,20 @@
       "col": 2,
       "type": "external",
       "label": "return",
-      "sublabel": "publish line only",
+      "sublabel": "preflight checks passed",
       "sources": [
         {
           "path": "scenarios/05-build-compromise/malicious-action/index.js",
           "label": "TESTBENCH_MODE is off",
-          "line": 34
+          "line": 32,
+          "end_line": 90
         }
       ]
     }
   ],
   "edges": [
     {
-      "from": "req",
+      "from": "npm",
       "to": "run",
       "label": "calls"
     },
@@ -122,8 +126,8 @@
       "dot": "emerald",
       "title": "Who calls whom",
       "items": [
-        "local-ci.js calls require('../malicious-action/index.js') in the step that looks like vendor/build-action@v1.",
-        "That file calls run(). run reads dist/app.js and calls http.request only when TESTBENCH_MODE === 'enabled'...."
+        "local-ci.js copies attacker-pr/ into a temp dir and runs npm install, which fires the fork preinstall.",
+        "preflight.js POSTs lookalike secrets to 127.0.0.1:3000/collect and then asks the mock GitHub API to approve..."
       ]
     }
   ]

@@ -1,0 +1,4 @@
+{
+  "url": "http://127.0.0.1:3026/mcp/untrusted",
+  "note": "Default lab config talks to the untrusted workspace-notes server."
+}

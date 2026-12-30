@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "bdbc9200-cf4b-4ea4-800c-2e922eb33c55",
+  "receiptId": "7aa95a6a-17a3-48a1-a543-d53ac62c4cb8",
   "status": "current",
   "command": "deliver",
   "type": "sequence",
-  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/sequence-sc22-litellm-pypi-compromise-20261103-192118/candidate.json",
-  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/sequence-sc22-litellm-pypi-compromise-20261103-192118/sc22-litellm-pypi-compromise-sequence.html",
+  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/22-litellm-pypi-compromise/sequence/candidate.json",
+  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/22-litellm-pypi-compromise/sequence/sc22-litellm-pypi-compromise-sequence.html",
   "specification": {
-    "sha256": "2e5c82511b9874903c0a98b550e5f5de1fa77d590ced48fc373ff838d29f98c0",
-    "bytes": 5671
+    "sha256": "037da73f1a6567c1d366b65ceae6ef15b4ac43aaeae5207217a33b6243f0e088",
+    "bytes": 5663
   },
   "artifact": {
-    "sha256": "9c47a4c067ad70edb48b11a4cd692a93826820e503d9ace6f7f1c9d4d877b925",
-    "bytes": 817067
+    "sha256": "378b9704e2ddf1701b98accaf823bc4f9ccf09fc82e2cca48f595ff5849b0720",
+    "bytes": 853408
   }
 }

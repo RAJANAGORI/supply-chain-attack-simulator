@@ -32,7 +32,9 @@ This guide walks you through setting up the Supply Chain Attack Testbench on you
 - Linux (Ubuntu 20.04+, Debian 11+, Fedora 35+)
 - Windows 10/11 with WSL2
 
-**Documentation paths:** The canonical markdown guides live in **`documentation/`** (organized under **`getting-started/`**, **`platform/`**, **`reference/`**, **`learning-path/`**, **`modules/`**, and **`scenario-guides/`**). The **`docs/`** directory is the GitHub Pages root (landing page + static assets) with **symbolic links** mirroring this tree - not separate copies. On Windows, enable symlink support if links do not resolve (see **`docs/README.md`**).
+The tested-support contract (platforms, pinned runtimes, lab coverage) lives in [SUPPORT_MATRIX.md](./SUPPORT_MATRIX.md). After installing, `./scas doctor` verifies your machine against it.
+
+**Documentation paths:** The canonical markdown guides live in `documentation/` (organized under `getting-started/`, `platform/`, `reference/`, `learning-path/`, `modules/`, and `scenario-guides/`). The `docs/` directory is the GitHub Pages root (landing page + static assets) with symbolic links mirroring this tree - not separate copies. On Windows, enable symlink support if links do not resolve (see `docs/README.md`).
 
 ### Hardware Requirements
 
@@ -183,7 +185,7 @@ If you see captured data, the installation is successful!
 
 ### Issue: "TESTBENCH_MODE not enabled"
 
-**Solution**:
+Solution:
 
 ```bash
 export TESTBENCH_MODE=enabled
@@ -197,7 +199,7 @@ source .testbench.env
 
 ### Issue: "Port already in use"
 
-**Solution**:
+Solution:
 
 Use the built-in script with the testbench allow-list:
 
@@ -214,7 +216,7 @@ For a full cleanup:
 
 ### Issue: "npm install fails"
 
-**Solution**:
+Solution:
 
 ```bash
 # Clear npm cache
@@ -229,7 +231,7 @@ npm install
 
 ### Issue: "Permission denied" on scripts
 
-**Solution**:
+Solution:
 
 ```bash
 # Make scripts executable
@@ -254,7 +256,7 @@ This will:
 
 ### Issue: "Mock server not receiving data"
 
-**Solution**:
+Solution:
 
 1. Verify mock server is running: `curl http://localhost:3000/captured-data`
 2. Check TESTBENCH_MODE is enabled: `echo $TESTBENCH_MODE`
@@ -263,7 +265,7 @@ This will:
 
 ### Issue: "Cannot find module"
 
-**Solution**:
+Solution:
 
 ```bash
 # Install dependencies in each scenario

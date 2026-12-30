@@ -12,7 +12,7 @@ Guide: [Zero-to-Hero Scenario 09](https://simulator.rajanagori.in/guide.html?p=s
 | Lab topology | [`architecture/sc09-package-signing-bypass-architecture.html`](architecture/sc09-package-signing-bypass-architecture.html) | Control Center, Ed25519 keypair, sign-package.js, legitimate + compromised secure-utils, verify-signature.js, victim app, mock C2, capture file |
 | Attack sequence | [`sequence/sc09-package-signing-bypass-sequence.html`](sequence/sc09-package-signing-bypass-sequence.html) | Verify signature (VALID) → install compromised → postinstall exfil → app runs |
 
-Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were finalized with Archify **3.2.0** (showcase validate, deliver, check, browser-check). Automated checks passed; not visually reviewed.
+Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were finalized with Archify **3.5.0** (showcase validate, deliver, check, browser-check). Automated checks passed; not visually reviewed.
 
 Candidates live next to each HTML as `candidate.json` if you need to re-render.
 

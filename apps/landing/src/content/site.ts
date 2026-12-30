@@ -87,7 +87,7 @@ export const site = {
     eyebrow: 'Built for workshops',
     headline: 'A full test bench, not a slide deck.',
     items: [
-      { value: 25, label: 'Attack labs', suffix: '' },
+      { value: 30, label: 'Attack labs', suffix: '' },
       { value: 3, label: 'Optional tracks', suffix: '' },
       { value: 1, label: 'Safety gate', suffix: '' },
     ],

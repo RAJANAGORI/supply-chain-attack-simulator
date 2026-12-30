@@ -16,14 +16,14 @@ cat >"${LEGIT}/manifest.json" <<'EOF'
 {
   "version": "1.0.0",
   "buildSystem": "github-actions",
-  "note": "Baseline artifact - compare after compromised action exfil"
+  "note": "Baseline artifact - compare after privileged PR exfil"
 }
 EOF
 
 scas_floci_s3_put "$BUCKET" "releases/legitimate/manifest.json" "${LEGIT}/manifest.json"
 
 scas_floci_iam_create_role "scas-sc05-codebuild-role"
-scas_floci_logs_put "/scas/sc05/build" "compromised-run" "GitHub Actions workflow injection simulated"
+scas_floci_logs_put "/scas/sc05/build" "compromised-run" "pull_request_target fork PR simulated"
 scas_floci_seed_lookalike_secrets 05
 
 echo "Floci seeded for scenario 05"

@@ -1,0 +1,9 @@
+node_modules/
+scenarios/**/node_modules/
+scenarios/**/.venv/
+scenarios/**/work/
+docs/
+venv/
+.next/
+apps/dashboard/.next/
+

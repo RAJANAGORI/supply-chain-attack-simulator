@@ -93,7 +93,7 @@
       "id": "start-install",
       "from": "learner",
       "to": "victim",
-      "y": 160,
+      "y": 176,
       "label": "npm install ../malicious-packages/request-lib",
       "variant": "emphasis"
     },
@@ -141,7 +141,7 @@
   "activations": [
     {
       "participant": "victim",
-      "from": 160,
+      "from": 176,
       "to": 395,
       "type": "backend"
     },

@@ -12,7 +12,7 @@ Guide: [Zero-to-Hero Scenario 16](https://simulator.rajanagori.in/guide.html?p=s
 | Lab topology | [`architecture/sc16-package-cache-poisoning-architecture.html`](architecture/sc16-package-cache-poisoning-architecture.html) | Control Center, victim workspace, poisoned cache, malware, mock C2, capture file |
 | Attack sequence | [`sequence/sc16-package-cache-poisoning-sequence.html`](sequence/sc16-package-cache-poisoning-sequence.html) | Install1 → poison cache → install2 → reuse poisoned cache → beacon x2 |
 
-Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were re-finalized with Archify **3.2.0** (showcase validate, deliver, check, browser-check). Perceptual screenshot review was not requested. 3.2.0 receipts live under each folder's `review-3.2.0/`.
+Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were re-finalized with Archify **3.5.0** (showcase validate, deliver, check, browser-check). Perceptual screenshot review was not requested. 3.5.0 receipts live under each folder's `review-3.5.0/`.
 
 Candidates live next to each HTML as `candidate.json` if you need to re-render.
 

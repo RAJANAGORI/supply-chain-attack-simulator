@@ -22,4 +22,3 @@ After `./infrastructure/floci/push-compromised.sh`, optionally run:
 ```
 
 This requests an **ECS RunTask** on cluster `scas-sc14` using task definition `scas-sc14-compromised`.
-

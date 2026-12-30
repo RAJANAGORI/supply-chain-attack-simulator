@@ -12,7 +12,7 @@ Guide: [Zero-to-Hero Scenario 17](https://simulator.rajanagori.in/guide.html?p=s
 | Lab topology | [`architecture/sc17-multi-stage-attack-chain-architecture.html`](architecture/sc17-multi-stage-attack-chain-architecture.html) | Control Center, victim workspace, stage1 and stage2 packages, handoff file, mock C2, capture file, optional Floci |
 | Attack sequence | [`sequence/sc17-multi-stage-attack-chain-sequence.html`](sequence/sc17-multi-stage-attack-chain-sequence.html) | Install → stage1 steal + write → stage2 read + exfil → complete |
 
-Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were re-finalized with Archify **3.2.0** (showcase validate, deliver, check, browser-check). Perceptual screenshot review was not requested. 3.2.0 receipts live under each folder's `review-3.2.0/`.
+Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were re-finalized with Archify **3.5.0** (showcase validate, deliver, check, browser-check). Perceptual screenshot review was not requested. 3.5.0 receipts live under each folder's `review-3.5.0/`.
 
 Candidates live next to each HTML as `candidate.json` if you need to re-render.
 

@@ -51,8 +51,6 @@ rule Pnpm_Hook_IOC {
 - Import-time network beacon from a package whose name does not appear in `package.json`.
 - Detector evidence from `plugin-attack-detector.js` showing hook file and injected dependency.
 
-
-
 ## Floci (optional cloud track)
 
 - Unexpected `PutObject` under `s3://scas-sc18-artifacts/exfil/` when `SCAS_FLOCI_ENABLED=1`.

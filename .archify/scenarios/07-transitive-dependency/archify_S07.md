@@ -12,7 +12,7 @@ Guide: [Zero-to-Hero Scenario 07](https://simulator.rajanagori.in/guide.html?p=s
 | Lab topology | [`architecture/sc07-transitive-dependency-architecture.html`](architecture/sc07-transitive-dependency-architecture.html) | Control Center, victim app, web-utils, compromised data-processor, mock C2, capture file |
 | Attack sequence | [`sequence/sc07-transitive-dependency-sequence.html`](sequence/sc07-transitive-dependency-sequence.html) | Install → npm pulls transitive → postinstall exfil → app runs |
 
-Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were finalized with Archify **3.2.0** (showcase validate, deliver, check, browser-check). Automated checks passed; not visually reviewed.
+Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were finalized with Archify **3.5.0** (showcase validate, deliver, check, browser-check). Automated checks passed; not visually reviewed.
 
 Candidates live next to each HTML as `candidate.json` if you need to re-render.
 

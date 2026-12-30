@@ -1,12 +1,5 @@
 # Scenario 25: Compromised Reusable GitHub Action
 
-
-
-
-
-
-
-
 ## Table of Contents
 
 <div class="doc-toc">
@@ -26,6 +19,7 @@
 </div>
 
 ---
+
 ## Learning Objectives
 
 By completing this scenario, you will learn:
@@ -231,7 +225,7 @@ aws iam create-access-key --user-name ci-user
 - [GitHub Actions: Using commit SHAs for third-party actions](https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions#using-third-party-actions)
 - [step-security/harden-runner](https://github.com/step-security/harden-runner)
 - [Scenario 23: Trivy Supply Chain Attack](../23-trivy-supply-chain-attack/README.md)
-- [Scenario 05: GitHub Actions workflow injection](../05-build-compromise/README.md) (same `run-act.sh` helper)
+- [Scenario 05: Untrusted PR on a privileged workflow](../05-build-compromise/README.md) (same `run-act.sh` helper, different trust failure)
 
 ## Cleanup
 

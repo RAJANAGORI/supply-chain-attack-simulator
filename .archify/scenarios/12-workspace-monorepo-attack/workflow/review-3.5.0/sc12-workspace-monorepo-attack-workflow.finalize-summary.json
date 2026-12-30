@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/12-workspace-monorepo-attack/workflow/candidate.json",
+    "sha256": "b4aa83b6f1cdb92f5246072ad7082105ff9150ee41d3c9a03765cb78c37471c8",
+    "bytes": 2979
+  },
+  "artifact": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/12-workspace-monorepo-attack/workflow/sc12-workspace-monorepo-attack-workflow.html",
+    "sha256": "43ade818ddbd4bffc8eae07f615c0474200acc582f011aacf63cf55bc7353b5b",
+    "bytes": 863287
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/12-workspace-monorepo-attack/workflow/review-3.5.0/sc12-workspace-monorepo-attack-workflow.finalize.json",
+    "summaryReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/12-workspace-monorepo-attack/workflow/review-3.5.0/sc12-workspace-monorepo-attack-workflow.finalize-summary.json",
+    "browserCheckReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/12-workspace-monorepo-attack/workflow/review-3.5.0/sc12-workspace-monorepo-attack-workflow.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "681c4d000271b0df0c7c3521a98a25931362dc49",
+    "count": 4
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.5.0",
+    "availableVersion": "3.5.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-30T15:18:00.019Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2293,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

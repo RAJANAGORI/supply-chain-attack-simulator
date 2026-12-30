@@ -1,0 +1,1470 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-12-30T15:26:06.200Z",
+  "specification": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/17-multi-stage-attack-chain/architecture/candidate.json",
+    "sha256": "e5e0b4aaa4c06aeb15059fe3eb51915d9949fedc14adee0efb99a5c0210cc12a",
+    "bytes": 9085
+  },
+  "artifact": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/17-multi-stage-attack-chain/architecture/sc17-multi-stage-attack-chain-architecture.html",
+    "sha256": "96478462c03559a53d5513ac6af7352b3964df1c1099065b5181be93e6a5c936",
+    "bytes": 877823
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "/Users/rajanagori/.nvm/versions/node/v22.15.0/bin/node",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/17-multi-stage-attack-chain/architecture/candidate.json",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/17-multi-stage-attack-chain/architecture/sc17-multi-stage-attack-chain-architecture.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "e5e0b4aaa4c06aeb15059fe3eb51915d9949fedc14adee0efb99a5c0210cc12a",
+          "bytes": 9085
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 465,
+      "command": [
+        "/Users/rajanagori/.nvm/versions/node/v22.15.0/bin/node",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/17-multi-stage-attack-chain/architecture/candidate.json",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/17-multi-stage-attack-chain/architecture/sc17-multi-stage-attack-chain-architecture.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "10c39b6b-ac29-44cc-97ac-8ff424eb58cf",
+        "ok": true,
+        "command": "deliver",
+        "type": "architecture",
+        "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/17-multi-stage-attack-chain/architecture/candidate.json",
+        "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/17-multi-stage-attack-chain/architecture/sc17-multi-stage-attack-chain-architecture.html",
+        "specification": {
+          "sha256": "e5e0b4aaa4c06aeb15059fe3eb51915d9949fedc14adee0efb99a5c0210cc12a",
+          "bytes": 9085
+        },
+        "artifact": {
+          "sha256": "96478462c03559a53d5513ac6af7352b3964df1c1099065b5181be93e6a5c936",
+          "bytes": 877823
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "evidence": {
+          "verified": true,
+          "repository": "https://github.com/RAJANAGORI/supply-chain-attack-simulator",
+          "revision": "71a87109b510ca824ad5077975365ea4659c6597",
+          "references": 9
+        },
+        "diagnostics": [
+          {
+            "code": "architecture/outline-run",
+            "severity": "warning",
+            "subject": {
+              "diagramType": "architecture",
+              "collection": "connections",
+              "index": 1,
+              "id": "setup-builds-stages",
+              "from": "setup",
+              "to": "victim-app",
+              "path": "/connections/1"
+            },
+            "message": "The \"create stage1 + stage2 pkgs\" line runs 20 px from the top edge of \"127.0.0.1 lab only\" for 84 px.",
+            "evidence": {
+              "runs": [
+                {
+                  "frameLabel": "127.0.0.1 lab only",
+                  "frameKind": "region",
+                  "frameIndex": 0,
+                  "side": "top",
+                  "segmentIndex": 0,
+                  "distancePx": 20,
+                  "overlapLengthPx": 84
+                }
+              ],
+              "thresholdPx": 24,
+              "minimumOverlapPx": 12
+            },
+            "supportedFixes": [
+              "If the line is hard to follow, leave more space between the cards you can move."
+            ]
+          },
+          {
+            "code": "architecture/outline-run",
+            "severity": "warning",
+            "subject": {
+              "diagramType": "architecture",
+              "collection": "connections",
+              "index": 4,
+              "id": "stage1-writes-token",
+              "from": "stage1",
+              "to": "stolen-dir",
+              "path": "/connections/4"
+            },
+            "message": "The \"write stolen-<ts>.json\" line runs 8 px from the left edge of \"TESTBENCH_MODE=enabled\" for 171 px (closest of 2 runs).",
+            "evidence": {
+              "runs": [
+                {
+                  "frameLabel": "TESTBENCH_MODE=enabled",
+                  "frameKind": "security-group",
+                  "frameIndex": 1,
+                  "side": "left",
+                  "segmentIndex": 1,
+                  "distancePx": 8,
+                  "overlapLengthPx": 171
+                },
+                {
+                  "componentId": "stolen-dir",
+                  "side": "top",
+                  "segmentIndex": 2,
+                  "distancePx": 24,
+                  "overlapLengthPx": 66
+                }
+              ],
+              "thresholdPx": 24,
+              "minimumOverlapPx": 12
+            },
+            "supportedFixes": [
+              "If the line is hard to follow, leave more space between the cards you can move."
+            ]
+          },
+          {
+            "code": "architecture/outline-run",
+            "severity": "warning",
+            "subject": {
+              "diagramType": "architecture",
+              "collection": "connections",
+              "index": 10,
+              "id": "optional-floci",
+              "from": "stage1",
+              "to": "floci",
+              "path": "/connections/10"
+            },
+            "message": "The \"optional PutObject\" line runs 3 px from the top edge of \"stage2-compromised-lib\" for 70 px (closest of 2 runs).",
+            "evidence": {
+              "runs": [
+                {
+                  "componentId": "stage2",
+                  "side": "top",
+                  "segmentIndex": 1,
+                  "distancePx": 3,
+                  "overlapLengthPx": 70
+                },
+                {
+                  "frameLabel": "TESTBENCH_MODE=enabled",
+                  "frameKind": "security-group",
+                  "frameIndex": 1,
+                  "side": "right",
+                  "segmentIndex": 2,
+                  "distancePx": 8,
+                  "overlapLengthPx": 79
+                }
+              ],
+              "thresholdPx": 24,
+              "minimumOverlapPx": 12
+            },
+            "supportedFixes": [
+              "If the line is hard to follow, leave more space between the cards you can move."
+            ]
+          },
+          {
+            "code": "architecture/label-drift",
+            "severity": "warning",
+            "subject": {
+              "diagramType": "architecture",
+              "collection": "connections",
+              "index": 6,
+              "id": "victim-runs-stage2",
+              "from": "victim-app",
+              "to": "stage2",
+              "path": "/connections/6"
+            },
+            "message": "The \"require stage2-compromised-lib\" label is 49.3 px from its line (\"victim-app\" → \"stage2-compromised-lib\").",
+            "evidence": {
+              "label": "require stage2-compromised-lib",
+              "distancePx": 49.33558553417604,
+              "thresholdPx": 24
+            },
+            "supportedFixes": [
+              "If the label can move, adjust labelAt on connections[6]. Keep it clear of cards and other lines."
+            ]
+          }
+        ],
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      },
+      "stderr": "archify: The \"create stage1 + stage2 pkgs\" line runs 20 px from the top edge of \"127.0.0.1 lab only\" for 84 px.\narchify: The \"write stolen-<ts>.json\" line runs 8 px from the left edge of \"TESTBENCH_MODE=enabled\" for 171 px (closest of 2 runs).\narchify: The \"optional PutObject\" line runs 3 px from the top edge of \"stage2-compromised-lib\" for 70 px (closest of 2 runs).\narchify: The \"require stage2-compromised-lib\" label is 49.3 px from its line (\"victim-app\" → \"stage2-compromised-lib\")."
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 240,
+      "command": [
+        "/Users/rajanagori/.nvm/versions/node/v22.15.0/bin/node",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.agents/skills/archify/bin/archify.mjs",
+        "check",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/17-multi-stage-attack-chain/architecture/sc17-multi-stage-attack-chain-architecture.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/17-multi-stage-attack-chain/architecture/sc17-multi-stage-attack-chain-architecture.html",
+        "artifact": {
+          "sha256": "96478462c03559a53d5513ac6af7352b3964df1c1099065b5181be93e6a5c936",
+          "bytes": 877823
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 2,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 12.2,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 7.500000000000002,
+            "maxBends": 3,
+            "routesOverSuggestedBends": 2,
+            "maxStretch": 1,
+            "routesOverSuggestedStretch": 0,
+            "minSegmentPx": 10,
+            "minInteriorSegmentPx": 23,
+            "shortSegmentCount": 1,
+            "shortEndpointSegmentCount": 1,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [
+              {
+                "left": {
+                  "id": "stage1-writes-token",
+                  "from": "stage1",
+                  "to": "stolen-dir",
+                  "label": "write stolen-&lt;ts&gt;.json",
+                  "collectionIndex": 4,
+                  "artifactIndex": 5
+                },
+                "right": {
+                  "id": "victim-runs-stage2",
+                  "from": "victim-app",
+                  "to": "stage2",
+                  "label": "require stage2-compromised-lib",
+                  "collectionIndex": 6,
+                  "artifactIndex": 7
+                },
+                "point": [
+                  534,
+                  358
+                ]
+              },
+              {
+                "left": {
+                  "id": "stage2-beacon",
+                  "from": "stage2",
+                  "to": "mock-c2",
+                  "label": "POST stage2 exfil",
+                  "collectionIndex": 8,
+                  "artifactIndex": 9
+                },
+                "right": {
+                  "id": "optional-floci",
+                  "from": "stage1",
+                  "to": "floci",
+                  "label": "optional PutObject",
+                  "collectionIndex": 10,
+                  "artifactIndex": 11
+                },
+                "point": [
+                  766,
+                  336
+                ]
+              }
+            ],
+            "detours": [
+              {
+                "relationship": {
+                  "id": "stage1-writes-token",
+                  "from": "stage1",
+                  "to": "stolen-dir",
+                  "label": "write stolen-&lt;ts&gt;.json",
+                  "collectionIndex": 4,
+                  "artifactIndex": 5
+                },
+                "bends": 3,
+                "stretch": 1
+              },
+              {
+                "relationship": {
+                  "id": "optional-floci",
+                  "from": "stage1",
+                  "to": "floci",
+                  "label": "optional PutObject",
+                  "collectionIndex": 10,
+                  "artifactIndex": 11
+                },
+                "bends": 3,
+                "stretch": 1
+              }
+            ]
+          },
+          "leadingSpace": {
+            "measured": true,
+            "emptyTopPx": 140,
+            "emptyTopRatio": 0.225,
+            "occupiedTop": 140,
+            "viewBoxTop": 0,
+            "canvasHeight": 622,
+            "typicalNodeHeight": 70,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "recognized-declared-wide",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 1098.3333333333335,
+            "actualBudgetPx": 1098.3333333333335,
+            "actualReaderWidth": 1128.3333333333335,
+            "desiredReaderWidth": 1128.3333333333335,
+            "viewportCap": 1376,
+            "limit": "source-size",
+            "requestedTargetPx": 7.5,
+            "requestedTargetMet": true,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "boundary",
+              "id": null
+            },
+            "minimumSourceTextPx": 9,
+            "minimumProjectedTextPx": 7.500000000000002,
+            "semanticTextCount": 31
+          },
+          "issues": [
+            {
+              "severity": "info",
+              "code": "composition/label-arrowhead-mask",
+              "label": "npm install",
+              "labelRelationship": {
+                "id": "ui-install",
+                "from": "control-center",
+                "to": "victim-app",
+                "label": "npm install",
+                "collectionIndex": 2,
+                "artifactIndex": 3
+              },
+              "otherRelationship": {
+                "id": "ui-install",
+                "from": "control-center",
+                "to": "victim-app",
+                "label": "npm install",
+                "collectionIndex": 2,
+                "artifactIndex": 3
+              },
+              "labelRect": {
+                "x": 188.6,
+                "y": 323.1,
+                "width": 62.8,
+                "height": 14
+              },
+              "detail": "Label \"npm install\" covers an arrowhead of relationship id \"ui-install\" (\"control-center\" -> \"victim-app\")."
+            },
+            {
+              "severity": "info",
+              "code": "composition/label-route-ownership",
+              "label": "require stage2-compromised-lib",
+              "labelRelationship": {
+                "id": "victim-runs-stage2",
+                "from": "victim-app",
+                "to": "stage2",
+                "label": "require stage2-compromised-lib",
+                "collectionIndex": 6,
+                "artifactIndex": 7
+              },
+              "otherRelationship": {
+                "id": "ui-install",
+                "from": "control-center",
+                "to": "victim-app",
+                "label": "npm install",
+                "collectionIndex": 2,
+                "artifactIndex": 3
+              },
+              "ownClearance": 49.3,
+              "otherClearance": 38.9,
+              "labelRect": {
+                "x": 241,
+                "y": 382,
+                "width": 154,
+                "height": 14
+              },
+              "detail": "Label \"require stage2-compromised-lib\" is closer to relationship id \"ui-install\" (\"control-center\" -> \"victim-app\") than to its own route."
+            }
+          ]
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "10c39b6b-ac29-44cc-97ac-8ff424eb58cf"
+      }
+    },
+    "browser-check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 1993,
+      "command": [
+        "/Users/rajanagori/.nvm/versions/node/v22.15.0/bin/node",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.agents/skills/archify/bin/archify.mjs",
+        "browser-check",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/17-multi-stage-attack-chain/architecture/sc17-multi-stage-attack-chain-architecture.html",
+        "--json",
+        "--require-provenance",
+        "--out-dir",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/17-multi-stage-attack-chain/architecture/review-3.5.0-4"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "pass",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "10c39b6b-ac29-44cc-97ac-8ff424eb58cf",
+        "artifact": {
+          "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/17-multi-stage-attack-chain/architecture/sc17-multi-stage-attack-chain-architecture.html",
+          "sha256": "96478462c03559a53d5513ac6af7352b3964df1c1099065b5181be93e6a5c936",
+          "bytes": 877823
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "available",
+          "executable": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+        },
+        "diagnostics": [],
+        "containment": {
+          "status": "pass",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1376,
+              "diagramWidth": 1346,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 78,
+                "diagramChromePx": 78,
+                "svgPx": 635,
+                "cardsPx": 0,
+                "viewBoxHeight": 622
+              },
+              "viewBoxWidth": 1318,
+              "minimumProjectedNodeTextPx": 9,
+              "minimumProjectedNonEdgeTextPx": 9,
+              "minimumProjectedEdgeTextPx": 10,
+              "minimumProjectedNodeText": "127.0.0.1 lab only",
+              "minimumProjectedNodeTextDetail": "boundary",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "boundary",
+                "id": null
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1000,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1470,
+              "diagramWidth": 1444,
+              "pageComposition": {
+                "bodyPaddingPx": 20,
+                "headerPx": 56,
+                "diagramChromePx": 82,
+                "svgPx": 681,
+                "cardsPx": 100,
+                "viewBoxHeight": 622
+              },
+              "viewBoxWidth": 1318,
+              "minimumProjectedNodeTextPx": 9,
+              "minimumProjectedNonEdgeTextPx": 9,
+              "minimumProjectedEdgeTextPx": 10,
+              "minimumProjectedNodeText": "127.0.0.1 lab only",
+              "minimumProjectedNodeTextDetail": "boundary",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "boundary",
+                "id": null
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10.0625,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 56,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1080,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1640,
+              "diagramWidth": 1614,
+              "pageComposition": {
+                "bodyPaddingPx": 20,
+                "headerPx": 56,
+                "diagramChromePx": 82,
+                "svgPx": 762,
+                "cardsPx": 100,
+                "viewBoxHeight": 622
+              },
+              "viewBoxWidth": 1318,
+              "minimumProjectedNodeTextPx": 9,
+              "minimumProjectedNonEdgeTextPx": 9,
+              "minimumProjectedEdgeTextPx": 10,
+              "minimumProjectedNodeText": "127.0.0.1 lab only",
+              "minimumProjectedNodeTextDetail": "boundary",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "boundary",
+                "id": null
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 56,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1920,
+              "diagramWidth": 1870,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 94,
+                "diagramChromePx": 94,
+                "svgPx": 883,
+                "cardsPx": 0,
+                "viewBoxHeight": 622
+              },
+              "viewBoxWidth": 1318,
+              "minimumProjectedNodeTextPx": 9,
+              "minimumProjectedNonEdgeTextPx": 9,
+              "minimumProjectedEdgeTextPx": 10,
+              "minimumProjectedNodeText": "127.0.0.1 lab only",
+              "minimumProjectedNodeTextDetail": "boundary",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "boundary",
+                "id": null
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "themeStates": {
+          "status": "pass",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1440,
+              "height": 900,
+              "requestedTheme": "dark",
+              "resolvedTheme": "dark",
+              "ok": true
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "requestedTheme": "dark",
+              "resolvedTheme": "dark",
+              "ok": true
+            }
+          ]
+        },
+        "readability": {
+          "status": "pass",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1376,
+              "diagramWidth": 1346,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 78,
+                "diagramChromePx": 78,
+                "svgPx": 635,
+                "cardsPx": 0,
+                "viewBoxHeight": 622
+              },
+              "viewBoxWidth": 1318,
+              "minimumProjectedNodeTextPx": 9,
+              "minimumProjectedNonEdgeTextPx": 9,
+              "minimumProjectedEdgeTextPx": 10,
+              "minimumProjectedNodeText": "127.0.0.1 lab only",
+              "minimumProjectedNodeTextDetail": "boundary",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "boundary",
+                "id": null
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1000,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1470,
+              "diagramWidth": 1444,
+              "pageComposition": {
+                "bodyPaddingPx": 20,
+                "headerPx": 56,
+                "diagramChromePx": 82,
+                "svgPx": 681,
+                "cardsPx": 100,
+                "viewBoxHeight": 622
+              },
+              "viewBoxWidth": 1318,
+              "minimumProjectedNodeTextPx": 9,
+              "minimumProjectedNonEdgeTextPx": 9,
+              "minimumProjectedEdgeTextPx": 10,
+              "minimumProjectedNodeText": "127.0.0.1 lab only",
+              "minimumProjectedNodeTextDetail": "boundary",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "boundary",
+                "id": null
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10.0625,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 56,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1080,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1640,
+              "diagramWidth": 1614,
+              "pageComposition": {
+                "bodyPaddingPx": 20,
+                "headerPx": 56,
+                "diagramChromePx": 82,
+                "svgPx": 762,
+                "cardsPx": 100,
+                "viewBoxHeight": 622
+              },
+              "viewBoxWidth": 1318,
+              "minimumProjectedNodeTextPx": 9,
+              "minimumProjectedNonEdgeTextPx": 9,
+              "minimumProjectedEdgeTextPx": 10,
+              "minimumProjectedNodeText": "127.0.0.1 lab only",
+              "minimumProjectedNodeTextDetail": "boundary",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "boundary",
+                "id": null
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 56,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1920,
+              "diagramWidth": 1870,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 94,
+                "diagramChromePx": 94,
+                "svgPx": 883,
+                "cardsPx": 0,
+                "viewBoxHeight": 622
+              },
+              "viewBoxWidth": 1318,
+              "minimumProjectedNodeTextPx": 9,
+              "minimumProjectedNonEdgeTextPx": 9,
+              "minimumProjectedEdgeTextPx": 10,
+              "minimumProjectedNodeText": "127.0.0.1 lab only",
+              "minimumProjectedNodeTextDetail": "boundary",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "boundary",
+                "id": null
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "viewerChrome": {
+          "status": "pass",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1376,
+              "diagramWidth": 1346,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 78,
+                "diagramChromePx": 78,
+                "svgPx": 635,
+                "cardsPx": 0,
+                "viewBoxHeight": 622
+              },
+              "viewBoxWidth": 1318,
+              "minimumProjectedNodeTextPx": 9,
+              "minimumProjectedNonEdgeTextPx": 9,
+              "minimumProjectedEdgeTextPx": 10,
+              "minimumProjectedNodeText": "127.0.0.1 lab only",
+              "minimumProjectedNodeTextDetail": "boundary",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "boundary",
+                "id": null
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1000,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1470,
+              "diagramWidth": 1444,
+              "pageComposition": {
+                "bodyPaddingPx": 20,
+                "headerPx": 56,
+                "diagramChromePx": 82,
+                "svgPx": 681,
+                "cardsPx": 100,
+                "viewBoxHeight": 622
+              },
+              "viewBoxWidth": 1318,
+              "minimumProjectedNodeTextPx": 9,
+              "minimumProjectedNonEdgeTextPx": 9,
+              "minimumProjectedEdgeTextPx": 10,
+              "minimumProjectedNodeText": "127.0.0.1 lab only",
+              "minimumProjectedNodeTextDetail": "boundary",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "boundary",
+                "id": null
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10.0625,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 56,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1080,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1640,
+              "diagramWidth": 1614,
+              "pageComposition": {
+                "bodyPaddingPx": 20,
+                "headerPx": 56,
+                "diagramChromePx": 82,
+                "svgPx": 762,
+                "cardsPx": 100,
+                "viewBoxHeight": 622
+              },
+              "viewBoxWidth": 1318,
+              "minimumProjectedNodeTextPx": 9,
+              "minimumProjectedNonEdgeTextPx": 9,
+              "minimumProjectedEdgeTextPx": 10,
+              "minimumProjectedNodeText": "127.0.0.1 lab only",
+              "minimumProjectedNodeTextDetail": "boundary",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "boundary",
+                "id": null
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 56,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1920,
+              "diagramWidth": 1870,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 94,
+                "diagramChromePx": 94,
+                "svgPx": 883,
+                "cardsPx": 0,
+                "viewBoxHeight": 622
+              },
+              "viewBoxWidth": 1318,
+              "minimumProjectedNodeTextPx": 9,
+              "minimumProjectedNonEdgeTextPx": 9,
+              "minimumProjectedEdgeTextPx": 10,
+              "minimumProjectedNodeText": "127.0.0.1 lab only",
+              "minimumProjectedNodeTextDetail": "boundary",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "boundary",
+                "id": null
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "directory": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/17-multi-stage-attack-chain/architecture/review-3.5.0-4",
+          "receipt": "sc17-multi-stage-attack-chain-architecture.browser-check.json",
+          "files": []
+        }
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "diagnostics": [
+    {
+      "code": "architecture/outline-run",
+      "severity": "warning",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 1,
+        "id": "setup-builds-stages",
+        "from": "setup",
+        "to": "victim-app",
+        "path": "/connections/1"
+      },
+      "message": "The \"create stage1 + stage2 pkgs\" line runs 20 px from the top edge of \"127.0.0.1 lab only\" for 84 px.",
+      "evidence": {
+        "runs": [
+          {
+            "frameLabel": "127.0.0.1 lab only",
+            "frameKind": "region",
+            "frameIndex": 0,
+            "side": "top",
+            "segmentIndex": 0,
+            "distancePx": 20,
+            "overlapLengthPx": 84
+          }
+        ],
+        "thresholdPx": 24,
+        "minimumOverlapPx": 12
+      },
+      "supportedFixes": [
+        "If the line is hard to follow, leave more space between the cards you can move."
+      ]
+    },
+    {
+      "code": "architecture/outline-run",
+      "severity": "warning",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 4,
+        "id": "stage1-writes-token",
+        "from": "stage1",
+        "to": "stolen-dir",
+        "path": "/connections/4"
+      },
+      "message": "The \"write stolen-<ts>.json\" line runs 8 px from the left edge of \"TESTBENCH_MODE=enabled\" for 171 px (closest of 2 runs).",
+      "evidence": {
+        "runs": [
+          {
+            "frameLabel": "TESTBENCH_MODE=enabled",
+            "frameKind": "security-group",
+            "frameIndex": 1,
+            "side": "left",
+            "segmentIndex": 1,
+            "distancePx": 8,
+            "overlapLengthPx": 171
+          },
+          {
+            "componentId": "stolen-dir",
+            "side": "top",
+            "segmentIndex": 2,
+            "distancePx": 24,
+            "overlapLengthPx": 66
+          }
+        ],
+        "thresholdPx": 24,
+        "minimumOverlapPx": 12
+      },
+      "supportedFixes": [
+        "If the line is hard to follow, leave more space between the cards you can move."
+      ]
+    },
+    {
+      "code": "architecture/outline-run",
+      "severity": "warning",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 10,
+        "id": "optional-floci",
+        "from": "stage1",
+        "to": "floci",
+        "path": "/connections/10"
+      },
+      "message": "The \"optional PutObject\" line runs 3 px from the top edge of \"stage2-compromised-lib\" for 70 px (closest of 2 runs).",
+      "evidence": {
+        "runs": [
+          {
+            "componentId": "stage2",
+            "side": "top",
+            "segmentIndex": 1,
+            "distancePx": 3,
+            "overlapLengthPx": 70
+          },
+          {
+            "frameLabel": "TESTBENCH_MODE=enabled",
+            "frameKind": "security-group",
+            "frameIndex": 1,
+            "side": "right",
+            "segmentIndex": 2,
+            "distancePx": 8,
+            "overlapLengthPx": 79
+          }
+        ],
+        "thresholdPx": 24,
+        "minimumOverlapPx": 12
+      },
+      "supportedFixes": [
+        "If the line is hard to follow, leave more space between the cards you can move."
+      ]
+    },
+    {
+      "code": "architecture/label-drift",
+      "severity": "warning",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 6,
+        "id": "victim-runs-stage2",
+        "from": "victim-app",
+        "to": "stage2",
+        "path": "/connections/6"
+      },
+      "message": "The \"require stage2-compromised-lib\" label is 49.3 px from its line (\"victim-app\" → \"stage2-compromised-lib\").",
+      "evidence": {
+        "label": "require stage2-compromised-lib",
+        "distancePx": 49.33558553417604,
+        "thresholdPx": 24
+      },
+      "supportedFixes": [
+        "If the label can move, adjust labelAt on connections[6]. Keep it clear of cards and other lines."
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/17-multi-stage-attack-chain/architecture/review-3.5.0-4/sc17-multi-stage-attack-chain-architecture.finalize.json",
+    "summaryReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/17-multi-stage-attack-chain/architecture/review-3.5.0-4/sc17-multi-stage-attack-chain-architecture.finalize-summary.json",
+    "browserCheckReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/17-multi-stage-attack-chain/architecture/review-3.5.0-4/sc17-multi-stage-attack-chain-architecture.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "71a87109b510ca824ad5077975365ea4659c6597",
+    "count": 9
+  },
+  "codeAnalysisOffer": {
+    "action": "offer-code-analysis",
+    "reason": "Archify’s built-in Architecture Diagnosis adds component findings, a radial star map, and a rotatable 3D view of repository dependencies.",
+    "instruction": "Use the referenced pitch once per repository and wait for consent before starting.",
+    "dependencies": "installed",
+    "diagramButton": true,
+    "quality": "showcase",
+    "start": {
+      "argv": [
+        "/Users/rajanagori/.nvm/versions/node/v22.15.0/bin/node",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.agents/skills/archify/bin/archify.mjs",
+        "start",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator",
+        "--ir",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/17-multi-stage-attack-chain/architecture/candidate.json",
+        "--quality",
+        "showcase"
+      ]
+    },
+    "reference": "references/delivery-contract.md#architecture-diagnosis-offer"
+  },
+  "finishedAt": "2026-12-30T15:26:09.393Z",
+  "durationMs": 3193,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.5.0",
+    "availableVersion": "3.5.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-30T15:18:00.019Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

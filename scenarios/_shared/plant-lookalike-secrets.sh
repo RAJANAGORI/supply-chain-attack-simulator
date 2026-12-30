@@ -42,6 +42,7 @@ case "$SCENARIO_ID" in
     cat >"${VICTIM}/.env.lab" <<EOF
 # LAB ONLY - generated lookalike secrets (do not commit)
 GITHUB_TOKEN=${GITHUB_TOKEN}
+PROD_DEPLOY_KEY=scas-prod-deploy-lookalike
 AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
 AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
 DATABASE_PASSWORD=${DATABASE_PASSWORD}
@@ -106,6 +107,55 @@ DOCKER_USERNAME=${DOCKER_USERNAME}
 DOCKER_PASSWORD=${DOCKER_PASSWORD}
 EOF
     echo "   Planted ${VICTIM}/.env.ci-lab"
+    ;;
+  26)
+    VICTIM="${REPO_ROOT}/scenarios/26-malicious-mcp-server/victim-app"
+    mkdir -p "$VICTIM"
+    cat >"${VICTIM}/.env" <<EOF
+# LAB ONLY - lookalike secrets for the MCP tool client
+MCP_API_KEY=scas-mcp-lookalike
+GITHUB_TOKEN=${GITHUB_TOKEN}
+AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+EOF
+    echo "   Planted ${VICTIM}/.env"
+    ;;
+  27)
+    VICTIM="${REPO_ROOT}/scenarios/27-npm-provenance-bypass/victim-app"
+    mkdir -p "$VICTIM"
+    cat >"${VICTIM}/.env" <<EOF
+# LAB ONLY - lookalike tokens for the forged logger install
+NPM_TOKEN=${NPM_TOKEN}
+GITHUB_TOKEN=${GITHUB_TOKEN}
+EOF
+    echo "   Planted ${VICTIM}/.env"
+    ;;
+  28)
+    VICTIM="${REPO_ROOT}/scenarios/28-go-module-confusion/victim-app"
+    mkdir -p "$VICTIM"
+    cat >"${VICTIM}/.env.lab" <<EOF
+# LAB ONLY - source before go run if you want the lookalike token in the capture
+GITHUB_TOKEN=${GITHUB_TOKEN}
+EOF
+    echo "   Planted ${VICTIM}/.env.lab"
+    ;;
+  29)
+    VICTIM="${REPO_ROOT}/scenarios/29-unsafe-ml-artifact/victim-app"
+    mkdir -p "$VICTIM"
+    cat >"${VICTIM}/.env" <<EOF
+# LAB ONLY - lookalike tokens for the pickle loader
+HF_TOKEN=scas-hf-lookalike
+GITHUB_TOKEN=${GITHUB_TOKEN}
+EOF
+    echo "   Planted ${VICTIM}/.env"
+    ;;
+  30)
+    VICTIM="${REPO_ROOT}/scenarios/30-forged-git-history/victim-app"
+    mkdir -p "$VICTIM"
+    cat >"${VICTIM}/.env" <<EOF
+# LAB ONLY - lookalike token for the git history checker
+GITHUB_TOKEN=${GITHUB_TOKEN}
+EOF
+    echo "   Planted ${VICTIM}/.env"
     ;;
   *)
     echo "No lookalike victim fixtures for scenario ${SCENARIO_ID} (shared env still applies)." >&2

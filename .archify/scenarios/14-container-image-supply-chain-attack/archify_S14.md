@@ -12,7 +12,7 @@ Guide: [Zero-to-Hero Scenario 14](https://simulator.rajanagori.in/guide.html?p=s
 | Lab topology | [`architecture/sc14-container-image-supply-chain-attack-architecture.html`](architecture/sc14-container-image-supply-chain-attack-architecture.html) | Control Center, compromised container image, mock collector :3002, capture file, optional Floci |
 | Attack sequence | [`sequence/sc14-container-image-supply-chain-attack-sequence.html`](sequence/sc14-container-image-supply-chain-attack-sequence.html) | Run compromised image → malicious-start.js → beacon to :3002 |
 
-Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were re-finalized with Archify **3.2.0** (showcase validate, deliver, check, browser-check).
+Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were re-finalized with Archify **3.5.0** (showcase validate, deliver, check, browser-check).
 
 ---
 

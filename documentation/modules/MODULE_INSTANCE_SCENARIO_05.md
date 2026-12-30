@@ -1,31 +1,31 @@
-# Module Instance: Scenario 05 (Build Compromise)
+# Module Instance: Scenario 05 (Untrusted PR on a privileged workflow)
 
 Based on [MODULE_TEMPLATE.md](./MODULE_TEMPLATE.md).
 
-Use this module to shift attention from app code to the build pipeline, where trust is often assumed.
+Use this module to shift attention from app code to the CI trigger, where a fork PR can inherit secrets.
 
 ## 1) Module Card
 
-- **Module ID**: `05`
-- **Title**: `Build System Compromise`
-- **Level**: `Advanced`
-- **Estimated Time**: `90+ minutes`
-- **Primary Attack Surface**: `CI/CD pipeline and artifact trust`
-- **Prerequisites**: CI/CD basics, build script familiarity
+- Module ID: `05`
+- Title: `Untrusted PR on a privileged workflow`
+- Level: `Advanced`
+- Estimated Time: `90+ minutes`
+- Primary Attack Surface: `pull_request_target plus head checkout`
+- Prerequisites: GitHub Actions basics, lab 01
 
 ## 2) Learning Objectives
 
-- Explain how build pipeline trust can be abused for downstream compromise.
-- Reproduce a controlled build-stage tampering scenario.
-- Detect script/artifact anomalies across build phases.
-- Apply pipeline hardening and provenance controls.
+- Explain why `pull_request_target` is privileged for fork PRs.
+- Reproduce a localhost pwn-request simulation.
+- Detect head checkout, write tokens, and unprotected environments.
+- Split untrusted checks from privileged jobs.
 
 ## 3) Threat Model Snapshot
 
-- **Asset at risk**: build artifacts and deployment outputs
-- **Trust edge abused**: CI runner -> build artifact publication
-- **Attacker objective**: inject malicious code during automated builds
-- **Blast radius**: all deployments consuming compromised artifacts
+- Asset at risk: CI tokens and environment deploy secrets
+- Trust edge abused: fork PR code running under `pull_request_target`
+- Attacker objective: harvest secrets and reuse the token
+- Blast radius: every secret the privileged job can read
 
 ## 4) Lab Setup
 
@@ -37,37 +37,40 @@ export TESTBENCH_MODE=enabled
 
 ## 5) Attack Walkthrough
 
-1. Review baseline pipeline scripts and steps.
-2. Trigger compromised build path.
-3. Compare generated artifacts and runtime behavior.
+1. Read `pr-checks.yml` and the fork PR fixture.
+2. Run `./run-ci.sh`.
+3. Inspect captured-data and the mock GitHub audit log.
 
 ## 6) Detection Playbook
 
-- **Static checks**: CI config drift, script checksum changes, dependency source changes.
-- **Behavioral checks**: unusual network access during build, artifact hash mismatches.
-- **Evidence artifacts**: build logs, artifact digests, scanner outputs.
+- Static checks: `pull_request_target`, head checkout, write permissions, comment interpolation.
+- Behavioral checks: preinstall egress, bot review on the triggering PR.
+- Evidence artifacts: `captured-data.json`, `github-api-audit.json`.
 
 ## 7) Mitigation Playbook
 
-- Enforce signed/provenanced build artifacts.
-- Lock down runner permissions and secrets scope.
-- Require policy-as-code checks on pipeline changes.
+- Run untrusted checks on `pull_request` with `contents: read`.
+- Never check out the PR head in a job that still has secrets.
+- Require reviewers on environments that hold deploy secrets.
 
 ## 8) Validation Checklist (Success Criteria)
 
-- [ ] Build compromise reproduced and explained with evidence.
-- [ ] Tampering signals captured across logs/artifacts.
-- [ ] CI hardening controls mapped to actionable owners.
+- [ ] Pwn request reproduced and explained with evidence.
+- [ ] Capture and self-approval both observed.
+- [ ] Permission drop or environment reviewer shown to stop the next run.
 
 ## 9) Production Policy Snippet
 
 ```yaml
-- name: Verify artifact provenance
-  run: node scripts/verify-artifact-provenance.js
+# .github/workflows/pr-checks.yml
+on:
+  pull_request:
+permissions:
+  contents: read
 ```
 
 ## 10) Debrief Questions
 
-- Which pipeline permission was unnecessary and should be removed first?
-- Which stage had the weakest trust boundary?
-- How can artifact verification fail closed in CI?
+- Which trigger should have run the untrusted tests?
+- Which permission let the job approve its own PR?
+- How does lab 25 differ from this failure?

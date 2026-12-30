@@ -1,0 +1,496 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-12-30T14:35:39.728Z",
+  "specification": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/27-npm-provenance-bypass/architecture/candidate.json",
+    "sha256": "7645c94bad077ea49bbb875f56acbb60d34c38676eaf6a1d98de81e461d4433d",
+    "bytes": 7810
+  },
+  "artifact": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/27-npm-provenance-bypass/architecture/sc27-npm-provenance-bypass-architecture.html",
+    "sha256": "a262c4d56f653a96d0cd9b0ae1f9aeefcd6a87f4d856234e20bbf8b9d7a41ae2",
+    "bytes": 826688
+  },
+  "stages": {
+    "validate": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": null,
+      "command": [
+        "/Users/rajanagori/.nvm/versions/node/v22.15.0/bin/node",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/27-npm-provenance-bypass/architecture/candidate.json",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/27-npm-provenance-bypass/architecture/sc27-npm-provenance-bypass-architecture.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "deliver",
+        "receiptId": "fb361d37-698c-4bf2-9a68-d98f12b7252b",
+        "stage": "render",
+        "type": "architecture",
+        "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/27-npm-provenance-bypass/architecture/candidate.json",
+        "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/27-npm-provenance-bypass/architecture/sc27-npm-provenance-bypass-architecture.html",
+        "error": "/components/1/sources/0/path does not identify a file at revision 6b6ee6fae3724369ce22a75797ef19b1d83cbf5f.",
+        "diagnostics": [
+          {
+            "code": "repository-evidence/file-missing",
+            "severity": "error",
+            "message": "/components/1/sources/0/path does not identify a file at revision 6b6ee6fae3724369ce22a75797ef19b1d83cbf5f.",
+            "subject": {
+              "surface": "repository-evidence",
+              "path": "/components/1/sources/0/path",
+              "diagramType": "architecture",
+              "collection": "components",
+              "nodeId": "setup",
+              "componentId": "setup"
+            },
+            "evidence": {
+              "sourcePath": "scenarios/27-npm-provenance-bypass/setup.sh",
+              "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
+            },
+            "supportedFixes": [
+              "use a file path that exists at the pinned revision"
+            ]
+          },
+          {
+            "code": "repository-evidence/file-missing",
+            "severity": "error",
+            "message": "/components/2/sources/0/path does not identify a file at revision 6b6ee6fae3724369ce22a75797ef19b1d83cbf5f.",
+            "subject": {
+              "surface": "repository-evidence",
+              "path": "/components/2/sources/0/path",
+              "diagramType": "architecture",
+              "collection": "components",
+              "nodeId": "victim-app",
+              "componentId": "victim-app"
+            },
+            "evidence": {
+              "sourcePath": "scenarios/27-npm-provenance-bypass/victim-app/index.js",
+              "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
+            },
+            "supportedFixes": [
+              "use a file path that exists at the pinned revision"
+            ]
+          },
+          {
+            "code": "repository-evidence/file-missing",
+            "severity": "error",
+            "message": "/components/2/sources/1/path does not identify a file at revision 6b6ee6fae3724369ce22a75797ef19b1d83cbf5f.",
+            "subject": {
+              "surface": "repository-evidence",
+              "path": "/components/2/sources/1/path",
+              "diagramType": "architecture",
+              "collection": "components",
+              "nodeId": "victim-app",
+              "componentId": "victim-app"
+            },
+            "evidence": {
+              "sourcePath": "scenarios/27-npm-provenance-bypass/victim-app/index.js",
+              "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
+            },
+            "supportedFixes": [
+              "use a file path that exists at the pinned revision"
+            ]
+          },
+          {
+            "code": "repository-evidence/file-missing",
+            "severity": "error",
+            "message": "/components/3/sources/0/path does not identify a file at revision 6b6ee6fae3724369ce22a75797ef19b1d83cbf5f.",
+            "subject": {
+              "surface": "repository-evidence",
+              "path": "/components/3/sources/0/path",
+              "diagramType": "architecture",
+              "collection": "components",
+              "nodeId": "mock-registry",
+              "componentId": "mock-registry"
+            },
+            "evidence": {
+              "sourcePath": "scenarios/27-npm-provenance-bypass/infrastructure/mock-server.js",
+              "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
+            },
+            "supportedFixes": [
+              "use a file path that exists at the pinned revision"
+            ]
+          },
+          {
+            "code": "repository-evidence/file-missing",
+            "severity": "error",
+            "message": "/components/3/sources/1/path does not identify a file at revision 6b6ee6fae3724369ce22a75797ef19b1d83cbf5f.",
+            "subject": {
+              "surface": "repository-evidence",
+              "path": "/components/3/sources/1/path",
+              "diagramType": "architecture",
+              "collection": "components",
+              "nodeId": "mock-registry",
+              "componentId": "mock-registry"
+            },
+            "evidence": {
+              "sourcePath": "scenarios/27-npm-provenance-bypass/infrastructure/mock-server.js",
+              "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
+            },
+            "supportedFixes": [
+              "use a file path that exists at the pinned revision"
+            ]
+          },
+          {
+            "code": "repository-evidence/file-missing",
+            "severity": "error",
+            "message": "/components/3/sources/2/path does not identify a file at revision 6b6ee6fae3724369ce22a75797ef19b1d83cbf5f.",
+            "subject": {
+              "surface": "repository-evidence",
+              "path": "/components/3/sources/2/path",
+              "diagramType": "architecture",
+              "collection": "components",
+              "nodeId": "mock-registry",
+              "componentId": "mock-registry"
+            },
+            "evidence": {
+              "sourcePath": "scenarios/27-npm-provenance-bypass/infrastructure/mock-server.js",
+              "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
+            },
+            "supportedFixes": [
+              "use a file path that exists at the pinned revision"
+            ]
+          },
+          {
+            "code": "repository-evidence/file-missing",
+            "severity": "error",
+            "message": "/components/4/sources/0/path does not identify a file at revision 6b6ee6fae3724369ce22a75797ef19b1d83cbf5f.",
+            "subject": {
+              "surface": "repository-evidence",
+              "path": "/components/4/sources/0/path",
+              "diagramType": "architecture",
+              "collection": "components",
+              "nodeId": "forged-logger",
+              "componentId": "forged-logger"
+            },
+            "evidence": {
+              "sourcePath": "scenarios/27-npm-provenance-bypass/packages/logger-forged/index.js",
+              "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
+            },
+            "supportedFixes": [
+              "use a file path that exists at the pinned revision"
+            ]
+          },
+          {
+            "code": "repository-evidence/file-missing",
+            "severity": "error",
+            "message": "/components/4/sources/1/path does not identify a file at revision 6b6ee6fae3724369ce22a75797ef19b1d83cbf5f.",
+            "subject": {
+              "surface": "repository-evidence",
+              "path": "/components/4/sources/1/path",
+              "diagramType": "architecture",
+              "collection": "components",
+              "nodeId": "forged-logger",
+              "componentId": "forged-logger"
+            },
+            "evidence": {
+              "sourcePath": "scenarios/27-npm-provenance-bypass/packages/logger-forged/index.js",
+              "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
+            },
+            "supportedFixes": [
+              "use a file path that exists at the pinned revision"
+            ]
+          },
+          {
+            "code": "repository-evidence/file-missing",
+            "severity": "error",
+            "message": "/components/5/sources/0/path does not identify a file at revision 6b6ee6fae3724369ce22a75797ef19b1d83cbf5f.",
+            "subject": {
+              "surface": "repository-evidence",
+              "path": "/components/5/sources/0/path",
+              "diagramType": "architecture",
+              "collection": "components",
+              "nodeId": "captured-data",
+              "componentId": "captured-data"
+            },
+            "evidence": {
+              "sourcePath": "scenarios/27-npm-provenance-bypass/setup.sh",
+              "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
+            },
+            "supportedFixes": [
+              "use a file path that exists at the pinned revision"
+            ]
+          },
+          {
+            "code": "repository-evidence/file-missing",
+            "severity": "error",
+            "message": "/components/5/sources/1/path does not identify a file at revision 6b6ee6fae3724369ce22a75797ef19b1d83cbf5f.",
+            "subject": {
+              "surface": "repository-evidence",
+              "path": "/components/5/sources/1/path",
+              "diagramType": "architecture",
+              "collection": "components",
+              "nodeId": "captured-data",
+              "componentId": "captured-data"
+            },
+            "evidence": {
+              "sourcePath": "scenarios/27-npm-provenance-bypass/infrastructure/mock-server.js",
+              "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
+            },
+            "supportedFixes": [
+              "use a file path that exists at the pinned revision"
+            ]
+          }
+        ],
+        "provenance": "failed",
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      },
+      "execution": "embedded-in-deliver"
+    },
+    "deliver": {
+      "status": "not-run",
+      "execution": "blocked-by-validate"
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "repository-evidence/file-missing",
+      "severity": "error",
+      "message": "/components/1/sources/0/path does not identify a file at revision 6b6ee6fae3724369ce22a75797ef19b1d83cbf5f.",
+      "subject": {
+        "surface": "repository-evidence",
+        "path": "/components/1/sources/0/path",
+        "diagramType": "architecture",
+        "collection": "components",
+        "nodeId": "setup",
+        "componentId": "setup"
+      },
+      "evidence": {
+        "sourcePath": "scenarios/27-npm-provenance-bypass/setup.sh",
+        "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
+      },
+      "supportedFixes": [
+        "use a file path that exists at the pinned revision"
+      ]
+    },
+    {
+      "code": "repository-evidence/file-missing",
+      "severity": "error",
+      "message": "/components/2/sources/0/path does not identify a file at revision 6b6ee6fae3724369ce22a75797ef19b1d83cbf5f.",
+      "subject": {
+        "surface": "repository-evidence",
+        "path": "/components/2/sources/0/path",
+        "diagramType": "architecture",
+        "collection": "components",
+        "nodeId": "victim-app",
+        "componentId": "victim-app"
+      },
+      "evidence": {
+        "sourcePath": "scenarios/27-npm-provenance-bypass/victim-app/index.js",
+        "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
+      },
+      "supportedFixes": [
+        "use a file path that exists at the pinned revision"
+      ]
+    },
+    {
+      "code": "repository-evidence/file-missing",
+      "severity": "error",
+      "message": "/components/2/sources/1/path does not identify a file at revision 6b6ee6fae3724369ce22a75797ef19b1d83cbf5f.",
+      "subject": {
+        "surface": "repository-evidence",
+        "path": "/components/2/sources/1/path",
+        "diagramType": "architecture",
+        "collection": "components",
+        "nodeId": "victim-app",
+        "componentId": "victim-app"
+      },
+      "evidence": {
+        "sourcePath": "scenarios/27-npm-provenance-bypass/victim-app/index.js",
+        "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
+      },
+      "supportedFixes": [
+        "use a file path that exists at the pinned revision"
+      ]
+    },
+    {
+      "code": "repository-evidence/file-missing",
+      "severity": "error",
+      "message": "/components/3/sources/0/path does not identify a file at revision 6b6ee6fae3724369ce22a75797ef19b1d83cbf5f.",
+      "subject": {
+        "surface": "repository-evidence",
+        "path": "/components/3/sources/0/path",
+        "diagramType": "architecture",
+        "collection": "components",
+        "nodeId": "mock-registry",
+        "componentId": "mock-registry"
+      },
+      "evidence": {
+        "sourcePath": "scenarios/27-npm-provenance-bypass/infrastructure/mock-server.js",
+        "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
+      },
+      "supportedFixes": [
+        "use a file path that exists at the pinned revision"
+      ]
+    },
+    {
+      "code": "repository-evidence/file-missing",
+      "severity": "error",
+      "message": "/components/3/sources/1/path does not identify a file at revision 6b6ee6fae3724369ce22a75797ef19b1d83cbf5f.",
+      "subject": {
+        "surface": "repository-evidence",
+        "path": "/components/3/sources/1/path",
+        "diagramType": "architecture",
+        "collection": "components",
+        "nodeId": "mock-registry",
+        "componentId": "mock-registry"
+      },
+      "evidence": {
+        "sourcePath": "scenarios/27-npm-provenance-bypass/infrastructure/mock-server.js",
+        "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
+      },
+      "supportedFixes": [
+        "use a file path that exists at the pinned revision"
+      ]
+    },
+    {
+      "code": "repository-evidence/file-missing",
+      "severity": "error",
+      "message": "/components/3/sources/2/path does not identify a file at revision 6b6ee6fae3724369ce22a75797ef19b1d83cbf5f.",
+      "subject": {
+        "surface": "repository-evidence",
+        "path": "/components/3/sources/2/path",
+        "diagramType": "architecture",
+        "collection": "components",
+        "nodeId": "mock-registry",
+        "componentId": "mock-registry"
+      },
+      "evidence": {
+        "sourcePath": "scenarios/27-npm-provenance-bypass/infrastructure/mock-server.js",
+        "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
+      },
+      "supportedFixes": [
+        "use a file path that exists at the pinned revision"
+      ]
+    },
+    {
+      "code": "repository-evidence/file-missing",
+      "severity": "error",
+      "message": "/components/4/sources/0/path does not identify a file at revision 6b6ee6fae3724369ce22a75797ef19b1d83cbf5f.",
+      "subject": {
+        "surface": "repository-evidence",
+        "path": "/components/4/sources/0/path",
+        "diagramType": "architecture",
+        "collection": "components",
+        "nodeId": "forged-logger",
+        "componentId": "forged-logger"
+      },
+      "evidence": {
+        "sourcePath": "scenarios/27-npm-provenance-bypass/packages/logger-forged/index.js",
+        "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
+      },
+      "supportedFixes": [
+        "use a file path that exists at the pinned revision"
+      ]
+    },
+    {
+      "code": "repository-evidence/file-missing",
+      "severity": "error",
+      "message": "/components/4/sources/1/path does not identify a file at revision 6b6ee6fae3724369ce22a75797ef19b1d83cbf5f.",
+      "subject": {
+        "surface": "repository-evidence",
+        "path": "/components/4/sources/1/path",
+        "diagramType": "architecture",
+        "collection": "components",
+        "nodeId": "forged-logger",
+        "componentId": "forged-logger"
+      },
+      "evidence": {
+        "sourcePath": "scenarios/27-npm-provenance-bypass/packages/logger-forged/index.js",
+        "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
+      },
+      "supportedFixes": [
+        "use a file path that exists at the pinned revision"
+      ]
+    },
+    {
+      "code": "repository-evidence/file-missing",
+      "severity": "error",
+      "message": "/components/5/sources/0/path does not identify a file at revision 6b6ee6fae3724369ce22a75797ef19b1d83cbf5f.",
+      "subject": {
+        "surface": "repository-evidence",
+        "path": "/components/5/sources/0/path",
+        "diagramType": "architecture",
+        "collection": "components",
+        "nodeId": "captured-data",
+        "componentId": "captured-data"
+      },
+      "evidence": {
+        "sourcePath": "scenarios/27-npm-provenance-bypass/setup.sh",
+        "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
+      },
+      "supportedFixes": [
+        "use a file path that exists at the pinned revision"
+      ]
+    },
+    {
+      "code": "repository-evidence/file-missing",
+      "severity": "error",
+      "message": "/components/5/sources/1/path does not identify a file at revision 6b6ee6fae3724369ce22a75797ef19b1d83cbf5f.",
+      "subject": {
+        "surface": "repository-evidence",
+        "path": "/components/5/sources/1/path",
+        "diagramType": "architecture",
+        "collection": "components",
+        "nodeId": "captured-data",
+        "componentId": "captured-data"
+      },
+      "evidence": {
+        "sourcePath": "scenarios/27-npm-provenance-bypass/infrastructure/mock-server.js",
+        "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
+      },
+      "supportedFixes": [
+        "use a file path that exists at the pinned revision"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/27-npm-provenance-bypass/architecture/review-2/sc27-npm-provenance-bypass-architecture.finalize.json",
+    "summaryReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/27-npm-provenance-bypass/architecture/review-2/sc27-npm-provenance-bypass-architecture.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "validate",
+  "finishedAt": "2026-12-30T14:35:40.160Z",
+  "durationMs": 432,
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.5.0",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.5.0",
+    "severity": "normal",
+    "summary": "Ships Macro-Grid & Workflow craft, zero-dep MCP server, browser core, PR Artifacts V1, one-screen Viewer with direct HTML save, and Node Inspector.",
+    "checkedAt": "2026-12-30T14:17:43.301Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.5.0. A previous check at 2026-12-30T14:17:43.301Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.5.0. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:beaf5f36a6d929fcc8bde223c71ead1480236e4d7345e633d905bf366fa7d1cc"
+  }
+}

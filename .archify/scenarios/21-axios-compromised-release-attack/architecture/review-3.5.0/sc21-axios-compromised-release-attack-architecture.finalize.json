@@ -1,0 +1,1500 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-12-30T15:21:15.555Z",
+  "specification": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/21-axios-compromised-release-attack/architecture/candidate.json",
+    "sha256": "e36fcdcc40d142e369abe00e495fadd4a3dd2212c3352a73f3bc7060aa9122d9",
+    "bytes": 8908
+  },
+  "artifact": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/21-axios-compromised-release-attack/architecture/sc21-axios-compromised-release-attack-architecture.html",
+    "sha256": "1e5c97ed1ffd2748726d754a811b2dfec83202d669e2417b591a727c03178181",
+    "bytes": 874650
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "/Users/rajanagori/.nvm/versions/node/v22.15.0/bin/node",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/21-axios-compromised-release-attack/architecture/candidate.json",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/21-axios-compromised-release-attack/architecture/sc21-axios-compromised-release-attack-architecture.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "e36fcdcc40d142e369abe00e495fadd4a3dd2212c3352a73f3bc7060aa9122d9",
+          "bytes": 8908
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 623,
+      "command": [
+        "/Users/rajanagori/.nvm/versions/node/v22.15.0/bin/node",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/21-axios-compromised-release-attack/architecture/candidate.json",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/21-axios-compromised-release-attack/architecture/sc21-axios-compromised-release-attack-architecture.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "ca6baab8-8500-4554-9c2f-8cd1994618b6",
+        "ok": true,
+        "command": "deliver",
+        "type": "architecture",
+        "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/21-axios-compromised-release-attack/architecture/candidate.json",
+        "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/21-axios-compromised-release-attack/architecture/sc21-axios-compromised-release-attack-architecture.html",
+        "specification": {
+          "sha256": "e36fcdcc40d142e369abe00e495fadd4a3dd2212c3352a73f3bc7060aa9122d9",
+          "bytes": 8908
+        },
+        "artifact": {
+          "sha256": "1e5c97ed1ffd2748726d754a811b2dfec83202d669e2417b591a727c03178181",
+          "bytes": 874650
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "evidence": {
+          "verified": true,
+          "repository": "https://github.com/RAJANAGORI/supply-chain-attack-simulator",
+          "revision": "71a87109b510ca824ad5077975365ea4659c6597",
+          "references": 9
+        },
+        "diagnostics": [
+          {
+            "code": "architecture/outline-run",
+            "severity": "warning",
+            "subject": {
+              "diagramType": "architecture",
+              "collection": "connections",
+              "index": 1,
+              "id": "setup-packs",
+              "from": "setup",
+              "to": "axios-parent",
+              "path": "/connections/1"
+            },
+            "message": "The \"npm pack tarball\" line runs 12 px from the top edge of \"127.0.0.1 lab only\" for 240 px.",
+            "evidence": {
+              "runs": [
+                {
+                  "frameLabel": "127.0.0.1 lab only",
+                  "frameKind": "region",
+                  "frameIndex": 0,
+                  "side": "top",
+                  "segmentIndex": 0,
+                  "distancePx": 12,
+                  "overlapLengthPx": 240
+                }
+              ],
+              "thresholdPx": 24,
+              "minimumOverlapPx": 12
+            },
+            "supportedFixes": [
+              "If the line is hard to follow, leave more space between the cards you can move."
+            ]
+          },
+          {
+            "code": "architecture/outline-run",
+            "severity": "warning",
+            "subject": {
+              "diagramType": "architecture",
+              "collection": "connections",
+              "index": 3,
+              "id": "script-extracts",
+              "from": "install-script",
+              "to": "victim-app",
+              "path": "/connections/3"
+            },
+            "message": "The \"npm install tarball\" line runs 4 px from the left edge of \"127.0.0.1 lab only\" for 20 px (closest of 3 runs).",
+            "evidence": {
+              "runs": [
+                {
+                  "frameLabel": "127.0.0.1 lab only",
+                  "frameKind": "region",
+                  "frameIndex": 0,
+                  "side": "left",
+                  "segmentIndex": 3,
+                  "distancePx": 4,
+                  "overlapLengthPx": 20
+                },
+                {
+                  "componentId": "victim-app",
+                  "side": "left",
+                  "segmentIndex": 3,
+                  "distancePx": 24,
+                  "overlapLengthPx": 20
+                },
+                {
+                  "componentId": "install-script",
+                  "side": "right",
+                  "segmentIndex": 1,
+                  "distancePx": 24,
+                  "overlapLengthPx": 15.480000000000018
+                }
+              ],
+              "thresholdPx": 24,
+              "minimumOverlapPx": 12
+            },
+            "supportedFixes": [
+              "If the line is hard to follow, leave more space between the cards you can move."
+            ]
+          },
+          {
+            "code": "architecture/outline-run",
+            "severity": "warning",
+            "subject": {
+              "diagramType": "architecture",
+              "collection": "connections",
+              "index": 5,
+              "id": "parent-bundles",
+              "from": "axios-parent",
+              "to": "transitive",
+              "path": "/connections/5"
+            },
+            "message": "The \"bundledDependencies\" line runs 12 px from the left edge of \"TESTBENCH_MODE=enabled\" for 40 px (closest of 3 runs).",
+            "evidence": {
+              "runs": [
+                {
+                  "frameLabel": "TESTBENCH_MODE=enabled",
+                  "frameKind": "security-group",
+                  "frameIndex": 1,
+                  "side": "left",
+                  "segmentIndex": 2,
+                  "distancePx": 12,
+                  "overlapLengthPx": 40
+                },
+                {
+                  "componentId": "axios-parent",
+                  "side": "right",
+                  "segmentIndex": 2,
+                  "distancePx": 20,
+                  "overlapLengthPx": 20
+                },
+                {
+                  "componentId": "axios-parent",
+                  "side": "top",
+                  "segmentIndex": 1,
+                  "distancePx": 24,
+                  "overlapLengthPx": 50.430000000000064
+                }
+              ],
+              "thresholdPx": 24,
+              "minimumOverlapPx": 12
+            },
+            "supportedFixes": [
+              "If the line is hard to follow, leave more space between the cards you can move."
+            ]
+          },
+          {
+            "code": "architecture/outline-run",
+            "severity": "warning",
+            "subject": {
+              "diagramType": "architecture",
+              "collection": "connections",
+              "index": 6,
+              "id": "transitive-beacon",
+              "from": "transitive",
+              "to": "mock-server",
+              "path": "/connections/6"
+            },
+            "message": "The \"POST /beacon\" line runs 21 px from the top edge of \"TESTBENCH_MODE=enabled\" for 88 px.",
+            "evidence": {
+              "runs": [
+                {
+                  "frameLabel": "TESTBENCH_MODE=enabled",
+                  "frameKind": "security-group",
+                  "frameIndex": 1,
+                  "side": "top",
+                  "segmentIndex": 1,
+                  "distancePx": 21,
+                  "overlapLengthPx": 88
+                }
+              ],
+              "thresholdPx": 24,
+              "minimumOverlapPx": 12
+            },
+            "supportedFixes": [
+              "If the line is hard to follow, leave more space between the cards you can move."
+            ]
+          },
+          {
+            "code": "architecture/outline-run",
+            "severity": "warning",
+            "subject": {
+              "diagramType": "architecture",
+              "collection": "connections",
+              "index": 8,
+              "id": "server-writes",
+              "from": "mock-server",
+              "to": "captured-data",
+              "path": "/connections/8"
+            },
+            "message": "The \"append JSON\" line runs 24 px from the bottom edge of \"captured-data.json\" for 71 px (closest of 2 runs).",
+            "evidence": {
+              "runs": [
+                {
+                  "componentId": "captured-data",
+                  "side": "bottom",
+                  "segmentIndex": 2,
+                  "distancePx": 24,
+                  "overlapLengthPx": 71
+                },
+                {
+                  "componentId": "mock-server",
+                  "side": "right",
+                  "segmentIndex": 1,
+                  "distancePx": 24,
+                  "overlapLengthPx": 15.47999999999999
+                }
+              ],
+              "thresholdPx": 24,
+              "minimumOverlapPx": 12
+            },
+            "supportedFixes": [
+              "If the line is hard to follow, leave more space between the cards you can move."
+            ]
+          }
+        ],
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      },
+      "stderr": "archify: The \"npm pack tarball\" line runs 12 px from the top edge of \"127.0.0.1 lab only\" for 240 px.\narchify: The \"npm install tarball\" line runs 4 px from the left edge of \"127.0.0.1 lab only\" for 20 px (closest of 3 runs).\narchify: The \"bundledDependencies\" line runs 12 px from the left edge of \"TESTBENCH_MODE=enabled\" for 40 px (closest of 3 runs).\narchify: The \"POST /beacon\" line runs 21 px from the top edge of \"TESTBENCH_MODE=enabled\" for 88 px.\narchify: The \"append JSON\" line runs 24 px from the bottom edge of \"captured-data.json\" for 71 px (closest of 2 runs)."
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 182,
+      "command": [
+        "/Users/rajanagori/.nvm/versions/node/v22.15.0/bin/node",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.agents/skills/archify/bin/archify.mjs",
+        "check",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/21-axios-compromised-release-attack/architecture/sc21-axios-compromised-release-attack-architecture.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/21-axios-compromised-release-attack/architecture/sc21-axios-compromised-release-attack-architecture.html",
+        "artifact": {
+          "sha256": "1e5c97ed1ffd2748726d754a811b2dfec83202d669e2417b591a727c03178181",
+          "bytes": 874650
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 0,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 53,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 7.500000000000002,
+            "maxBends": 4,
+            "routesOverSuggestedBends": 3,
+            "maxStretch": 2.2,
+            "routesOverSuggestedStretch": 1,
+            "minSegmentPx": 24,
+            "minInteriorSegmentPx": 38,
+            "shortSegmentCount": 0,
+            "shortEndpointSegmentCount": 0,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [],
+            "detours": [
+              {
+                "relationship": {
+                  "id": "script-extracts",
+                  "from": "install-script",
+                  "to": "victim-app",
+                  "label": "npm install tarball",
+                  "collectionIndex": 3,
+                  "artifactIndex": 4
+                },
+                "bends": 4,
+                "stretch": 2.2
+              },
+              {
+                "relationship": {
+                  "id": "parent-bundles",
+                  "from": "axios-parent",
+                  "to": "transitive",
+                  "label": "bundledDependencies",
+                  "collectionIndex": 5,
+                  "artifactIndex": 6
+                },
+                "bends": 3,
+                "stretch": 1.304
+              },
+              {
+                "relationship": {
+                  "id": "server-writes",
+                  "from": "mock-server",
+                  "to": "captured-data",
+                  "label": "append JSON",
+                  "collectionIndex": 8,
+                  "artifactIndex": 9
+                },
+                "bends": 3,
+                "stretch": 1.282
+              }
+            ]
+          },
+          "leadingSpace": {
+            "measured": true,
+            "emptyTopPx": 80,
+            "emptyTopRatio": 0.149,
+            "occupiedTop": 80,
+            "viewBoxTop": 0,
+            "canvasHeight": 538,
+            "typicalNodeHeight": 70,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "recognized-declared-wide",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 1148.3333333333335,
+            "actualBudgetPx": 1148.3333333333335,
+            "actualReaderWidth": 1178.3333333333335,
+            "desiredReaderWidth": 1178.3333333333335,
+            "viewportCap": 1376,
+            "limit": "source-size",
+            "requestedTargetPx": 7.5,
+            "requestedTargetMet": true,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "node",
+              "id": "install-script"
+            },
+            "minimumSourceTextPx": 9,
+            "minimumProjectedTextPx": 7.500000000000002,
+            "semanticTextCount": 29
+          },
+          "issues": []
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "ca6baab8-8500-4554-9c2f-8cd1994618b6"
+      }
+    },
+    "browser-check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 1403,
+      "command": [
+        "/Users/rajanagori/.nvm/versions/node/v22.15.0/bin/node",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.agents/skills/archify/bin/archify.mjs",
+        "browser-check",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/21-axios-compromised-release-attack/architecture/sc21-axios-compromised-release-attack-architecture.html",
+        "--json",
+        "--require-provenance",
+        "--out-dir",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/21-axios-compromised-release-attack/architecture/review-3.5.0"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "pass",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "ca6baab8-8500-4554-9c2f-8cd1994618b6",
+        "artifact": {
+          "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/21-axios-compromised-release-attack/architecture/sc21-axios-compromised-release-attack-architecture.html",
+          "sha256": "1e5c97ed1ffd2748726d754a811b2dfec83202d669e2417b591a727c03178181",
+          "bytes": 874650
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "available",
+          "executable": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+        },
+        "diagnostics": [],
+        "containment": {
+          "status": "pass",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1376,
+              "diagramWidth": 1346,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 78,
+                "diagramChromePx": 78,
+                "svgPx": 526,
+                "cardsPx": 0,
+                "viewBoxHeight": 538
+              },
+              "viewBoxWidth": 1378,
+              "minimumProjectedNodeTextPx": 8.79100145137881,
+              "minimumProjectedNonEdgeTextPx": 8.79100145137881,
+              "minimumProjectedEdgeTextPx": 9.7677793904209,
+              "minimumProjectedNodeText": "install-compromised-release.sh",
+              "minimumProjectedNodeTextDetail": "primary",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "install-script"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1000,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1536,
+              "diagramWidth": 1506,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 86,
+                "diagramChromePx": 84,
+                "svgPx": 588,
+                "cardsPx": 0,
+                "viewBoxHeight": 538
+              },
+              "viewBoxWidth": 1378,
+              "minimumProjectedNodeTextPx": 9,
+              "minimumProjectedNonEdgeTextPx": 9,
+              "minimumProjectedEdgeTextPx": 10,
+              "minimumProjectedNodeText": "install-compromised-release.sh",
+              "minimumProjectedNodeTextDetail": "primary",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "install-script"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1080,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1856,
+              "diagramWidth": 1826,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 86,
+                "diagramChromePx": 84,
+                "svgPx": 713,
+                "cardsPx": 0,
+                "viewBoxHeight": 538
+              },
+              "viewBoxWidth": 1378,
+              "minimumProjectedNodeTextPx": 9,
+              "minimumProjectedNonEdgeTextPx": 9,
+              "minimumProjectedEdgeTextPx": 10,
+              "minimumProjectedNodeText": "install-compromised-release.sh",
+              "minimumProjectedNodeTextDetail": "primary",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "install-script"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1920,
+              "diagramWidth": 1870,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 94,
+                "diagramChromePx": 94,
+                "svgPx": 730,
+                "cardsPx": 0,
+                "viewBoxHeight": 538
+              },
+              "viewBoxWidth": 1378,
+              "minimumProjectedNodeTextPx": 9,
+              "minimumProjectedNonEdgeTextPx": 9,
+              "minimumProjectedEdgeTextPx": 10,
+              "minimumProjectedNodeText": "install-compromised-release.sh",
+              "minimumProjectedNodeTextDetail": "primary",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "install-script"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "themeStates": {
+          "status": "pass",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1440,
+              "height": 900,
+              "requestedTheme": "dark",
+              "resolvedTheme": "dark",
+              "ok": true
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "requestedTheme": "dark",
+              "resolvedTheme": "dark",
+              "ok": true
+            }
+          ]
+        },
+        "readability": {
+          "status": "pass",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1376,
+              "diagramWidth": 1346,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 78,
+                "diagramChromePx": 78,
+                "svgPx": 526,
+                "cardsPx": 0,
+                "viewBoxHeight": 538
+              },
+              "viewBoxWidth": 1378,
+              "minimumProjectedNodeTextPx": 8.79100145137881,
+              "minimumProjectedNonEdgeTextPx": 8.79100145137881,
+              "minimumProjectedEdgeTextPx": 9.7677793904209,
+              "minimumProjectedNodeText": "install-compromised-release.sh",
+              "minimumProjectedNodeTextDetail": "primary",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "install-script"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1000,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1536,
+              "diagramWidth": 1506,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 86,
+                "diagramChromePx": 84,
+                "svgPx": 588,
+                "cardsPx": 0,
+                "viewBoxHeight": 538
+              },
+              "viewBoxWidth": 1378,
+              "minimumProjectedNodeTextPx": 9,
+              "minimumProjectedNonEdgeTextPx": 9,
+              "minimumProjectedEdgeTextPx": 10,
+              "minimumProjectedNodeText": "install-compromised-release.sh",
+              "minimumProjectedNodeTextDetail": "primary",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "install-script"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1080,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1856,
+              "diagramWidth": 1826,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 86,
+                "diagramChromePx": 84,
+                "svgPx": 713,
+                "cardsPx": 0,
+                "viewBoxHeight": 538
+              },
+              "viewBoxWidth": 1378,
+              "minimumProjectedNodeTextPx": 9,
+              "minimumProjectedNonEdgeTextPx": 9,
+              "minimumProjectedEdgeTextPx": 10,
+              "minimumProjectedNodeText": "install-compromised-release.sh",
+              "minimumProjectedNodeTextDetail": "primary",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "install-script"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1920,
+              "diagramWidth": 1870,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 94,
+                "diagramChromePx": 94,
+                "svgPx": 730,
+                "cardsPx": 0,
+                "viewBoxHeight": 538
+              },
+              "viewBoxWidth": 1378,
+              "minimumProjectedNodeTextPx": 9,
+              "minimumProjectedNonEdgeTextPx": 9,
+              "minimumProjectedEdgeTextPx": 10,
+              "minimumProjectedNodeText": "install-compromised-release.sh",
+              "minimumProjectedNodeTextDetail": "primary",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "install-script"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "viewerChrome": {
+          "status": "pass",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1376,
+              "diagramWidth": 1346,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 78,
+                "diagramChromePx": 78,
+                "svgPx": 526,
+                "cardsPx": 0,
+                "viewBoxHeight": 538
+              },
+              "viewBoxWidth": 1378,
+              "minimumProjectedNodeTextPx": 8.79100145137881,
+              "minimumProjectedNonEdgeTextPx": 8.79100145137881,
+              "minimumProjectedEdgeTextPx": 9.7677793904209,
+              "minimumProjectedNodeText": "install-compromised-release.sh",
+              "minimumProjectedNodeTextDetail": "primary",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "install-script"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1000,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1536,
+              "diagramWidth": 1506,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 86,
+                "diagramChromePx": 84,
+                "svgPx": 588,
+                "cardsPx": 0,
+                "viewBoxHeight": 538
+              },
+              "viewBoxWidth": 1378,
+              "minimumProjectedNodeTextPx": 9,
+              "minimumProjectedNonEdgeTextPx": 9,
+              "minimumProjectedEdgeTextPx": 10,
+              "minimumProjectedNodeText": "install-compromised-release.sh",
+              "minimumProjectedNodeTextDetail": "primary",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "install-script"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1080,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1856,
+              "diagramWidth": 1826,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 86,
+                "diagramChromePx": 84,
+                "svgPx": 713,
+                "cardsPx": 0,
+                "viewBoxHeight": 538
+              },
+              "viewBoxWidth": 1378,
+              "minimumProjectedNodeTextPx": 9,
+              "minimumProjectedNonEdgeTextPx": 9,
+              "minimumProjectedEdgeTextPx": 10,
+              "minimumProjectedNodeText": "install-compromised-release.sh",
+              "minimumProjectedNodeTextDetail": "primary",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "install-script"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1920,
+              "diagramWidth": 1870,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 94,
+                "diagramChromePx": 94,
+                "svgPx": 730,
+                "cardsPx": 0,
+                "viewBoxHeight": 538
+              },
+              "viewBoxWidth": 1378,
+              "minimumProjectedNodeTextPx": 9,
+              "minimumProjectedNonEdgeTextPx": 9,
+              "minimumProjectedEdgeTextPx": 10,
+              "minimumProjectedNodeText": "install-compromised-release.sh",
+              "minimumProjectedNodeTextDetail": "primary",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "install-script"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "directory": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/21-axios-compromised-release-attack/architecture/review-3.5.0",
+          "receipt": "sc21-axios-compromised-release-attack-architecture.browser-check.json",
+          "files": []
+        }
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "diagnostics": [
+    {
+      "code": "architecture/outline-run",
+      "severity": "warning",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 1,
+        "id": "setup-packs",
+        "from": "setup",
+        "to": "axios-parent",
+        "path": "/connections/1"
+      },
+      "message": "The \"npm pack tarball\" line runs 12 px from the top edge of \"127.0.0.1 lab only\" for 240 px.",
+      "evidence": {
+        "runs": [
+          {
+            "frameLabel": "127.0.0.1 lab only",
+            "frameKind": "region",
+            "frameIndex": 0,
+            "side": "top",
+            "segmentIndex": 0,
+            "distancePx": 12,
+            "overlapLengthPx": 240
+          }
+        ],
+        "thresholdPx": 24,
+        "minimumOverlapPx": 12
+      },
+      "supportedFixes": [
+        "If the line is hard to follow, leave more space between the cards you can move."
+      ]
+    },
+    {
+      "code": "architecture/outline-run",
+      "severity": "warning",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 3,
+        "id": "script-extracts",
+        "from": "install-script",
+        "to": "victim-app",
+        "path": "/connections/3"
+      },
+      "message": "The \"npm install tarball\" line runs 4 px from the left edge of \"127.0.0.1 lab only\" for 20 px (closest of 3 runs).",
+      "evidence": {
+        "runs": [
+          {
+            "frameLabel": "127.0.0.1 lab only",
+            "frameKind": "region",
+            "frameIndex": 0,
+            "side": "left",
+            "segmentIndex": 3,
+            "distancePx": 4,
+            "overlapLengthPx": 20
+          },
+          {
+            "componentId": "victim-app",
+            "side": "left",
+            "segmentIndex": 3,
+            "distancePx": 24,
+            "overlapLengthPx": 20
+          },
+          {
+            "componentId": "install-script",
+            "side": "right",
+            "segmentIndex": 1,
+            "distancePx": 24,
+            "overlapLengthPx": 15.480000000000018
+          }
+        ],
+        "thresholdPx": 24,
+        "minimumOverlapPx": 12
+      },
+      "supportedFixes": [
+        "If the line is hard to follow, leave more space between the cards you can move."
+      ]
+    },
+    {
+      "code": "architecture/outline-run",
+      "severity": "warning",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 5,
+        "id": "parent-bundles",
+        "from": "axios-parent",
+        "to": "transitive",
+        "path": "/connections/5"
+      },
+      "message": "The \"bundledDependencies\" line runs 12 px from the left edge of \"TESTBENCH_MODE=enabled\" for 40 px (closest of 3 runs).",
+      "evidence": {
+        "runs": [
+          {
+            "frameLabel": "TESTBENCH_MODE=enabled",
+            "frameKind": "security-group",
+            "frameIndex": 1,
+            "side": "left",
+            "segmentIndex": 2,
+            "distancePx": 12,
+            "overlapLengthPx": 40
+          },
+          {
+            "componentId": "axios-parent",
+            "side": "right",
+            "segmentIndex": 2,
+            "distancePx": 20,
+            "overlapLengthPx": 20
+          },
+          {
+            "componentId": "axios-parent",
+            "side": "top",
+            "segmentIndex": 1,
+            "distancePx": 24,
+            "overlapLengthPx": 50.430000000000064
+          }
+        ],
+        "thresholdPx": 24,
+        "minimumOverlapPx": 12
+      },
+      "supportedFixes": [
+        "If the line is hard to follow, leave more space between the cards you can move."
+      ]
+    },
+    {
+      "code": "architecture/outline-run",
+      "severity": "warning",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 6,
+        "id": "transitive-beacon",
+        "from": "transitive",
+        "to": "mock-server",
+        "path": "/connections/6"
+      },
+      "message": "The \"POST /beacon\" line runs 21 px from the top edge of \"TESTBENCH_MODE=enabled\" for 88 px.",
+      "evidence": {
+        "runs": [
+          {
+            "frameLabel": "TESTBENCH_MODE=enabled",
+            "frameKind": "security-group",
+            "frameIndex": 1,
+            "side": "top",
+            "segmentIndex": 1,
+            "distancePx": 21,
+            "overlapLengthPx": 88
+          }
+        ],
+        "thresholdPx": 24,
+        "minimumOverlapPx": 12
+      },
+      "supportedFixes": [
+        "If the line is hard to follow, leave more space between the cards you can move."
+      ]
+    },
+    {
+      "code": "architecture/outline-run",
+      "severity": "warning",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 8,
+        "id": "server-writes",
+        "from": "mock-server",
+        "to": "captured-data",
+        "path": "/connections/8"
+      },
+      "message": "The \"append JSON\" line runs 24 px from the bottom edge of \"captured-data.json\" for 71 px (closest of 2 runs).",
+      "evidence": {
+        "runs": [
+          {
+            "componentId": "captured-data",
+            "side": "bottom",
+            "segmentIndex": 2,
+            "distancePx": 24,
+            "overlapLengthPx": 71
+          },
+          {
+            "componentId": "mock-server",
+            "side": "right",
+            "segmentIndex": 1,
+            "distancePx": 24,
+            "overlapLengthPx": 15.47999999999999
+          }
+        ],
+        "thresholdPx": 24,
+        "minimumOverlapPx": 12
+      },
+      "supportedFixes": [
+        "If the line is hard to follow, leave more space between the cards you can move."
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/21-axios-compromised-release-attack/architecture/review-3.5.0/sc21-axios-compromised-release-attack-architecture.finalize.json",
+    "summaryReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/21-axios-compromised-release-attack/architecture/review-3.5.0/sc21-axios-compromised-release-attack-architecture.finalize-summary.json",
+    "browserCheckReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/21-axios-compromised-release-attack/architecture/review-3.5.0/sc21-axios-compromised-release-attack-architecture.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "71a87109b510ca824ad5077975365ea4659c6597",
+    "count": 9
+  },
+  "codeAnalysisOffer": {
+    "action": "offer-code-analysis",
+    "reason": "Archify’s built-in Architecture Diagnosis adds component findings, a radial star map, and a rotatable 3D view of repository dependencies.",
+    "instruction": "Use the referenced pitch once per repository and wait for consent before starting.",
+    "dependencies": "installed",
+    "diagramButton": true,
+    "quality": "showcase",
+    "start": {
+      "argv": [
+        "/Users/rajanagori/.nvm/versions/node/v22.15.0/bin/node",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.agents/skills/archify/bin/archify.mjs",
+        "start",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator",
+        "--ir",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/21-axios-compromised-release-attack/architecture/candidate.json",
+        "--quality",
+        "showcase"
+      ]
+    },
+    "reference": "references/delivery-contract.md#architecture-diagnosis-offer"
+  },
+  "finishedAt": "2026-12-30T15:21:18.075Z",
+  "durationMs": 2520,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.5.0",
+    "availableVersion": "3.5.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-30T15:18:00.019Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

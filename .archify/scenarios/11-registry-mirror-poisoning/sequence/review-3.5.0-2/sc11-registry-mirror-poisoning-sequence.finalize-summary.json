@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "sequence",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/11-registry-mirror-poisoning/sequence/candidate.json",
+    "sha256": "7bfe858d2d1e6d1aafc042cc4355d06778713a30efb9310bc3539d3627b9088f",
+    "bytes": 5785
+  },
+  "artifact": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/11-registry-mirror-poisoning/sequence/sc11-registry-mirror-poisoning-sequence.html",
+    "sha256": "c6d31b4cf54dd42b458d919057c36a8bff0d6fc0c5ffe4049bc6121901d747d7",
+    "bytes": 854550
+  },
+  "gates": {
+    "validate": "fail",
+    "deliver": "not-run",
+    "check": "not-run",
+    "browser-check": "not-run"
+  },
+  "failedStage": "validate",
+  "diagnostics": [
+    {
+      "code": "sequence/timeline-height",
+      "severity": "error",
+      "message": "Sequence content ends at y=500, leaving no room for the legend below it — set meta.viewBox[1] to at least 598 or omit meta.viewBox so the canvas grows.",
+      "subject": {
+        "diagramType": "sequence",
+        "path": "/meta/viewBox"
+      },
+      "evidence": {
+        "verifiedRepair": {
+          "kind": "optional-viewbox-height",
+          "scope": "complete-sequence-compile",
+          "changes": [
+            {
+              "op": "replace",
+              "path": "/meta/viewBox",
+              "value": [
+                1080,
+                598
+              ]
+            }
+          ]
+        }
+      },
+      "supportedFixes": [
+        "If the authored canvas height is flexible, apply these edits together: set /meta/viewBox to [1080,598]."
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/11-registry-mirror-poisoning/sequence/review-3.5.0-2/sc11-registry-mirror-poisoning-sequence.finalize.json",
+    "summaryReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/11-registry-mirror-poisoning/sequence/review-3.5.0-2/sc11-registry-mirror-poisoning-sequence.finalize-summary.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.5.0",
+    "availableVersion": "3.5.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-30T15:18:00.019Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 378,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "nextAction": {
+    "action": "edit-in-place",
+    "candidate": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/11-registry-mirror-poisoning/sequence/candidate.json",
+    "constraint": "Preserve unaffected semantics and geometry; apply each diagnostic's supportedFixes, or the fix its message names, and do not replace the whole candidate.",
+    "then": "finalize-once"
+  }
+}

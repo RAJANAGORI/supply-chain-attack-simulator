@@ -2,6 +2,9 @@
 
 Commands for the token-theft worm. One `npm install` harvests tokens, then republishes every `@victim-org/*` package in the lockfile. All of it stays on `127.0.0.1`.
 
+
+
+
 ## Table of Contents
 
 <div class="doc-toc">
@@ -21,7 +24,6 @@ Commands for the token-theft worm. One `npm install` harvests tokens, then repub
 </div>
 
 ---
-
 ## Initial Setup
 
 ```bash

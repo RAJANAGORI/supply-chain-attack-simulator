@@ -12,7 +12,7 @@ Guide: [Zero-to-Hero Scenario 22](https://simulator.rajanagori.in/guide.html?p=s
 | Lab topology | [`architecture/sc22-litellm-pypi-compromise-architecture.html`](architecture/sc22-litellm-pypi-compromise-architecture.html) | Control Center, victim venv, two payload vectors (import-time 1.82.7 vs .pth startup 1.82.8), Python mock server, capture files |
 | Attack sequence | [`sequence/sc22-litellm-pypi-compromise-sequence.html`](sequence/sc22-litellm-pypi-compromise-sequence.html) | pip install → Vector A (import-time) → Vector B (.pth startup hook) |
 
-Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were re-finalized with Archify **3.2.0** (showcase validate, deliver, check, browser-check). Perceptual screenshot review was not requested. 3.2.0 receipts live under each folder's `review-3.2.0/`.
+Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were re-finalized with Archify **3.5.0** (showcase validate, deliver, check, browser-check). Perceptual screenshot review was not requested. 3.5.0 receipts live under each folder's `review-3.5.0/`.
 
 Candidates live next to each HTML as `candidate.json` if you need to re-render.
 

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "fad7a0b1-e885-47d2-beb2-8a81f74208e0",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/29-unsafe-ml-artifact/sequence/candidate.json",
+  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/29-unsafe-ml-artifact/sequence/sc29-unsafe-ml-artifact-sequence.html",
+  "specification": {
+    "sha256": "de8ef1d3539009b0814e7955e3d477a9bace7133619a5e9f8d41615de07a8160",
+    "bytes": 4102
+  },
+  "artifact": {
+    "sha256": "17eef39c082bd3809eee0b3d648f20931bf3273a3cef64df4aa6c825e3169caa",
+    "bytes": 848867
+  }
+}

@@ -50,9 +50,9 @@ Manual step-by-step remains below if you prefer to install piece by piece.
 
 | Component | Purpose | Required? |
 |-----------|---------|-----------|
-| SCAS core | 25 hands-on supply-chain attack labs | Yes |
+| SCAS core | 30 hands-on supply-chain attack labs | Yes |
 | Elasticsearch + Kibana | Index detection runbooks and lab events for blue-team practice | Optional (recommended for workshops) |
-| Floci | Local AWS emulator (S3 universal; ECR/IAM/pipeline on select labs) | Optional (all 25 scenarios; extended 05, 06, 11, 14, 17, 19, 23) |
+| Floci | Local AWS emulator (S3 universal; ECR/IAM/pipeline on select labs) | Optional (all 30 scenarios; extended 05, 06, 11, 14, 17, 19, 23) |
 
 ### Safety rules (non-negotiable)
 
@@ -158,7 +158,7 @@ This will:
 1. Start Elasticsearch on http://localhost:9200
 2. Start Kibana on http://localhost:5601
 3. Create indices `scas-rules` and `scas-detections`
-4. Load all 25 scenario `DETECT.md` runbooks into Elasticsearch
+4. Load all 30 scenario `DETECT.md` runbooks into Elasticsearch
 5. Set up Kibana data views (when Kibana is ready)
 
 First run can take 2-5 minutes while Docker pulls images.
@@ -207,7 +207,7 @@ Expect `PASS` for rules count and detections after shipping.
 
 ## Part 3 - Floci (AWS emulator)
 
-Required for the optional cloud track on all 25 scenarios (S3 mirror); extended primitives on 05, 06, 11, 14, 17, 19, 23. Per-scenario detail: [Floci integration guide](../guides/FLOCI_INTEGRATION.md).
+Required for the optional cloud track on all 30 scenarios (S3 mirror); extended primitives on 05, 06, 11, 14, 17, 19, 23. Per-scenario detail: [Floci integration guide](../guides/FLOCI_INTEGRATION.md).
 
 ### Step 1: One-time Floci setup
 
@@ -321,7 +321,7 @@ Walkthrough: [Zero to Hero - Scenario 01](../scenario-guides/zero-to-hero/ZERO_T
 
 ---
 
-## Part 6 - Prove Floci works: Scenario 05 (build compromise)
+## Part 6 - Prove Floci works: Scenario 05 (privileged PR)
 
 T1 - Services
 
@@ -340,12 +340,12 @@ chmod +x infrastructure/floci/*.sh
 ./infrastructure/floci/seed.sh
 ```
 
-T2 - Run build attack
+T2 - Run the privileged PR workflow
 
 ```bash
-cd scenarios/05-build-compromise/compromised-build
-set -a && source .env.lab 2>/dev/null || source ../../_shared/lookalike-secrets.env; set +a
-npm run build
+cd scenarios/05-build-compromise
+export TESTBENCH_MODE=enabled
+./run-ci.sh
 ```
 
 T3 - Verify both tracks
@@ -372,7 +372,7 @@ More: `scenarios/05-build-compromise/FLOCI.md` · [Floci integration guide](../g
 | 9200 | Elasticsearch |
 | 5601 | Kibana |
 | 4566 | Floci (AWS emulator) |
-| 3000-3023 | Scenario mock servers (see [`scripts/setup/ports.env`](../../scripts/setup/ports.env)) |
+| 3000-3030 | Scenario mock servers (see [`scripts/setup/ports.env`](../../scripts/setup/ports.env)) |
 
 Floci uses 4566 only - it does not start floci-ui on 3000/3001, so it will not conflict with SCAS mock servers.
 
@@ -465,7 +465,7 @@ More: [FAQ](../platform/FAQ.md) · [Operations](../platform/OPERATIONS.md)
 1. [First lab quick start](./ZERO_TO_HERO.md)
 2. [Scenario catalog](../scenario-guides/CATALOG.md)
 3. [Detection & observability](../platform/DETECTION_AND_OBSERVABILITY.md)
-4. [Floci cloud-track scenarios](../guides/FLOCI_INTEGRATION.md) - all 25 (S3); extended 05, 06, 11, 14, 17, 19, 23
+4. [Floci cloud-track scenarios](../guides/FLOCI_INTEGRATION.md) - all 30 (S3); extended 05, 06, 11, 14, 17, 19, 23
 
 ---
 

@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "c3a37830-9b73-4b96-b4c7-8ba6e5b4aa9b",
+  "receiptId": "2cf7b9ba-4e35-4fd3-8826-12b059444c0d",
   "status": "current",
   "command": "deliver",
   "type": "sequence",
-  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/sequence-sc23-trivy-supply-chain-attack-20261103-192118/candidate.json",
-  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/sequence-sc23-trivy-supply-chain-attack-20261103-192118/sc23-trivy-supply-chain-attack-sequence.html",
+  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/23-trivy-supply-chain-attack/sequence/candidate.json",
+  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/23-trivy-supply-chain-attack/sequence/sc23-trivy-supply-chain-attack-sequence.html",
   "specification": {
-    "sha256": "9a5f64d10a94270211e1b3e4e272751f5caea92e15074f2f7db20c2d7fff0989",
-    "bytes": 5099
+    "sha256": "6f9076f7c80b685d883893540bfa857dd6e184978cb83979d64c657757435ab7",
+    "bytes": 5094
   },
   "artifact": {
-    "sha256": "7a6feb506a8cbac963368b0522b2bd6874c9295aa2e5c954f96e5a4e3e56d18f",
-    "bytes": 814918
+    "sha256": "f940441a2c90c42b53d074deaacb8e1fcf741eacb7cb0a0f7ca9c9e0443e7ac5",
+    "bytes": 851246
   }
 }

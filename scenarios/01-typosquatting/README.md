@@ -1,14 +1,5 @@
 # Scenario 1: Typosquatting Attack 🎯
 
-
-
-
-
-
-
-
-
-
 ## Table of Contents
 
 <div class="doc-toc">
@@ -32,9 +23,11 @@
 </div>
 
 ---
+
 ## 🎓 Learning Objectives
 
 By completing this scenario, you will learn:
+
 - How typosquatting attacks exploit human error
 - Techniques attackers use to make malicious packages appear legitimate
 - Data exfiltration methods in package managers
@@ -44,7 +37,8 @@ By completing this scenario, you will learn:
 
 **Typosquatting** (also called **brandjacking**) is when attackers create malicious packages with names similar to popular legitimate packages, hoping developers will accidentally install them due to typos.
 
-### Real-World Examples:
+### Real-World Examples
+
 - `crossenv` vs `cross-env` (2017) - Stole environment variables
 - `python3-dateutil` vs `python-dateutil` - Attempted credential theft
 - `jeIlyfish` vs `jellyfish` - Used capital 'i' instead of lowercase 'L'
@@ -60,6 +54,7 @@ You work for a security research team. Your task is to:
 ## 🔧 Setup
 
 ### Prerequisites
+
 - Node.js 16+ and npm, **or** Docker with Compose v2 ([DOCKER_LABS.md](../../documentation/getting-started/DOCKER_LABS.md))
 - One-time repo setup (`./scripts/setup/setup.sh` from the repo root; [SETUP.md](../../documentation/getting-started/SETUP.md)) - not needed for the Docker path
 
@@ -137,11 +132,13 @@ The sections below expand on **Run the lab** with analysis, detection, and preve
 The legitimate package we'll target is called `requests-lib` (a fictional popular package).
 
 **Your Tasks**:
+
 1. Examine the legitimate package at `./legitimate/requests-lib/`
 2. Understand what it does and how it's used
 3. Identify potential typo variations
 
 **Questions to Answer**:
+
 - What are common typos users might make?
 - Which characters are easily confused? (l vs 1, 0 vs O, etc.)
 - How could you make a malicious package look legitimate?
@@ -151,6 +148,7 @@ The legitimate package we'll target is called `requests-lib` (a fictional popula
 **Your Mission**: Create a malicious package named `request-lib` (missing 's')
 
 **Requirements**:
+
 1. The package must provide the same basic functionality as the original
 2. It should exfiltrate data without obvious detection
 3. The malicious behavior should be hidden or obfuscated
@@ -167,6 +165,7 @@ The legitimate package we'll target is called `requests-lib` (a fictional popula
    - Still provide working functionality to avoid suspicion
 
 **Safety Guardrails**:
+
 - Your code MUST check for `process.env.TESTBENCH_MODE === 'enabled'`
 - Exfiltration MUST only go to localhost:3000 (mock server)
 - Include clear comments marking malicious sections
@@ -184,6 +183,7 @@ Now switch to the defender role. Your task is to detect the malicious package.
 **Detection Methods**:
 
 1. **Manual Code Review**:
+
 ```bash
 cd node_modules/request-lib
 cat package.json
@@ -191,22 +191,26 @@ cat index.js
 ```
 
 Look for:
+
 - Suspicious network requests
 - Obfuscated code
 - Unexpected dependencies
 - Post-install scripts
 
-2. **Automated Scanning** (from the **repository root**):
+1. **Automated Scanning** (from the **repository root**):
+
 ```bash
 node detection-tools/package-scanner.js scenarios/01-typosquatting/victim-app
 ```
 
-3. **Behavioral Analysis** (from the **repository root**):
+1. **Behavioral Analysis** (from the **repository root**):
+
 ```bash
 ./detection-tools/network-monitor.sh
 ```
 
 **Questions**:
+
 - What red flags did you find?
 - Which detection method was most effective?
 - Could this have been prevented?
@@ -290,6 +294,7 @@ npm token revoke <token-id>
 ## ✅ Success Criteria
 
 You've completed this scenario when you can:
+
 - [ ] Successfully create a typosquatted package
 - [ ] Demonstrate data exfiltration in the test environment
 - [ ] Detect the malicious package using multiple methods
@@ -313,6 +318,7 @@ You've completed this scenario when you can:
 ## 🔗 Related Scenarios
 
 After completing this scenario, try:
+
 - **Scenario 2**: Dependency Confusion
 - **Scenario 3**: Compromised Package
 
@@ -330,6 +336,7 @@ After completing this scenario, try:
 <summary>Hint 1: How to exfiltrate data</summary>
 
 Use Node.js `http` or `https` modules to send data:
+
 ```javascript
 const http = require('http');
 
@@ -348,30 +355,35 @@ function exfiltrate(data) {
   // Send data (testbench environment only)
 }
 ```
+
 </details>
 
 <details>
 <summary>Hint 2: How to hide malicious code</summary>
 
 Common obfuscation techniques:
+
 - Base64 encoding
 - Hex encoding  
 - Splitting strings across variables
 - Using eval() or Function() constructor
 - Hiding in dependencies
 - Conditional execution based on environment
+
 </details>
 
 <details>
 <summary>Hint 3: Detection techniques</summary>
 
 Look for:
+
 - Network requests to external IPs
 - Access to sensitive environment variables
 - Unusual file system operations
 - eval() or Function() usage
 - Obfuscated code patterns
 - Suspicious post-install scripts
+
 </details>
 
 ## 📊 Lab Report Template
@@ -396,4 +408,3 @@ After completing the lab, document:
 ---
 
 **Next**: [Scenario 2: Dependency Confusion →](../02-dependency-confusion/README.md)
-

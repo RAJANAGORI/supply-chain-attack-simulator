@@ -23,7 +23,7 @@ Safety: Education only, in isolated environments. Read [Safety & ethics](#safety
 
 ## What this is
 
-Twenty-five small labs under `scenarios/` (`01-` through `25-`). Each one walks through an attack, shows how you might detect it, and points at mitigations. Same labs, two drivers: [Command Center](documentation/getting-started/COMMAND_CENTER.md) for learning and demos (`./run.sh` → `:3100`), CLI for scripts, CI, and headless debugging.
+Twenty-eight small labs under `scenarios/` (`01-` through `28-`). Each one walks through an attack, shows how you might detect it, and points at mitigations. Same labs, two drivers: [Command Center](documentation/getting-started/COMMAND_CENTER.md) for learning and demos (`./run.sh` → `:3100`), CLI for scripts, CI, and headless debugging.
 
 Command Center turns each lab into a graded exercise: a blind spot-the-attack drill before anything is labeled, a quiz gate drawn from the lab's DETECT.md, a purple-team reversal where your own blocklist has to hold, campaigns that chain labs into one intrusion, and an assessment score with a printable certificate. Learner tour: [COMMAND_CENTER.md](documentation/getting-started/COMMAND_CENTER.md). Maintainer notes: [DASHBOARD.md](documentation/platform/DASHBOARD.md).
 
@@ -52,7 +52,7 @@ For the full numbered list, see [Scenario walkthroughs](documentation/reference/
 
 ```
 supply-chain-attack-simulator/
-├── scenarios/                  # Labs 01-25
+├── scenarios/                  # Labs 01-30
 ├── malicious-packages/         # Example packages for learning
 ├── detection-tools/            # Scanners and helpers
 ├── observability/              # Optional Elasticsearch + Kibana
@@ -135,7 +135,7 @@ Each folder's README has the steps. Levels match [documentation/reference/SCENAR
 | 02 | [Dependency confusion](scenarios/02-dependency-confusion/) | Beginner |
 | 03 | [Compromised package](scenarios/03-compromised-package/) | Beginner |
 | 04 | [Malicious update](scenarios/04-malicious-update/) | Intermediate |
-| 05 | [Build system compromise](scenarios/05-build-compromise/) | Advanced |
+| 05 | [Untrusted PR on a privileged workflow](scenarios/05-build-compromise/) | Advanced |
 | 06 | [Shai-Hulud (self-replicating)](scenarios/06-sha-hulud/) | Advanced |
 | 07 | [Transitive dependency](scenarios/07-transitive-dependency/) | Intermediate |
 | 08 | [Package lock file manipulation](scenarios/08-package-lock-file-manipulation/) | Intermediate |
@@ -156,6 +156,11 @@ Each folder's README has the steps. Levels match [documentation/reference/SCENAR
 | 23 | [Trivy supply chain attack (simulation)](scenarios/23-trivy-supply-chain-attack/) | Advanced |
 | 24 | [Slopsquatting (LLM-hallucinated names)](scenarios/24-slopsquatting/) | Intermediate |
 | 25 | [Compromised reusable GitHub Action](scenarios/25-compromised-github-action/) | Advanced |
+| 26 | [Malicious MCP tool server](scenarios/26-malicious-mcp-server/) | Advanced |
+| 27 | [npm provenance bypass](scenarios/27-npm-provenance-bypass/) | Advanced |
+| 28 | [Go module confusion](scenarios/28-go-module-confusion/) | Advanced |
+| 29 | [Unsafe ML model artifact](scenarios/29-unsafe-ml-artifact/) | Advanced |
+| 30 | [Forged Git history](scenarios/30-forged-git-history/) | Advanced |
 
 ## Defense and detection
 
@@ -197,7 +202,7 @@ Start at the **[documentation index](documentation/index.md)**. Same files rende
 | Doc | Purpose |
 |-----|---------|
 | [Documentation index](documentation/index.md) | Main hub |
-| [Scenario catalog](documentation/scenario-guides/CATALOG.md) | All 25 labs |
+| [Scenario catalog](documentation/scenario-guides/CATALOG.md) | All 30 labs |
 | [Full-stack setup](documentation/getting-started/FULL_STACK_SETUP.md) | SCAS + ES + Floci |
 | [Docker labs](documentation/getting-started/DOCKER_LABS.md) | `./docker/install.sh` |
 | [First lab in 10 minutes](documentation/getting-started/ZERO_TO_HERO.md) | Short guided start |

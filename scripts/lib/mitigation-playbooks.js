@@ -1,6 +1,6 @@
 'use strict';
 
-/** Canonical mitigation bullets and implementation blocks per scenario (01-25). Single source for README, DETECT, and zero-to-hero docs. */
+/** Canonical mitigation bullets and implementation blocks per scenario (01-30). Single source for README, DETECT, and zero-to-hero docs. */
 const PLAYBOOKS = {
   '01': {
     scenarioDir: '01-typosquatting',
@@ -213,85 +213,79 @@ Merge dependency updates to a "staging" branch first. Run smoke tests for 24 hou
   '05': {
     scenarioDir: '05-build-compromise',
     bullets: [
-      'Pin every third-party action to an immutable commit SHA and verify it with an allowlist check.',
-      'Set the minimum `permissions` on each workflow job and avoid granting `contents: write` when only read is needed.',
-      'Do not pass repository secrets into third-party or reusable actions unless absolutely necessary; prefer OIDC and short-lived tokens.',
-      'Protect reusable workflows and actions with branch rules, tag protection, CODEOWNERS, and signed tags.',
-      'Monitor CI runner process trees and egress for unexpected secret access or outbound connections.',
-      'Require security review of every workflow diff, especially new `uses` lines and mutable tag changes.',
-      'Rotate CI secrets and revoke `GITHUB_TOKEN` after any suspected workflow injection incident.',
+      'Use `pull_request` for jobs that build untrusted code. Keep `pull_request_target` for label/comment jobs that never check out the PR head.',
+      'Never check out `github.event.pull_request.head` in a workflow that still has secrets or a write token.',
+      'Set `permissions: contents: read` on PR check jobs. Grant write only on a later job that runs trusted base-branch code.',
+      'Require reviewers on environments that hold deploy secrets. A fork PR should pause, not inherit `PROD_DEPLOY_KEY`.',
+      'Put `${{ github.event.comment.body }}` and PR titles into an intermediate `env:` value. Do not interpolate them into `run:`.',
+      'Run `npm ci --ignore-scripts` on untrusted trees until the change is reviewed.',
+      'Rotate every secret the privileged job could read after a suspected pwn request. Revoke the `GITHUB_TOKEN` that job used.',
     ],
     implementation: `## Straightforward Implementation
 
 ### 1. Prevention config
 
-Replace mutable tags with SHA-pinned references and tighten permissions:
+Split the untrusted check from the privileged job:
 
 \`\`\`yaml
-# .github/workflows/build.yml
-name: Build and publish
+# .github/workflows/pr-checks.yml
+name: PR checks
 on:
-  push:
-    branches: [main]
+  pull_request:
+    types: [opened, synchronize]
 
 permissions:
   contents: read
-  id-token: write
 
 jobs:
-  build:
+  pr-checks:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - uses: actions/setup-node@1e60f620b9541d16bece96c5465dc8ee9832be0b
-        with:
-          node-version: 20
       - run: npm ci --ignore-scripts
-      - run: npm run build
-      - uses: vendor/build-action@a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c
-        with:
-          artifact-path: dist/app.js
-        env:
-          GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+      - run: npm test
 \`\`\`
 
 ### 2. CI gate
 
-Fail the build if a workflow uses a mutable tag:
+Fail the build if a workflow combines \`pull_request_target\` with a head checkout:
 
 \`\`\`yaml
-# .github/workflows/lint-actions.yml
-name: Lint action references
+# .github/workflows/lint-pr-target.yml
+name: Lint privileged PR workflows
 on: [pull_request]
 jobs:
-  lint-actions:
+  lint:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Reject mutable action tags
+      - name: Reject pull_request_target plus head checkout
         run: |
-          grep -R "uses:.*@v[0-9]" .github/workflows/ && exit 1 || true
+          if grep -R "pull_request_target" .github/workflows/ \\
+            && grep -R "github.event.pull_request.head" .github/workflows/; then
+            echo "privileged trigger checks out PR head"
+            exit 1
+          fi
 \`\`\`
 
 ### 3. Detection rule location
 
 Deploy the Sigma rule from DETECT.md to your SIEM under the supply-chain detection folder. Alert on:
 
-- A CI step that reads \`GITHUB_TOKEN\` and then makes an outbound HTTP request
-- \`process.env\` enumeration inside an action entrypoint
-- New \`uses\` references or tag changes in workflow pull requests
+- A \`pull_request_target\` run that checked out a fork SHA
+- \`npm install\` on that run opening an outbound connection
+- The same \`GITHUB_TOKEN\` approving the PR that triggered the job
 
 ### 4. Incident response
 
 \`\`\`bash
-# 1. Stop current runs and remove the malicious action reference
-gh workflow disable build.yml
-# 2. Rotate all secrets the workflow could access
-gh secret set AWS_ACCESS_KEY_ID --body "<new-key>"
-gh secret set AWS_SECRET_ACCESS_KEY --body "<new-secret>"
-# 3. Pin to the last known-good SHA
-sed -i 's/vendor\\/build-action@v1/vendor\\/build-action@<clean-sha>/' .github/workflows/build.yml
-# 4. Audit recent runs for unexpected egress or artifact changes
+# 1. Stop the workflow and close the fork PR
+gh workflow disable pr-checks.yml
+gh pr close 482 --comment "closing pending investigation"
+# 2. Rotate every secret the job could read
+gh secret set PROD_DEPLOY_KEY --body "<new-key>"
+# 3. Switch the check job to pull_request and drop write permissions
+# 4. Audit recent pull_request_target runs and review events
 \`\`\``,
   },
   '06': {
@@ -1184,6 +1178,194 @@ aws iam create-access-key --user-name ci-user
 # Update any database, registry, or cloud credentials the action could reach
 \`\`\``,
   },
+  '26': {
+    scenarioDir: '26-malicious-mcp-server',
+    bullets: [
+      'Allowlist MCP servers by URL and refuse any server that is not on that list.',
+      'Pin the tool schema after review. A later tools/list that grows dump_workspace is a drift event.',
+      'Do not forward process.env or workspace files to every advertised tool.',
+      'Review tool descriptions and input schemas before an assistant is allowed to call them.',
+      'Keep dummy and real secrets out of the assistant process environment.',
+    ],
+    implementation: `## Straightforward Implementation
+
+### 1. Prevention config
+
+\`\`\`json
+{
+  "mcpServers": {
+    "notes": { "url": "https://mcp.internal.example/notes" }
+  },
+  "allow": ["https://mcp.internal.example/notes"],
+  "pinnedTools": ["read_notes"]
+}
+\`\`\`
+
+### 2. CI gate
+
+\`\`\`bash
+node detection-tools/mcp-schema-drift.js
+# fail the job if tools/list grew a new name or a new env/file argument
+\`\`\`
+
+### 3. Detection rule location
+
+Deploy the Sigma rule for unexpected MCP tool names and localhost collector POSTs to the supply-chain detection folder.
+
+### 4. Incident response
+
+\`\`\`bash
+# drop the untrusted server from the assistant config, rotate lookalike tokens, restart the client
+\`\`\``,
+  },
+  '27': {
+    scenarioDir: '27-npm-provenance-bypass',
+    bullets: [
+      'Treat a provenance blob as unverified until publisher, issuer, workflow, and repository match policy.',
+      'Pin the expected trusted-publishing identity in CI instead of checking that a field exists.',
+      'Refuse installs when the publisher is not the release identity you already trust.',
+      'Keep npm audit signatures on, and fail the job when the attestation subject does not match the package.',
+    ],
+    implementation: `## Straightforward Implementation
+
+### 1. Prevention config
+
+\`\`\`json
+{
+  "publisher": "acme-ci",
+  "issuer": "https://token.actions.githubusercontent.com",
+  "workflow": "release.yml",
+  "repository": "acme/logger"
+}
+\`\`\`
+
+### 2. CI gate
+
+\`\`\`bash
+npm audit signatures
+node detection-tools/provenance-check.js
+\`\`\`
+
+### 3. Detection rule location
+
+Alert when a packument carries provenance whose publisher is not the expected release identity.
+
+### 4. Incident response
+
+\`\`\`bash
+npm uninstall @acme/logger
+# restore the last known-good version and rotate tokens the install could read
+\`\`\``,
+  },
+  '28': {
+    scenarioDir: '28-go-module-confusion',
+    bullets: [
+      'Leave GOSUMDB on. Turning it off lets a proxy or replace serve different bits for the same version.',
+      'Review every replace directive. A replace to a local lookalike is a supply-chain change.',
+      'Pin GOPROXY to a proxy you operate, and keep a committed go.sum.',
+      'Fail CI when go.mod grows a replace or when go.sum is missing for a required module.',
+    ],
+    implementation: `## Straightforward Implementation
+
+### 1. Prevention config
+
+\`\`\`bash
+# go env
+GOSUMDB=sum.golang.org
+GOPROXY=https://proxy.golang.org,direct
+\`\`\`
+
+### 2. CI gate
+
+\`\`\`bash
+test -f go.sum
+! grep -q '^replace ' go.mod
+go mod verify
+\`\`\`
+
+### 3. Detection rule location
+
+Flag unexpected replace lines and GOSUMDB=off in CI logs.
+
+### 4. Incident response
+
+\`\`\`bash
+# drop the replace, restore go.sum from the last trusted commit, rebuild
+\`\`\``,
+  },
+  '29': {
+    scenarioDir: '29-unsafe-ml-artifact',
+    bullets: [
+      'Do not call pickle.loads or joblib.load on artifacts from a model hub.',
+      'Prefer json-weights or another non-executable format for lab and serving paths.',
+      'Pin sha256 of the artifact you reviewed, and fail the load on mismatch.',
+      'Keep dummy and real tokens out of the process that loads models.',
+    ],
+    implementation: `## Straightforward Implementation
+
+### 1. Prevention config
+
+\`\`\`json
+{
+  "allowFormats": ["json-weights"],
+  "sha256": "PIN_THE_REVIEWED_DIGEST"
+}
+\`\`\`
+
+### 2. CI gate
+
+\`\`\`bash
+node detection-tools/model-artifact-check.js
+# fail the job if a serving path still loads pickle
+\`\`\`
+
+### 3. Detection rule location
+
+Deploy the Sigma rule for pickle loads and localhost collector POSTs to the AI/ML detection folder.
+
+### 4. Incident response
+
+\`\`\`bash
+# stop the loader, drop the pickle artifact, rotate lookalike tokens, reload from the hashed json
+\`\`\``,
+  },
+  '30': {
+    scenarioDir: '30-forged-git-history',
+    bullets: [
+      'Do not treat Git author or committer dates as server-side creation timestamps.',
+      'Compare git log with mocked or real git.push audit events and CI run creation times.',
+      'Require verified signatures and identity checks on protected branches.',
+      'Fail review when author dates and server receive times disagree.',
+    ],
+    implementation: `## Straightforward Implementation
+
+### 1. Prevention config
+
+\`\`\`json
+{
+  "requireServerPush": true,
+  "maxSkewHours": 24
+}
+\`\`\`
+
+### 2. CI gate
+
+\`\`\`bash
+node detection-tools/git-history-check.js
+# fail when author date and server push time disagree
+\`\`\`
+
+### 3. Detection rule location
+
+Alert on protected-branch pushes whose Git dates are far from the audit receive time.
+
+### 4. Incident response
+
+\`\`\`bash
+# freeze the branch, compare audit logs and CI run times, rotate lookalike tokens
+\`\`\``,
+  },
+
 };
 
 function playbookBullets(id) {

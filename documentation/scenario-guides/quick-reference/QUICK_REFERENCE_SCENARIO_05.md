@@ -1,12 +1,6 @@
-# 🚀 Quick Reference Card - Scenario 5: Build System Compromise
+# Quick Reference Card - Scenario 5: Untrusted PR on a privileged workflow
 
 Use this as your runbook for Scenario 5 when you are teaching live or practicing quickly.
-
-
-
-
-
-
 
 
 
@@ -14,152 +8,92 @@ Use this as your runbook for Scenario 5 when you are teaching live or practicing
 
 <div class="doc-toc">
 
-- [📋 Initial Setup](#📋-initial-setup)
-- [🎯 Attack Execution](#🎯-attack-execution)
-- [🔍 Detection Commands](#🔍-detection-commands)
-- [🛡️ Prevention Commands](#🛡️-prevention-commands)
-- [📁 Important File Locations](#📁-important-file-locations)
-- [🛠️ Useful Commands](#🛠️-useful-commands)
-- [🆘 Quick Troubleshooting](#🆘-quick-troubleshooting)
-- [📚 Documentation Links](#📚-documentation-links)
-- [💡 Key Concepts](#💡-key-concepts)
+- [Initial Setup](#initial-setup)
+- [Attack Execution](#attack-execution)
+- [Detection Commands](#detection-commands)
+- [Prevention Commands](#prevention-commands)
+- [Important File Locations](#important-file-locations)
+- [Useful Commands](#useful-commands)
+- [Quick Troubleshooting](#quick-troubleshooting)
+- [Documentation Links](#documentation-links)
+- [Key Concepts](#key-concepts)
 
 </div>
 
 ---
-## 📋 Initial Setup
+## Initial Setup
 
 ```bash
-# 1. Navigate to scenario
 cd scenarios/05-build-compromise
-
-# 2. Enable testbench mode
 export TESTBENCH_MODE=enabled
-
-# 3. Run scenario setup
 ./setup.sh
 ```
 
-## 🎯 Attack Execution
+## Attack Execution
 
 ```bash
-# 1. Start mock server (from scenario root - run ./setup.sh first)
 node infrastructure/mock-server.js &
 
-# 2. Run legitimate build
-cd legitimate-build
-npm run build
-
-# 3. Run compromised build
-cd ../compromised-build
 export TESTBENCH_MODE=enabled
-export AWS_ACCESS_KEY_ID=test-key-12345
-export AWS_SECRET_ACCESS_KEY=test-secret-67890
-export DATABASE_PASSWORD=super-secret-password
-npm run build
+./run-ci.sh
 
-# 4. Check captured data
-curl http://localhost:3000/captured-data
-
-# 5. Use compromised artifacts
-cp dist/* ../victim-app/dist/
-cd ../victim-app
-export TESTBENCH_MODE=enabled
-npm start
+curl -s http://127.0.0.1:3000/captured-data
+curl -s http://127.0.0.1:3000/api/audit-log
 ```
 
-## 🔍 Detection Commands
+## Detection Commands
 
 ```bash
-# Compare build scripts
-diff legitimate-build/build.sh compromised-build/build.sh
-
-# Check for suspicious commands
-grep -n "curl\|wget\|http\|eval" compromised-build/build.sh
-
-# Compare artifacts
-diff legitimate-build/dist/ compromised-build/dist/
-
-# Check for suspicious code in artifacts
-grep -r "http\|process.env\|eval" compromised-build/dist/
-
-# Run secret monitor
-cd detection-tools
-node secret-monitor.js ../compromised-build
+cat victim-app/.github/workflows/pr-checks.yml
+node detection-tools/workflow-injection-scanner.js victim-app
 ```
 
-## 🛡️ Prevention Commands
+## Prevention Commands
 
 ```bash
-# Build script integrity
-sha256sum build.sh > build.sh.sha256
-sha256sum -c build.sh.sha256
-
-# Artifact verification
-sha256sum dist/* > artifacts.sha256
-
-# Code signing
-gpg --sign dist/app.js
-gpg --verify dist/app.js.asc
+# Untrusted checks belong on pull_request with contents: read
+# Require reviewers on environment: production
+# After dropping pull-requests: write, the mock review returns 403
 ```
 
-## 📁 Important File Locations
+## Important File Locations
 
 ```text
 scenarios/05-build-compromise/
-├── infrastructure/mock-server.js  # After ./setup.sh - exfil receiver
-├── legitimate-build/          # Legitimate build configuration
-│   ├── build.sh               # Clean build script
-│   └── dist/                  # Clean artifacts
-├── compromised-build/          # Compromised build configuration
-│   ├── build.sh               # Malicious build script
-│   └── dist/                  # Compromised artifacts
-├── victim-app/                 # Victim application
-└── detection-tools/            # Detection scripts
+├── victim-app/.github/workflows/pr-checks.yml
+├── victim-app/.github/workflows/comment-bot.yml
+├── attacker-pr/
+├── infrastructure/mock-server.js
+├── infrastructure/github-environments.json
+└── detection-tools/workflow-injection-scanner.js
 ```
 
-## 🛠️ Useful Commands
+## Useful Commands
 
 ```bash
-# View build scripts
-cat legitimate-build/build.sh
-cat compromised-build/build.sh
-
-# Check build artifacts
-ls -la legitimate-build/dist/
-ls -la compromised-build/dist/
-
-# View artifact contents
-cat legitimate-build/dist/app.js
-cat compromised-build/dist/app.js
-
-# Monitor build process
-npm run build --verbose
+cat attacker-pr/package.json
+cat attacker-pr/tools/preflight.js
+./reset.sh
 ```
 
-## 🆘 Quick Troubleshooting
+## Quick Troubleshooting
 
 | Problem | Solution |
 |---------|----------|
-| Build script not executable | `chmod +x build.sh` |
-| No data captured | Check TESTBENCH_MODE, verify mock server, check env vars |
-| Artifacts not created | Check build script, verify permissions |
+| No data captured | Check TESTBENCH_MODE, mock server on 127.0.0.1:3000, lookalike secrets |
+| Job paused | production has required reviewers; that is the control holding |
+| Review returns 403 | write permissions were dropped; that is the other control holding |
+| Port 3000 busy | stop the other listener, or bind only this lab's mock to 127.0.0.1 |
 
-## 📚 Documentation Links
-
-If you need more context than the commands above, these are the right deep links.
+## Documentation Links
 
 - Full Guide: `documentation/scenario-guides/zero-to-hero/ZERO_TO_HERO_SCENARIO_05.md`
 - Scenario README: `scenarios/05-build-compromise/README.md`
-- Setup Guide: `documentation/getting-started/SETUP.md`
-- Best Practices: `documentation/platform/BEST_PRACTICES.md`
+- DETECT: `scenarios/05-build-compromise/DETECT.md`
 
-## 💡 Key Concepts
+## Key Concepts
 
-- **Build System Compromise**: CI/CD pipeline attacks
-- **Build Script Injection**: Malicious code in build scripts
-- **Secret Theft**: Harvesting build-time environment variables
-- **Artifact Poisoning**: Malicious code in compiled artifacts
-- **Detection**: Monitor build scripts, artifacts, secret access
-- **Prevention**: Build script integrity, artifact verification, secret management, build isolation
-
+- **pwn request**: pull_request_target plus head checkout
+- **Token reuse**: stolen GITHUB_TOKEN approves the same PR
+- **Environment gate**: required reviewers pause the fork job
+- **Lab 25**: mutable action tags, a different CI failure

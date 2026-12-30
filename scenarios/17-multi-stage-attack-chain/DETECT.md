@@ -1,6 +1,7 @@
 # Detection Runbook: Scenario 17 (Multi-Stage Attack Chain)
 
 ## IOCs
+
 - Stage 1 indicator: dependency install followed by unexpected outbound beacon or file write.
 - Stage 2 indicator: CI token or `.npmrc` secret read and exfiltrated.
 - Stage 3 indicator: registry publish event using the stolen token.
@@ -8,11 +9,13 @@
 - Capture events to `127.0.0.1:3017`.
 
 ## Sample Log Lines
+
 ```json
 {"scenario_id":"17","event_type":"stage_transition","source":"stage2-compromised-lib","destination":"127.0.0.1:3017","timestamp_utc":"2026-04-20T13:20:00Z"}
 ```
 
 ## Sigma (example)
+
 ```yaml
 title: Multi-Stage Supply Chain Correlation
 detection:
@@ -27,6 +30,7 @@ level: high
 ```
 
 ## YARA-like Text Rule (example)
+
 ```text
 rule Multi_Stage_Attack_IOC {
   strings:
@@ -39,12 +43,13 @@ rule Multi_Stage_Attack_IOC {
 ```
 
 ## EDR/SIEM What To Expect
+
 - Individual low-signal alerts combine into high-confidence chain.
 - Correlator output from `multi-stage-correlator.js`.
 - Timeline evidence in `infrastructure/captured-data.json`.
 
-
 ## Floci (optional cloud track)
+
 - Unexpected `PutObject` under `s3://scas-sc17-artifacts/` when `SCAS_FLOCI_ENABLED=1`.
 - Verify: `./infrastructure/floci/verify.sh` or `detection-tools/floci/s3-exfil-check.sh 17`.
 

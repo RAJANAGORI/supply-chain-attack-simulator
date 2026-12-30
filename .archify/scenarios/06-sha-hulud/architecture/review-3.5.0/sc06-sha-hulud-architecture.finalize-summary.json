@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/06-sha-hulud/architecture/candidate.json",
+    "sha256": "4afcfe7d83611e3e507e23a7f96160ffd74d33065dcd41ad2b63136871e2ced8",
+    "bytes": 11918
+  },
+  "artifact": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/06-sha-hulud/architecture/sc06-sha-hulud-architecture.html",
+    "sha256": "cd60f218dc42b05914610fac731d7ffa6325a6c730025fb16bb077907a5e92ed",
+    "bytes": 846746
+  },
+  "gates": {
+    "validate": "fail",
+    "deliver": "not-run",
+    "check": "not-run",
+    "browser-check": "not-run"
+  },
+  "failedStage": "validate",
+  "diagnostics": [
+    {
+      "code": "composition/label-gap",
+      "severity": "error",
+      "message": "Label \"POST /backdoor-pr x4\" has only 80px between \"worm\" and \"github-sim\"; it needs at least 122px to stay beside its route — increase that clear gap or place the connected nodes on another readable row, preserving the label.",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 9,
+        "id": "worm-backdoor",
+        "from": "worm",
+        "to": "github-sim"
+      },
+      "evidence": {
+        "clearGapPx": 80,
+        "minimumGapPx": 122,
+        "labelWidthPx": 106,
+        "obstacles": [
+          "worm",
+          "github-sim"
+        ]
+      },
+      "supportedFixes": [
+        "increase the clear gap between the connected nodes to at least 122px",
+        "reposition the connected nodes together while preserving the full relationship label"
+      ]
+    },
+    {
+      "code": "composition/label-route-clearance",
+      "severity": "error",
+      "message": "[composition/label-route-clearance] showcase architecture label \"POST /backdoor-pr x4\" on connections[9] id \"worm-backdoor\" \"worm\" -> \"github-sim\" label \"POST /backdoor-pr x4\" is 0px from connections[10] id \"worm-complete\" \"worm\" -> \"harvester\" label \"POST propagation_complete\" segment 0 [740, 331] -> [764, 331] (label rect [727, 325, 106, 14]; minimum 4px) — if the authored fromSide/toSide/labelDy are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust labelAt, labelDx, labelDy, or labelSegment; otherwise adjust the other relationship route/via/channel.",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 9,
+        "id": "worm-backdoor",
+        "from": "worm",
+        "to": "github-sim"
+      },
+      "evidence": {
+        "label": "POST /backdoor-pr x4",
+        "otherRelationship": {
+          "diagramType": "architecture",
+          "collection": "connections",
+          "index": 10,
+          "id": "worm-complete",
+          "from": "worm",
+          "to": "harvester"
+        },
+        "segmentIndex": 0,
+        "clearancePx": 0,
+        "minimumPx": 4,
+        "labelRect": {
+          "relation": {
+            "id": "worm-backdoor",
+            "from": "worm",
+            "to": "github-sim",
+            "label": "POST /backdoor-pr x4",
+            "fromSide": "right",
+            "toSide": "left"
+          },
+          "relationIndex": 9,
+          "label": "POST /backdoor-pr x4",
+          "x": 727,
+          "y": 325,
+          "width": 106,
+          "height": 14,
+          "lx": 780,
+          "ly": 335,
+          "parts": null
+        },
+        "from": [
+          740,
+          331
+        ],
+        "to": [
+          764,
+          331
+        ]
+      },
+      "supportedFixes": [
+        "if the authored fromSide/toSide/labelDy are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust labelAt, labelDx, labelDy, or labelSegment; otherwise adjust the other relationship route/via/channel"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 2,
+    "shown": 2,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/06-sha-hulud/architecture/review-3.5.0/sc06-sha-hulud-architecture.finalize.json",
+    "summaryReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/06-sha-hulud/architecture/review-3.5.0/sc06-sha-hulud-architecture.finalize-summary.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.5.0",
+    "availableVersion": "3.5.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-30T15:18:00.019Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 454,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "nextAction": {
+    "action": "edit-in-place",
+    "candidate": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/06-sha-hulud/architecture/candidate.json",
+    "constraint": "Preserve unaffected semantics and geometry; apply each diagnostic's supportedFixes, or the fix its message names, and do not replace the whole candidate.",
+    "then": "finalize-once"
+  }
+}

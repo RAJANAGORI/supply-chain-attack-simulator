@@ -73,9 +73,13 @@ For teaching consistency, use `documentation/modules/MODULE_TEMPLATE.md` when wr
 1. Create or update the scenario directory under `scenarios/`.
 2. Include a complete `README.md` with objectives, setup, attack flow, detection, and mitigations.
 3. Add a `## Mitigation Playbook` section to the scenario `README.md` and a `## Mitigation` section to `DETECT.md` (see **Documentation maintenance** below).
-4. Ensure all simulated malicious behavior is testbench-gated and local-only.
-5. Add or update any scenario-specific detection scripts.
-6. Validate your scenario end-to-end locally.
+4. Ship `lesson.yaml` for Command Center. Commands stay in `apps/control-plane/src/registry/scenarios.ts`.
+5. Ensure all simulated malicious behavior is testbench-gated and local-only.
+6. Add or update any scenario-specific detection scripts.
+7. Smoke the touched lab, then run `node scripts/docs/check-info-consistency.js` and `node scripts/docs/check-lesson-yaml.js`.
+8. Validate your scenario end-to-end locally.
+
+Scenario PRs need a human safety review. Intentional lab mechanics are not vulnerabilities unless they escape localhost or skip `TESTBENCH_MODE`. Do not send AI-generated complete scenario trees (#94 stays parked). Ground any coach in captures, DETECT.md, and current evidence.
 
 ## Documentation maintenance
 

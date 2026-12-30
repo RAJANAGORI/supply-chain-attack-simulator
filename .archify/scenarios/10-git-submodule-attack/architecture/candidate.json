@@ -154,7 +154,7 @@
       "sublabel": "postinstall.sh hook",
       "tag": "hidden",
       "pos": [
-        480,
+        600,
         280
       ],
       "size": [
@@ -176,7 +176,7 @@
       "label": "Mock C2 server",
       "sublabel": ":3000 POST /collect",
       "pos": [
-        710,
+        940,
         280
       ],
       "size": [
@@ -198,7 +198,7 @@
       "label": "captured-data.json",
       "sublabel": "submodule exfil",
       "pos": [
-        940,
+        1170,
         280
       ],
       "size": [

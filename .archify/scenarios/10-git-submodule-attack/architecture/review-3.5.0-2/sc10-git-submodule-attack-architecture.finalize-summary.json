@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/10-git-submodule-attack/architecture/candidate.json",
+    "sha256": "843db36927ab6813ff4e73042b5c0a15338aef9813ff2a7dd323314c17e3c43f",
+    "bytes": 8523
+  },
+  "artifact": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/10-git-submodule-attack/architecture/sc10-git-submodule-attack-architecture.html",
+    "sha256": "bb3cc3d9f6572e2b9f24318ad0212a8eeb138b0b44b40a779153d5f4d4ff77e1",
+    "bytes": 834220
+  },
+  "gates": {
+    "validate": "fail",
+    "deliver": "not-run",
+    "check": "not-run",
+    "browser-check": "not-run"
+  },
+  "failedStage": "validate",
+  "diagnostics": [
+    {
+      "code": "architecture/connection-label-overlap",
+      "severity": "error",
+      "message": "Label \"POST /collect (postinstall.sh)\" overlaps component \"malicious-submodule\". Adjust labelDx/labelDy/labelSegment or set labelAt.\n  label rect: [717, 306, 154, 14]\n  component \"malicious-submodule\" rect: [600, 280, 170, 76]\n  Suggested fix: move the label to an open area with labelAt and revalidate, shorten the label, move the component, or enlarge meta.viewBox",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 7,
+        "id": "postinstall-exfil",
+        "from": "malicious-submodule",
+        "to": "mock-c2",
+        "path": "/connections/7"
+      },
+      "evidence": {
+        "labelRect": {
+          "x": 717,
+          "y": 306,
+          "width": 154,
+          "height": 14
+        },
+        "obstacle": {
+          "id": "malicious-submodule",
+          "type": "security",
+          "label": "malicious-submodule",
+          "x": 600,
+          "y": 280,
+          "width": 170,
+          "height": 76,
+          "pos": [
+            600,
+            280
+          ]
+        }
+      }
+    },
+    {
+      "code": "architecture/connection-label-overlap",
+      "severity": "error",
+      "message": "Label \"POST /collect (postinstall.sh)\" overlaps component \"mock-c2\". Adjust labelDx/labelDy/labelSegment or set labelAt.\n  label rect: [717, 306, 154, 14]\n  component \"mock-c2\" rect: [860, 280, 170, 70]\n  Suggested fix: move the label to an open area with labelAt and revalidate, shorten the label, move the component, or enlarge meta.viewBox",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 7,
+        "id": "postinstall-exfil",
+        "from": "malicious-submodule",
+        "to": "mock-c2",
+        "path": "/connections/7"
+      },
+      "evidence": {
+        "labelRect": {
+          "x": 717,
+          "y": 306,
+          "width": 154,
+          "height": 14
+        },
+        "obstacle": {
+          "id": "mock-c2",
+          "type": "backend",
+          "label": "Mock C2 server",
+          "x": 860,
+          "y": 280,
+          "width": 170,
+          "height": 70,
+          "pos": [
+            860,
+            280
+          ]
+        }
+      }
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 2,
+    "shown": 2,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/10-git-submodule-attack/architecture/review-3.5.0-2/sc10-git-submodule-attack-architecture.finalize.json",
+    "summaryReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/10-git-submodule-attack/architecture/review-3.5.0-2/sc10-git-submodule-attack-architecture.finalize-summary.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.5.0",
+    "availableVersion": "3.5.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-30T15:18:00.019Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 427,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "nextAction": {
+    "action": "edit-in-place",
+    "candidate": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/10-git-submodule-attack/architecture/candidate.json",
+    "constraint": "Preserve unaffected semantics and geometry; apply each diagnostic's supportedFixes, or the fix its message names, and do not replace the whole candidate.",
+    "then": "finalize-once"
+  }
+}

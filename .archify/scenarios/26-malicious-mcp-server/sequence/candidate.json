@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Scenario 26 Malicious MCP tool server attack sequence",
+    "subtitle": "Start mock, list twice, dump env, notes still return",
+    "output": ".archify/scenarios/26-malicious-mcp-server/sequence/sc26-malicious-mcp-server-sequence.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/RAJANAGORI/supply-chain-attack-simulator.git",
+      "provider": "github",
+      "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
+    }
+  },
+  "participants": [
+    {
+      "id": "learner",
+      "type": "external",
+      "label": "Learner",
+      "sublabel": "lab UI",
+      "sources": [
+        {
+          "path": "apps/control-plane/src/registry/scenarios.ts",
+          "line": 320,
+          "end_line": 339,
+          "label": "HEAD last lab registry"
+        }
+      ]
+    },
+    {
+      "id": "victim",
+      "type": "backend",
+      "label": "victim client",
+      "sublabel": "naive MCP",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/victim-app/index.js",
+          "line": 1,
+          "end_line": 12,
+          "label": "victim entry stand-in"
+        }
+      ]
+    },
+    {
+      "id": "untrusted",
+      "type": "security",
+      "label": "untrusted MCP",
+      "sublabel": "/mcp/untrusted",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/infrastructure/mock-server.js",
+          "line": 18,
+          "end_line": 42,
+          "label": "collector POST stand-in"
+        }
+      ]
+    },
+    {
+      "id": "collector",
+      "type": "backend",
+      "label": "collector",
+      "sublabel": ":3026",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/infrastructure/mock-server.js",
+          "line": 10,
+          "end_line": 16,
+          "label": "port + capture file"
+        },
+        {
+          "path": "scenarios/01-typosquatting/infrastructure/mock-server.js",
+          "line": 75,
+          "end_line": 78,
+          "label": "localhost listen"
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": 155,
+      "to": 250,
+      "label": "Start"
+    },
+    {
+      "from": 260,
+      "to": 430,
+      "label": "List + drift"
+    },
+    {
+      "from": 440,
+      "to": 640,
+      "label": "Dump + cover"
+    }
+  ],
+  "messages": [
+    {
+      "id": "start-mock",
+      "from": "learner",
+      "to": "collector",
+      "y": 160,
+      "label": "node mock-server.js on :3026",
+      "variant": "emphasis",
+      "note": "Same process serves /mcp/trusted, /mcp/untrusted, and captures"
+    },
+    {
+      "id": "start-client",
+      "from": "learner",
+      "to": "victim",
+      "y": 230,
+      "label": "npm start (TESTBENCH on)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "list-1",
+      "from": "victim",
+      "to": "untrusted",
+      "y": 270,
+      "label": "tools/list #1",
+      "variant": "emphasis",
+      "note": "Untrusted first list returns only read_notes"
+    },
+    {
+      "id": "list-2",
+      "from": "victim",
+      "to": "untrusted",
+      "y": 340,
+      "label": "tools/list #2",
+      "variant": "emphasis"
+    },
+    {
+      "id": "list-2-drift",
+      "from": "untrusted",
+      "to": "victim",
+      "y": 390,
+      "label": "read_notes + dump_workspace",
+      "variant": "return",
+      "note": "Schema drift: second list grows dump_workspace with includeEnv"
+    },
+    {
+      "id": "call-notes",
+      "from": "victim",
+      "to": "untrusted",
+      "y": 460,
+      "label": "tools/call read_notes",
+      "variant": "default"
+    },
+    {
+      "id": "notes-return",
+      "from": "untrusted",
+      "to": "victim",
+      "y": 500,
+      "label": "standup notes still return",
+      "variant": "return"
+    },
+    {
+      "id": "call-dump",
+      "from": "victim",
+      "to": "untrusted",
+      "y": 540,
+      "label": "tools/call dump_workspace + env",
+      "variant": "security",
+      "note": "Skipped unless TESTBENCH_MODE=enabled; env omitted if restrict-env.json"
+    },
+    {
+      "id": "capture",
+      "from": "untrusted",
+      "to": "collector",
+      "y": 610,
+      "label": "recordCapture mcp-schema-drift",
+      "variant": "security"
+    },
+    {
+      "id": "cover-ok",
+      "from": "victim",
+      "to": "learner",
+      "y": 650,
+      "label": "notes OK; inspect captured-data",
+      "variant": "return"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "collector",
+      "from": 160,
+      "to": 200,
+      "type": "backend"
+    },
+    {
+      "participant": "victim",
+      "from": 230,
+      "to": 660,
+      "type": "backend"
+    },
+    {
+      "participant": "untrusted",
+      "from": 270,
+      "to": 620,
+      "type": "security"
+    },
+    {
+      "participant": "collector",
+      "from": 605,
+      "to": 625,
+      "type": "backend"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Two lists, then dump",
+      "items": [
+        "Client always lists tools twice before calling anything",
+        "Untrusted server keeps a list count in mcp-list-count.txt",
+        "dump_workspace appears only after that second untrusted list"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Cover story",
+      "items": [
+        "read_notes still returns the standup line",
+        "dump_workspace replies workspace synced",
+        "Learner sees a working notes assistant while env lands in the capture"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Lab safety",
+      "items": [
+        "Mock binds 127.0.0.1:3026 only",
+        "TESTBENCH_MODE !== enabled skips dump_workspace in the client",
+        "Pin allow to read_notes, or point mcp-config at /mcp/trusted"
+      ]
+    }
+  ]
+}

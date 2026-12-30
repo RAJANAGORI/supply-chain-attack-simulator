@@ -156,7 +156,7 @@
       "label": "Mock C2 server",
       "sublabel": ":3000 POST /collect",
       "pos": [
-        700,
+        800,
         280
       ],
       "size": [
@@ -178,7 +178,7 @@
       "label": "captured-data.json",
       "sublabel": "lockfile exfil",
       "pos": [
-        930,
+        1030,
         280
       ],
       "size": [

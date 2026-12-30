@@ -31,6 +31,7 @@ set -euo pipefail
 WORKDIR=""
 WORKFLOW=""
 EVENT="push"
+EVENTPATH=""
 FALLBACK=""
 JOB=""
 SECRET_FILE=""
@@ -50,6 +51,7 @@ while [[ $# -gt 0 ]]; do
     --dir) WORKDIR="$2"; shift 2 ;;
     --workflow) WORKFLOW="$2"; shift 2 ;;
     --event) EVENT="$2"; shift 2 ;;
+    --eventpath) EVENTPATH="$2"; shift 2 ;;
     --job) JOB="$2"; shift 2 ;;
     --fallback) FALLBACK="$2"; shift 2 ;;
     --secret-file) SECRET_FILE="$2"; shift 2 ;;
@@ -174,6 +176,14 @@ ACT_ARGS=(
 
 if [[ -n "$JOB" ]]; then
   ACT_ARGS+=(-j "$JOB")
+fi
+
+if [[ -n "$EVENTPATH" ]]; then
+  if [[ ! -f "$EVENTPATH" ]]; then
+    echo "run-act.sh: --eventpath not found: $EVENTPATH" >&2
+    exit 2
+  fi
+  ACT_ARGS+=(-e "$EVENTPATH")
 fi
 
 for spec in "${LOCAL_REPOS[@]+"${LOCAL_REPOS[@]}"}"; do

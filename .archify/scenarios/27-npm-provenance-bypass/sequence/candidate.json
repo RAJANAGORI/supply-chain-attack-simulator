@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Scenario 27 npm provenance bypass attack sequence",
+    "subtitle": "Fetch packument, naive present check, forged artifact, require() beacon, app still logs",
+    "output": ".archify/scenarios/27-npm-provenance-bypass/sequence/sc27-npm-provenance-bypass-sequence.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/RAJANAGORI/supply-chain-attack-simulator.git",
+      "provider": "github",
+      "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
+    }
+  },
+  "participants": [
+    {
+      "id": "learner",
+      "type": "external",
+      "label": "Learner",
+      "sublabel": "lab UI",
+      "sources": [
+        {
+          "path": "apps/control-plane/src/registry/scenarios.ts",
+          "line": 320,
+          "end_line": 339,
+          "label": "HEAD last lab registry"
+        }
+      ]
+    },
+    {
+      "id": "victim",
+      "type": "backend",
+      "label": "victim installer",
+      "sublabel": "naive present check",
+      "sources": [
+        {
+          "path": "scenarios/09-package-signing-bypass/victim-app/index.js",
+          "line": 11,
+          "end_line": 11,
+          "label": "HEAD stand-in: victim require"
+        },
+        {
+          "path": "scenarios/09-package-signing-bypass/victim-app/package.json",
+          "line": 6,
+          "end_line": 8,
+          "label": "HEAD stand-in: npm start"
+        }
+      ]
+    },
+    {
+      "id": "registry",
+      "type": "backend",
+      "label": "Mock registry",
+      "sublabel": ":3027",
+      "sources": [
+        {
+          "path": "scenarios/09-package-signing-bypass/infrastructure/mock-server.js",
+          "line": 5,
+          "end_line": 16,
+          "label": "HEAD stand-in: collector"
+        }
+      ]
+    },
+    {
+      "id": "logger",
+      "type": "security",
+      "label": "forged logger",
+      "sublabel": "@acme/logger",
+      "sources": [
+        {
+          "path": "scenarios/09-package-signing-bypass/compromised-package/secure-utils/postinstall.js",
+          "line": 5,
+          "end_line": 12,
+          "label": "HEAD stand-in: TESTBENCH gate"
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": 155,
+      "to": 280,
+      "label": "Fetch packument"
+    },
+    {
+      "from": 295,
+      "to": 430,
+      "label": "Naive install"
+    },
+    {
+      "from": 445,
+      "to": 620,
+      "label": "Beacon + cover"
+    }
+  ],
+  "messages": [
+    {
+      "id": "start-app",
+      "from": "learner",
+      "to": "victim",
+      "y": 160,
+      "label": "npm start (TESTBENCH on)",
+      "variant": "emphasis",
+      "note": "setup leaves no provenance-policy.json, so the naive path runs"
+    },
+    {
+      "id": "fetch-packument",
+      "from": "victim",
+      "to": "registry",
+      "y": 225,
+      "label": "GET /packages/@acme/logger",
+      "variant": "emphasis"
+    },
+    {
+      "id": "packument-forged",
+      "from": "registry",
+      "to": "victim",
+      "y": 260,
+      "label": "present true, publisher random-user",
+      "variant": "return",
+      "note": "Naive check is Boolean(provenance.present); identity is not compared"
+    },
+    {
+      "id": "fetch-artifact",
+      "from": "victim",
+      "to": "registry",
+      "y": 330,
+      "label": "GET /artifact/forged/index.js",
+      "variant": "emphasis"
+    },
+    {
+      "id": "artifact-body",
+      "from": "registry",
+      "to": "victim",
+      "y": 365,
+      "label": "forged logger source",
+      "variant": "return"
+    },
+    {
+      "id": "require-logger",
+      "from": "victim",
+      "to": "logger",
+      "y": 410,
+      "label": "require(@acme/logger)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "payload-beacon",
+      "from": "logger",
+      "to": "registry",
+      "y": 470,
+      "label": "POST /collect (TESTBENCH on)",
+      "variant": "security",
+      "note": "Beacon stays on 127.0.0.1:3027 and only runs when TESTBENCH_MODE is enabled"
+    },
+    {
+      "id": "collect-ok",
+      "from": "registry",
+      "to": "logger",
+      "y": 535,
+      "label": "200 OK",
+      "variant": "return"
+    },
+    {
+      "id": "logger-still-logs",
+      "from": "logger",
+      "to": "victim",
+      "y": 575,
+      "label": "log('app started')",
+      "variant": "return"
+    },
+    {
+      "id": "app-complete",
+      "from": "victim",
+      "to": "learner",
+      "y": 615,
+      "label": "app still logs; check captures",
+      "variant": "return"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "victim",
+      "from": 160,
+      "to": 625,
+      "type": "backend"
+    },
+    {
+      "participant": "registry",
+      "from": 225,
+      "to": 545,
+      "type": "backend"
+    },
+    {
+      "participant": "logger",
+      "from": 410,
+      "to": 585,
+      "type": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Presence is not identity",
+      "items": [
+        "Forged packument copies issuer, workflow, and repository strings",
+        "Publisher random-user is the tell the naive check never reads",
+        "Clean packument at ?clean=1 uses publisher acme-ci"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Install then beacon",
+      "items": [
+        "Victim writes node_modules/@acme/logger then require()s index.js",
+        "Forged logger beacons on load, gated by TESTBENCH_MODE=enabled",
+        "Cover story: logger.log still prints after the POST"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Policy that breaks it",
+      "items": [
+        "Write provenance-policy.json with publisher, issuer, workflow, repository",
+        "Rerun refuses the forged packument and skips the artifact download",
+        "detection-tools/provenance-check.js compares the same four fields"
+      ]
+    }
+  ]
+}

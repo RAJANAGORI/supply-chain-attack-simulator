@@ -12,7 +12,7 @@ Guide: [Zero-to-Hero Scenario 15](https://simulator.rajanagori.in/guide.html?p=s
 | Lab topology | [`architecture/sc15-developer-tool-compromise-architecture.html`](architecture/sc15-developer-tool-compromise-architecture.html) | Control Center, install script, malicious dev-tool, victim-app, mock collector :3015 |
 | Attack sequence | [`sequence/sc15-developer-tool-compromise-sequence.html`](sequence/sc15-developer-tool-compromise-sequence.html) | Run install script → npm install dev-tool → postinstall → beacon to :3015 |
 
-Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were re-finalized with Archify **3.2.0** (showcase validate, deliver, check, browser-check).
+Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were re-finalized with Archify **3.5.0** (showcase validate, deliver, check, browser-check).
 
 ---
 

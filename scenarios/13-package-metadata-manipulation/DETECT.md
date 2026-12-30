@@ -1,6 +1,7 @@
 # Detection Runbook: Scenario 13 (Package Metadata Manipulation)
 
 ## IOCs
+
 - `homepage` or `repository` URL differs between registry API, tarball `package.json`, and known-good publisher.
 - `author`/`maintainers` metadata differs between registry API and tarball.
 - README presents a trusted homepage or project story that does not match the actual publisher.
@@ -8,11 +9,13 @@
 - Runtime capture events to `127.0.0.1:3001`.
 
 ## Sample Log Lines
+
 ```json
 {"scenario_id":"13","event_type":"metadata_mismatch_execution","source":"clean-utils","destination":"127.0.0.1:3001","timestamp_utc":"2026-04-20T13:00:00Z"}
 ```
 
 ## Sigma (example)
+
 ```yaml
 title: Package Metadata Integrity Mismatch
 detection:
@@ -24,6 +27,7 @@ level: medium
 ```
 
 ## YARA-like Text Rule (example)
+
 ```text
 rule Metadata_Manipulation_IOC {
   strings:
@@ -36,12 +40,13 @@ rule Metadata_Manipulation_IOC {
 ```
 
 ## EDR/SIEM What To Expect
+
 - Metadata anomalies before runtime execution.
 - Detector output from `metadata-validator.js` indicating mismatches.
 - Capture artifacts in `infrastructure/captured-data.json`.
 
-
 ## Floci (optional cloud track)
+
 - Unexpected `PutObject` under `s3://scas-sc13-artifacts/exfil/` when `SCAS_FLOCI_ENABLED=1`.
 - Verify: `./infrastructure/floci/verify.sh` or `detection-tools/floci/s3-exfil-check.sh 13`.
 

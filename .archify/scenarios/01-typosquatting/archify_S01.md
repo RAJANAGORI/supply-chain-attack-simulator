@@ -12,7 +12,7 @@ Guide: [Zero-to-Hero Scenario 01](https://simulator.rajanagori.in/guide.html?p=s
 | Lab topology | [`architecture/sc01-typosquatting-architecture.html`](architecture/sc01-typosquatting-architecture.html) | Control Center, victim app, typo package, mock C2, capture file |
 | Attack sequence | [`sequence/sc01-typosquatting-sequence.html`](sequence/sc01-typosquatting-sequence.html) | Install → require() → exfiltrate → app works |
 
-Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were finalized with Archify **3.2.0** (showcase validate, deliver, check, browser-check). Perceptual screenshot review was not requested. 3.2.0 receipts live under each folder.
+Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were finalized with Archify **3.5.0** (showcase validate, deliver, check, browser-check). Perceptual screenshot review was not requested. 3.5.0 receipts live under each folder.
 
 Candidates live next to each HTML as `candidate.json` if you need to re-render.
 

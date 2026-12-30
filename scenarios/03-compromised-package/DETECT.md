@@ -1,17 +1,20 @@
 # Detection Runbook: Scenario 03 (Compromised Package)
 
 ## IOCs
+
 - Existing trusted package starts making outbound requests.
 - New install/postinstall behavior introduced in a patch update after a maintainer change.
 - Patch-version release from a maintainer account with no recent activity or new 2FA status.
 - Capture events to `127.0.0.1:3000`.
 
 ## Sample Log Lines
+
 ```json
 {"scenario_id":"03","event_type":"compromised_pkg_runtime","source":"secure-validator","destination":"127.0.0.1:3000","timestamp_utc":"2026-04-20T12:10:00Z"}
 ```
 
 ## Sigma (example)
+
 ```yaml
 title: Trusted Package Runtime Exfil Pattern
 detection:
@@ -24,6 +27,7 @@ level: high
 ```
 
 ## YARA-like Text Rule (example)
+
 ```text
 rule Compromised_Package_Runtime_IOC {
   strings:
@@ -35,12 +39,13 @@ rule Compromised_Package_Runtime_IOC {
 ```
 
 ## EDR/SIEM What To Expect
+
 - Known package executing unexpected network-related code paths.
 - Version drift aligned with behavior change.
 - Mock server JSON evidence under `infrastructure/captured-data.json`.
 
-
 ## Floci (optional cloud track)
+
 - Unexpected `PutObject` under `s3://scas-sc03-artifacts/exfil/` when `SCAS_FLOCI_ENABLED=1`.
 - Verify: `./infrastructure/floci/verify.sh` or `detection-tools/floci/s3-exfil-check.sh 03`.
 

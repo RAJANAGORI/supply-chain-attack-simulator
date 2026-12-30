@@ -12,7 +12,7 @@ Guide: [Zero-to-Hero Scenario 04](https://simulator.rajanagori.in/guide.html?p=s
 | Lab topology | [`architecture/sc04-malicious-update-architecture.html`](architecture/sc04-malicious-update-architecture.html) | Control Center, victim app with ^2.1.0 range, malicious v2.1.1, mock C2, capture |
 | Attack sequence | [`sequence/sc04-malicious-update-sequence.html`](sequence/sc04-malicious-update-sequence.html) | npm install resolves range → v2.1.1 → exfiltrate |
 
-Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were finalized with Archify **3.2.0** (showcase validate, deliver, check, browser-check). Perceptual screenshot review was not requested. 3.2.0 receipts live under each folder.
+Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were finalized with Archify **3.5.0** (showcase validate, deliver, check, browser-check). Perceptual screenshot review was not requested. 3.5.0 receipts live under each folder.
 
 Candidates live next to each HTML as `candidate.json` if you need to re-render.
 

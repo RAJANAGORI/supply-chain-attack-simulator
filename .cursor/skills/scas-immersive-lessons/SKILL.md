@@ -10,7 +10,7 @@ description: >-
 
 # SCAS Immersive Lessons
 
-Command Center (`:3100`) teaches the same 25 labs as the CLI. `lesson.yaml` is
+Command Center (`:3100`) teaches the same 30 labs as the CLI. `lesson.yaml` is
 teaching metadata only. Commands stay in `apps/control-plane/src/registry/scenarios.ts`.
 README.md stays the CLI command path.
 
@@ -75,6 +75,7 @@ Files under `campaigns/`. Current ship set:
 
 - `operation-quiet-carrier` - 01 → 05 → 25 → 11 (injects + remediation seed)
 - `operation-cold-key` - 06 → 14 → 17 → 21
+- `operation-trust-drift` - 26 → 27 → 28 → 29 → 30
 
 Required: `id`, `title`, `persona`, `tagline`, `description`, `debrief`,
 `chapters[{ scenario, beat, narrative }]`.

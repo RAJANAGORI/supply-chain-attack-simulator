@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "da33e013-cf3f-4f6d-9f94-2bf28755a8c9",
+  "receiptId": "4ac17be7-817d-426d-847d-0fbeae72f19d",
   "status": "current",
   "command": "deliver",
   "type": "sequence",
-  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/sequence-sc06-worm-chain-20261103-192118/candidate.json",
-  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/sequence-sc06-worm-chain-20261103-192118/sc06-shai-hulud-sequence.html",
+  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/06-sha-hulud/sequence/candidate.json",
+  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/06-sha-hulud/sequence/sc06-sha-hulud-sequence.html",
   "specification": {
-    "sha256": "7aa07fb846eca7f455be558988515a7d665d9bc9df3599895f424f179b0f6f74",
-    "bytes": 6916
+    "sha256": "8a365473869c25c9a1d735e1fb5dba95568c80c5c3d73e97da42786d1fab17e2",
+    "bytes": 6906
   },
   "artifact": {
-    "sha256": "a8a4ecf180ca377f7349235e6e28509c05901033e0b6ab24e58e3a018b7a0101",
-    "bytes": 823294
+    "sha256": "c7c71ded75b66b5274a3ea1411e100ddcbfa756f50837b4a369ad011a929a1d4",
+    "bytes": 860110
   }
 }

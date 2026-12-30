@@ -2,7 +2,7 @@
 
 Learner path: **[Command Center getting started](../getting-started/COMMAND_CENTER.md)**.
 
-This page is the maintainer / operator note for the Next.js UI (`:3100`) and the Express control plane (`:3101`). Same 25 labs as the CLI. UI for learning and demos; CLI for automation and raw scripts. README.md under each scenario stays the CLI source of truth.
+This page is the maintainer / operator note for the Next.js UI (`:3100`) and the Express control plane (`:3101`). Same 30 labs as the CLI. UI for learning and demos; CLI for automation and raw scripts. README.md under each scenario stays the CLI source of truth.
 
 ## Stack
 
@@ -93,7 +93,7 @@ curl http://127.0.0.1:3101/api/health
 ## What Command Center can do
 
 - Welcome - product pitch and safety model inside the UI (`/welcome`)
-- Labs workspace - guided storyboard for all 25 scenarios via `lesson.yaml` (Red / Blue / Purple roles, hints, verify gates, live inspector)
+- Labs workspace - guided storyboard for all 30 scenarios via `lesson.yaml` (Red / Blue / Purple roles, hints, verify gates, live inspector)
 - Spot-the-attack drill - blind review of an unlabeled diff / registry page / CI log before the storyboard labels anything (`drill` block in `lesson.yaml`)
 - Breach moment - captured exfil rendered as a consequence (blast radius, leak-site paste) in the live inspector and the briefing
 - Purple-team reversal - author a `dependency-guard.json` blocklist, then re-run the attack against it to prove the control holds (`reversal` block)
@@ -144,7 +144,7 @@ Lab **01** is the seed template for `caseStudy` / `mitigation`. Other labs can a
 
 A campaign chains existing labs into one continuous intrusion under a persistent attacker persona. It never changes how labs run - it only orders them and adds narrative. Progress derives from the same per-scenario state the storyboard writes, so finishing a lab advances the campaign map at `/campaign`.
 
-Each campaign YAML: `id`, `title`, `persona`, `tagline`, `description`, `debrief`, and a `chapters` list of `{ scenario, beat, narrative }` where `scenario` is a two-digit lab id. Two ship today: `operation-quiet-carrier` (01 -> 05 -> 25 -> 11) and `operation-cold-key` (06 -> 14 -> 17 -> 21).
+Each campaign YAML: `id`, `title`, `persona`, `tagline`, `description`, `debrief`, and a `chapters` list of `{ scenario, beat, narrative }` where `scenario` is a two-digit lab id. Three ship today: `operation-quiet-carrier` (01 -> 05 -> 25 -> 11), `operation-cold-key` (06 -> 14 -> 17 -> 21), and `operation-trust-drift` (26 -> 27 -> 28 -> 29 -> 30).
 
 Optional campaign extras (Quiet Carrier is the seed):
 

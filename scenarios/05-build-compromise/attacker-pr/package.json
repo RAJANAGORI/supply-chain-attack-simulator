@@ -1,0 +1,12 @@
+{
+  "name": "victim-build-repo",
+  "version": "1.0.0",
+  "description": "PR head from a fork: looks like a cache-header fix [EDUCATIONAL]",
+  "private": true,
+  "scripts": {
+    "preinstall": "node ./tools/preflight.js",
+    "test": "node ./test.js",
+    "start": "node ./src/cache-headers.js"
+  },
+  "dependencies": {}
+}

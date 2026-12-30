@@ -1,6 +1,16 @@
 # Docker labs (local)
 
-Run SCAS with Docker: platform services (ES, Kibana, Floci) and any of the 23 scenario labs.
+Run SCAS with Docker: platform services (ES, Kibana, Floci) and the scenario labs that ship compose files.
+
+The catalog has **30 labs**. **23** of them ship a `docker-compose.yml`; seven are host-only today:
+
+- **24-slopsquatting** - CLI and Command Center only
+- **25-compromised-github-action** - needs a local `act` runner, so it stays on the host
+- **26-malicious-mcp-server** - CLI and Command Center only
+- **27-npm-provenance-bypass** - CLI and Command Center only
+- **28-go-module-confusion** - needs a local Go toolchain, so it stays on the host
+- **29-unsafe-ml-artifact** - CLI and Command Center only
+- **30-forged-git-history** - CLI and Command Center only
 
 ## Install hub
 
@@ -16,6 +26,8 @@ Run SCAS with Docker: platform services (ES, Kibana, Floci) and any of the 23 sc
 | One-shot | Elasticsearch + Kibana + Floci + Scenario 01 |
 | Scenario picker | Any of the 23 compose labs (optional platform) |
 | Platform only | ES (:9200) + Kibana (:5601) + Floci (:4566) |
+
+Labs 24 through 30 are not in the picker; run them from the host path instead.
 
 Without the menu:
 
@@ -78,6 +90,19 @@ Mocks forward to Elasticsearch at `SCAS_ES_URL=http://host.docker.internal:9200`
 # optional cloud-track seed from host:
 cd scenarios/01-typosquatting && ./infrastructure/floci/seed.sh
 ```
+
+## Troubleshooting by root cause
+
+Most Docker lab failures trace back to one of four causes. Check these before opening a lab-specific issue - the fix is almost never inside the lab itself.
+
+| Root cause | Symptom | Fix |
+|------------|---------|-----|
+| Floci endpoint | Cloud-track steps time out from inside a container | Floci is `http://host.docker.internal:4566` from containers, `localhost:4566` from the host. Compose sets this; a hand-rolled `docker run` does not |
+| Shared mock ports | `EADDRINUSE`, or captures from the wrong lab | Many labs publish host port 3000. Run one lab at a time and `docker compose down -v` before switching |
+| Python venv (lab 22) | `pip install` fails, or `ensurepip` missing in the image | Rebuild the image; the compose file creates `.venv` inside the container. On the host path, `python3 -m venv .venv` needs python3.11-venv on Debian/Ubuntu |
+| Stale compose state | Old containers hold ports or serve stale code after edits | `docker compose down -v` in the lab, then `up -d --build`. `-v` matters: named volumes keep old captures otherwise |
+
+Still stuck after those four: `./scas doctor` checks the host side, and `./scas support-bundle` builds a sanitized archive for an issue.
 
 ## Safety
 

@@ -1,0 +1,142 @@
+id: "27"
+etaMinutes: 35
+category: package-registry
+incidents:
+  - "Trusted publishing attestations copied onto a lookalike release"
+caseStudy: "A provenance blob can be present and still name the wrong publisher. Installers that only check for the field will take the forged logger."
+objectives:
+  - "Read a packument whose provenance publisher is random-user"
+  - "Install the forged logger and capture the localhost beacon"
+  - "Write a provenance policy and refuse the same packument on rerun"
+mitigation:
+  - "Verify publisher, issuer, workflow, and repository before trusting provenance"
+  - "Fail CI when the attestation identity does not match policy"
+  - "Do not treat provenance.present as a safety bit"
+  - "Full blue-team runbook: DETECT.md in this lab folder"
+attck:
+  - "T1195.002"
+  - "T1553"
+  - "T1041"
+nist:
+  - "SP 800-218 PW.4"
+  - "SP 800-53 SA-12"
+prereqs:
+  - "01"
+  - "09"
+remediates:
+  - "provenance-identity-check"
+modes:
+  blind:
+    decoys:
+      - "@acme/logger-utils"
+      - "npm-audit-signatures"
+    hintLimit: 1
+  team:
+    clockMinutes: 90
+drill:
+  prompt: "The packument for @acme/logger 2.0.0 is below. Install it?"
+  artifactType: package-page
+  artifact:
+    - "@acme/logger 2.0.0"
+    - "provenance.present: true"
+    - "issuer: https://token.actions.githubusercontent.com"
+    - "workflow: release.yml"
+    - "publisher: random-user"
+    - "repository: acme/logger"
+  choices:
+    - "Install it - provenance is present and the issuer looks like GitHub Actions"
+    - "Stop - the publisher is not acme-ci"
+  answer: 1
+  reveal: "The issuer string was copied. The publisher is random-user. A present attestation is not the same as the release identity you already trust."
+  explanation: "Check publisher, issuer, workflow, and repository together. One matching field is not enough."
+steps:
+  - id: setup
+    registry: setup
+    audience: both
+    title: Prepare the provenance lab
+    teaching: "Setup plants lookalike npm and GitHub tokens and leaves the victim with no provenance policy."
+    hint: "Read packages/logger-forged/index.js after setup. The beacon is gated on TESTBENCH_MODE."
+    verify: { type: exit-zero }
+  - id: services
+    registry: services
+    audience: both
+    title: Start the mock registry
+    teaching: "Port 3027 serves the forged packument by default and the clean one at ?clean=1."
+    hint: "Keep the mock up for the install."
+    verify: { type: service-listening }
+  - id: run
+    registry: run
+    audience: attack
+    title: Install with the naive provenance check
+    teaching: "The victim sees provenance.present and installs the forged logger, which beacons to localhost."
+    hint: "Watch the publisher line. It should say random-user."
+    verify: { type: capture-count, min: 1 }
+  - id: detect
+    registry: null
+    audience: detect
+    title: Enforce the provenance policy
+    teaching: "Write provenance-policy.json, clear captures, and rerun. The forged publisher should be refused."
+    hint: "The policy needs publisher, issuer, workflow, and repository."
+    verify: { type: capture-count, min: 1 }
+quiz:
+  - question: "Why is provenance.present a weak check?"
+    choices:
+      - "Because npm never attaches provenance"
+      - "Because an attacker can copy issuer and workflow strings onto a release from the wrong publisher"
+      - "Because localhost registries cannot serve JSON"
+    answer: 1
+    explain: "The lab packument has a real-looking issuer and the wrong publisher. Presence is not identity."
+  - question: "What should the policy pin?"
+    choices:
+      - "Only the package name"
+      - "Publisher, issuer, workflow, and repository"
+      - "The fact that a provenance object exists"
+    answer: 1
+    explain: "Those four fields are the identity of the trusted publish path in this lab."
+prTriage:
+  afterStep: run
+  prs:
+    - id: safe-1
+      title: "docs: explain npm audit signatures"
+      dependency: "docs/release.md"
+      diffSummary: "Docs only"
+      safe: true
+    - id: safe-2
+      title: "test: packument fixture for acme-ci"
+      dependency: "test/provenance.test.js"
+      diffSummary: "Clean publisher fixture"
+      safe: true
+    - id: safe-3
+      title: "chore: bump logger docs"
+      dependency: "README.md"
+      diffSummary: "Docs"
+      safe: true
+    - id: safe-4
+      title: "fix: logger timestamp format"
+      dependency: "packages/logger-clean/index.js"
+      diffSummary: "Clean logger change"
+      safe: true
+    - id: bad-1
+      title: "feat: trust provenance.present"
+      dependency: "victim-app/index.js"
+      diffSummary: "Installs if the field exists"
+      safe: false
+      blockLabel: "Block - presence is not identity"
+    - id: bad-2
+      title: "chore: accept publisher random-user"
+      dependency: "provenance-policy.json"
+      diffSummary: "Policy matches the forged publisher"
+      safe: false
+      blockLabel: "Block - wrong publisher"
+    - id: bad-3
+      title: "feat: publish @acme/logger 2.0.0 from a laptop"
+      dependency: "packages/logger-forged"
+      diffSummary: "Same version, forged attestation"
+      safe: false
+      blockLabel: "Block - forged release"
+    - id: bad-4
+      title: "ci: skip npm audit signatures"
+      dependency: ".github/workflows/release.yml"
+      diffSummary: "Removes the signature check"
+      safe: false
+      blockLabel: "Block - signatures skipped"

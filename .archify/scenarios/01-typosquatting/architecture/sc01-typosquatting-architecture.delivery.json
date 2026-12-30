@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "5544374f-664a-429b-b97f-3b8a7ef636e8",
+  "receiptId": "a14d1fae-1756-4bff-9228-c6fbb5242d4a",
   "status": "current",
   "command": "deliver",
   "type": "architecture",
-  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/architecture-sc01-typosquatting-20261103-192118/candidate.json",
-  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/architecture-sc01-typosquatting-20261103-192118/sc01-typosquatting-architecture.html",
+  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/01-typosquatting/architecture/candidate.json",
+  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/01-typosquatting/architecture/sc01-typosquatting-architecture.html",
   "specification": {
-    "sha256": "84012c1290f98f44255445a55362e8357335cf5ac55119b73d6d286274a34260",
-    "bytes": 5946
+    "sha256": "855d053fc59948ac42feb8950a3846c76d2e852c8e2ed5fdb5156b2d2d052fe4",
+    "bytes": 6335
   },
   "artifact": {
-    "sha256": "b9aee6af7e9eb43f995837da6316e0728c52006985ddf8d0deed134b4b58d43c",
-    "bytes": 824064
+    "sha256": "363e807eb8f08470c3634b9f6b33e682d565fb76266ad25badb3c3b71fdcdb5f",
+    "bytes": 866484
   }
 }

@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-12-30T15:19:34.549Z",
+  "specification": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/07-transitive-dependency/architecture/candidate.json",
+    "sha256": "d6895cc65e009ccf6be6cf4259b2cae68c77f458ef9c47898c019c6a41536ae3",
+    "bytes": 6915
+  },
+  "artifact": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/07-transitive-dependency/architecture/sc07-transitive-dependency-architecture.html",
+    "sha256": "5374f779b680a8c3a300e16155e1c7490ea14b56b4ed56f620d938302022af2e",
+    "bytes": 827224
+  },
+  "stages": {
+    "validate": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": null,
+      "command": [
+        "/Users/rajanagori/.nvm/versions/node/v22.15.0/bin/node",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/07-transitive-dependency/architecture/candidate.json",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/07-transitive-dependency/architecture/sc07-transitive-dependency-architecture.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "deliver",
+        "receiptId": "faaf14aa-b61c-4d7d-a992-b6a19c0ca1bc",
+        "stage": "render",
+        "type": "architecture",
+        "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/07-transitive-dependency/architecture/candidate.json",
+        "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/07-transitive-dependency/architecture/sc07-transitive-dependency-architecture.html",
+        "error": "Architecture layout validation failed:\n- Label \"POST /collect (postinstall)\" overlaps component \"data-processor\". Adjust labelDx/labelDy/labelSegment or set labelAt.\n  label rect: [610, 312, 140, 14]\n  component \"data-processor\" rect: [480, 310, 160, 76]\n  Suggested fix: move the label to an open area with labelAt and revalidate, shorten the label, move the component, or enlarge meta.viewBox\n- Label \"POST /collect (postinstall)\" overlaps component \"mock-c2\". Adjust labelDx/labelDy/labelSegment or set labelAt.\n  label rect: [610, 312, 140, 14]\n  component \"mock-c2\" rect: [720, 280, 170, 70]\n  Suggested fix: move the label to an open area with labelAt and revalidate, shorten the label, move the component, or enlarge meta.viewBox",
+        "diagnostics": [
+          {
+            "code": "architecture/connection-label-overlap",
+            "severity": "error",
+            "message": "Label \"POST /collect (postinstall)\" overlaps component \"data-processor\". Adjust labelDx/labelDy/labelSegment or set labelAt.\n  label rect: [610, 312, 140, 14]\n  component \"data-processor\" rect: [480, 310, 160, 76]\n  Suggested fix: move the label to an open area with labelAt and revalidate, shorten the label, move the component, or enlarge meta.viewBox",
+            "subject": {
+              "diagramType": "architecture",
+              "collection": "connections",
+              "index": 5,
+              "id": "postinstall-exfil",
+              "from": "data-processor",
+              "to": "mock-c2",
+              "path": "/connections/5"
+            },
+            "evidence": {
+              "labelRect": {
+                "x": 610.2,
+                "y": 311.5,
+                "width": 139.6,
+                "height": 14
+              },
+              "obstacle": {
+                "id": "data-processor",
+                "type": "security",
+                "label": "data-processor",
+                "x": 480,
+                "y": 310,
+                "width": 160,
+                "height": 76,
+                "pos": [
+                  480,
+                  310
+                ]
+              }
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "architecture/connection-label-overlap",
+            "severity": "error",
+            "message": "Label \"POST /collect (postinstall)\" overlaps component \"mock-c2\". Adjust labelDx/labelDy/labelSegment or set labelAt.\n  label rect: [610, 312, 140, 14]\n  component \"mock-c2\" rect: [720, 280, 170, 70]\n  Suggested fix: move the label to an open area with labelAt and revalidate, shorten the label, move the component, or enlarge meta.viewBox",
+            "subject": {
+              "diagramType": "architecture",
+              "collection": "connections",
+              "index": 5,
+              "id": "postinstall-exfil",
+              "from": "data-processor",
+              "to": "mock-c2",
+              "path": "/connections/5"
+            },
+            "evidence": {
+              "labelRect": {
+                "x": 610.2,
+                "y": 311.5,
+                "width": 139.6,
+                "height": 14
+              },
+              "obstacle": {
+                "id": "mock-c2",
+                "type": "backend",
+                "label": "Mock C2 server",
+                "x": 720,
+                "y": 280,
+                "width": 170,
+                "height": 70,
+                "pos": [
+                  720,
+                  280
+                ]
+              }
+            },
+            "supportedFixes": []
+          }
+        ],
+        "provenance": "failed",
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      },
+      "execution": "embedded-in-deliver"
+    },
+    "deliver": {
+      "status": "not-run",
+      "execution": "blocked-by-validate"
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "architecture/connection-label-overlap",
+      "severity": "error",
+      "message": "Label \"POST /collect (postinstall)\" overlaps component \"data-processor\". Adjust labelDx/labelDy/labelSegment or set labelAt.\n  label rect: [610, 312, 140, 14]\n  component \"data-processor\" rect: [480, 310, 160, 76]\n  Suggested fix: move the label to an open area with labelAt and revalidate, shorten the label, move the component, or enlarge meta.viewBox",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 5,
+        "id": "postinstall-exfil",
+        "from": "data-processor",
+        "to": "mock-c2",
+        "path": "/connections/5"
+      },
+      "evidence": {
+        "labelRect": {
+          "x": 610.2,
+          "y": 311.5,
+          "width": 139.6,
+          "height": 14
+        },
+        "obstacle": {
+          "id": "data-processor",
+          "type": "security",
+          "label": "data-processor",
+          "x": 480,
+          "y": 310,
+          "width": 160,
+          "height": 76,
+          "pos": [
+            480,
+            310
+          ]
+        }
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "architecture/connection-label-overlap",
+      "severity": "error",
+      "message": "Label \"POST /collect (postinstall)\" overlaps component \"mock-c2\". Adjust labelDx/labelDy/labelSegment or set labelAt.\n  label rect: [610, 312, 140, 14]\n  component \"mock-c2\" rect: [720, 280, 170, 70]\n  Suggested fix: move the label to an open area with labelAt and revalidate, shorten the label, move the component, or enlarge meta.viewBox",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 5,
+        "id": "postinstall-exfil",
+        "from": "data-processor",
+        "to": "mock-c2",
+        "path": "/connections/5"
+      },
+      "evidence": {
+        "labelRect": {
+          "x": 610.2,
+          "y": 311.5,
+          "width": 139.6,
+          "height": 14
+        },
+        "obstacle": {
+          "id": "mock-c2",
+          "type": "backend",
+          "label": "Mock C2 server",
+          "x": 720,
+          "y": 280,
+          "width": 170,
+          "height": 70,
+          "pos": [
+            720,
+            280
+          ]
+        }
+      },
+      "supportedFixes": []
+    }
+  ],
+  "evidence": {
+    "receipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/07-transitive-dependency/architecture/review-3.5.0/sc07-transitive-dependency-architecture.finalize.json",
+    "summaryReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/07-transitive-dependency/architecture/review-3.5.0/sc07-transitive-dependency-architecture.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "validate",
+  "finishedAt": "2026-12-30T15:19:34.957Z",
+  "durationMs": 408,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.5.0",
+    "availableVersion": "3.5.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-30T15:18:00.019Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

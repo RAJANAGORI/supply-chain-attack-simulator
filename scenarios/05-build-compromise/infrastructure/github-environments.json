@@ -1,0 +1,9 @@
+{
+  "environments": {
+    "production": {
+      "required_reviewers": [],
+      "secrets": ["PROD_DEPLOY_KEY"],
+      "note": "No protection rules. Any workflow run that reaches this job gets PROD_DEPLOY_KEY."
+    }
+  }
+}

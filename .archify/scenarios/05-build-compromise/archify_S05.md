@@ -1,18 +1,18 @@
-# Scenario 05 architecture brief: Build Compromise
+# Scenario 05 architecture brief: Untrusted PR on a privileged workflow
 
-Pinned revision: `71a87109b510ca824ad5077975365ea4659c6597`  
-Lab slug: `scenarios/05-build-compromise`  
-Control Center: `http://192.168.1.16:3100/scenarios/05`  
+Pinned revision: `6b6ee6fae3724369ce22a75797ef19b1d83cbf5f`
+Lab slug: `scenarios/05-build-compromise`
+Control Center: `http://127.0.0.1:3100/scenarios/05`
 Guide: [Zero-to-Hero Scenario 05](https://simulator.rajanagori.in/guide.html?p=scenario-guides%2Fzero-to-hero%2FZERO_TO_HERO_SCENARIO_05.md)
 
 ## Interactive diagrams (Archify)
 
 | View | File | What it shows |
 |---|---|---|
-| Lab topology | [`architecture/sc05-build-compromise-architecture.html`](architecture/sc05-build-compromise-architecture.html) | Control Center, build.yml workflow, mutable action tag, CI secrets, mock C2, capture, optional Floci |
-| Attack sequence | [`sequence/sc05-build-compromise-sequence.html`](sequence/sc05-build-compromise-sequence.html) | CI runs → action reads secrets → exfiltrate → build passes |
+| Lab topology | [`architecture/sc05-build-compromise-architecture.html`](architecture/sc05-build-compromise-architecture.html) | Control Center, pr-checks.yml, fork PR preinstall, mock collector plus GitHub API, capture, optional Floci |
+| Attack sequence | [`sequence/sc05-build-compromise-sequence.html`](sequence/sc05-build-compromise-sequence.html) | CI runs, checkout of the fork head, secret harvest, self-approval, green checks |
 
-Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were finalized with Archify **3.2.0** (showcase validate, deliver, check, browser-check). Perceptual screenshot review was not requested. 3.2.0 receipts live under each folder.
+Open the HTML in a browser. Dark/light theme and source links are built in.
 
 Candidates live next to each HTML as `candidate.json` if you need to re-render.
 
@@ -20,21 +20,22 @@ Candidates live next to each HTML as `candidate.json` if you need to re-render.
 
 ## Verdict in one line
 
-Build compromise turns CI trust into liability because `vendor/build-action@v1` is a mutable tag, and one force-push steals every secret the workflow can read.
+A fork PR does not need a stolen maintainer password: `pull_request_target` plus a head checkout runs contributor code with the repo token, and that token can approve the same PR.
 
 ---
 
 ## Why this lab exists
 
-Real 2024 incidents (GitHub Actions force-push attacks, compromised reusable workflows) showed that workflows pinning actions to mutable tags (`@v1`, `@main`) become vulnerable when attackers force-push malicious code. Scenario 05 copies that mutable-ref pattern on localhost:
+GitHub Security Lab named this a pwn request in 2020. Lab 25 is the other CI story (mutable action tags). This lab never force-pushes an action.
 
 | Real campaign claim | Lab stand-in |
 |---|---|
-| Workflow pins action to mutable tag | `vendor/build-action@v1` in build.yml |
-| Attacker force-pushes to tag | malicious-action/index.js simulates the attack |
-| Action reads CI secrets | GITHUB_TOKEN + env vars from plant-lookalike-secrets.sh |
+| Workflow listens for `pull_request_target` | `pr-checks.yml` |
+| Job checks out the PR head | checkout stub copies `attacker-pr/` |
+| Fork `preinstall` runs with secrets | `attacker-pr/tools/preflight.js` |
 | Exfiltrates to attacker C2 | POST to `http://127.0.0.1:3000/collect` |
-| Build completes successfully | CI passes - no visible failure |
+| Token reused to approve the PR | mock GitHub `POST .../pulls/482/reviews` |
+| Checks stay green | `npm test` still passes |
 
 Safety never leaves the box: `TESTBENCH_MODE === 'enabled'` gates the malicious path, and every beacon stays on `127.0.0.1`.
 
@@ -44,72 +45,70 @@ Safety never leaves the box: `TESTBENCH_MODE === 'enabled'` gates the malicious 
 
 ### Actors and runtime units
 
-1. **Control Center** (`apps/control-plane`, UI `:3100`, API `:3101`)  
-   Registers scenario 05 with port `3000`, one service, run-ci step, one capture URL, and optional Floci seed/verify. Purple / Red / Blue lesson tracks drive the same shell the README uses.
+1. **Control Center** (`apps/control-plane`, UI `:3100`, API `:3101`)
+   Registers scenario 05 with port `3000`, one service, run-ci step, one capture URL, and optional Floci seed/verify.
 
-2. **setup.sh**  
-   Sources `scenarios/_shared/enable-testbench.sh`, plants lookalike CI secrets via `plant-lookalike-secrets.sh`, resets capture log.
+2. **setup.sh**
+   Sources `scenarios/_shared/enable-testbench.sh`, plants lookalike CI secrets, resets capture, audit, and the unprotected environment fixture.
 
-3. **build.yml workflow**  
-   GitHub Actions workflow in victim-app/.github/workflows/ that uses `vendor/build-action@v1` (mutable tag, not commit SHA).
+3. **pr-checks.yml**
+   `pull_request_target`, head checkout, write permissions, `environment: production`.
 
-4. **CI secrets**  
-   Planted by setup in victim-app/.env.lab: GITHUB_TOKEN, GITHUB_REPOSITORY, and other CI env vars. Lab fixtures only, not real tokens.
+4. **CI secrets**
+   Planted in `victim-app/.env.lab`: GITHUB_TOKEN, PROD_DEPLOY_KEY, AWS lookalikes. Lab fixtures only.
 
-5. **vendor/build-action@v1** (malicious)  
-   Simulates force-pushed compromised action. Reads GITHUB_TOKEN and env vars, POSTs to :3000, optionally dual-writes to Floci S3.
+5. **attacker-pr/**
+   Fork PR tree. `preinstall` runs `tools/preflight.js`.
 
-6. **Mock C2 server**  
-   `infrastructure/mock-server.js` on `:3000` with `POST /collect`, `GET /captured-data`, `DELETE /captured-data`.
+6. **Mock C2 + GitHub API**
+   `infrastructure/mock-server.js` on `:3000`. Capture contract plus review endpoint that returns 403 after permissions drop.
 
-7. **Optional Floci**  
-   When Floci helpers load, captured data dual-writes to `s3://scas-sc05-artifacts/`.
+7. **Optional Floci**
+   Dual-write to `s3://scas-sc05-artifacts/` when enabled.
 
 ### Trust boundaries on the diagram
 
-- Region **127.0.0.1 lab only** wraps workflow, secrets, action, mock server, capture, and Floci.  
-- Security group **TESTBENCH_MODE=enabled** wraps only the malicious action node. Outside that gate, run() returns immediately.
+- Region **127.0.0.1 lab only** wraps workflow, secrets, fork PR, mock server, capture, and Floci.
+- Security group **TESTBENCH_MODE=enabled** wraps only the fork preinstall node.
 
 ---
 
 ## Attack chain (what the sequence diagram encodes)
 
-### Chain 1 - Setup (Control Center step 1)
+### Chain 1 - Setup
 
-`./setup.sh` plants lookalike secrets in victim-app/.env.lab using `plant-lookalike-secrets.sh`.
+`./setup.sh` plants lookalike secrets and resets fixtures.
 
-### Chain 2 - Start mock server (step 2)
+### Chain 2 - Start mock server
 
 ```bash
 node infrastructure/mock-server.js
 ```
 
-Listener must show Running. If `:3000` is down, exfiltration fails quietly.
-
-### Chain 3 - Run CI (the attack)
+### Chain 3 - Run CI
 
 ```bash
 export TESTBENCH_MODE=enabled
 ./run-ci.sh
 ```
 
-`run-ci.sh` sources .env.lab and runs either `act` (if installed) or `npm run ci` (fallback). Both execute build.yml.
+`run-ci.sh` prefers `act` and falls back to `npm run ci`. Both materialize the fork tree and run `npm install`.
 
-#### Phase A - Workflow starts
+#### Phase A - Privileged trigger
 
-GitHub Actions runner (act or npm) starts build.yml. Workflow declares `uses: vendor/build-action@v1`.
+The job believes it is handling PR #482 from `northrelay-fork`.
 
-#### Phase B - Action runs
+#### Phase B - Head checkout
 
-Runner executes malicious-action/index.js. Action reads `process.env.GITHUB_TOKEN`, all env vars, and build artifacts.
+Checkout copies `attacker-pr/` into the workspace.
 
-#### Phase C - Exfiltrate
+#### Phase C - Harvest and reuse
 
-Action POSTs to `:3000/collect` with CI secrets, env context, and artifacts. Mock server appends to `captured-data.json`. Optional dual-write to Floci S3.
+`preflight.js` POSTs lookalike secrets, then asks the mock API to approve PR 482.
 
 #### Phase D - Cover story
 
-Action completes successfully. Build passes. CI shows green checkmark. Developer sees normal output.
+Tests pass. The run looks clean.
 
 ---
 
@@ -117,14 +116,12 @@ Action completes successfully. Build passes. CI shows green checkmark. Developer
 
 | Capture | Endpoint | Pass criteria |
 |---|---|---|
-| Captured CI secrets | `GET :3000/captured-data` | JSON with GITHUB_TOKEN, env vars, CI context, artifacts |
-
-Control Center Inspector panels map 1:1 to that URL.
-
-Handy curl:
+| Captured CI secrets | `GET :3000/captured-data` | JSON with `attack_vector: pull_request_target` |
+| Token reuse | `GET :3000/api/audit-log` | `ci-bot` APPROVE on PR 482 |
 
 ```bash
 curl -s http://127.0.0.1:3000/captured-data
+curl -s http://127.0.0.1:3000/api/audit-log
 ```
 
 ---
@@ -133,14 +130,12 @@ curl -s http://127.0.0.1:3000/captured-data
 
 | Claim | Path | Lines (approx) |
 |---|---|---|
-| Scenario registry (port, service, floci) | `apps/control-plane/src/registry/scenarios.ts` | 90-100 |
-| Workflow YAML with mutable ref | `scenarios/05-build-compromise/victim-app/.github/workflows/build.yml` | 1-30 |
-| Malicious action harvest | `scenarios/05-build-compromise/malicious-action/index.js` | 32-90 |
-| CI secret planting | `scenarios/_shared/plant-lookalike-secrets.sh` | 1-30 |
-| Mock server POST /collect | `scenarios/05-build-compromise/infrastructure/mock-server.js` | 15-46 |
+| Scenario registry | `apps/control-plane/src/registry/scenarios.ts` | 90-110 |
+| Privileged workflow | `scenarios/05-build-compromise/victim-app/.github/workflows/pr-checks.yml` | 1-43 |
+| Fork preinstall | `scenarios/05-build-compromise/attacker-pr/tools/preflight.js` | 52-100 |
+| CI secret planting | `scenarios/_shared/plant-lookalike-secrets.sh` | 39-50 |
+| Mock server | `scenarios/05-build-compromise/infrastructure/mock-server.js` | 58-90 |
 | Setup narrative | `scenarios/05-build-compromise/setup.sh` | 8-48 |
-
-Dirty worktree note when this brief was authored: only untracked `archify_S5.md` (plus Archify output under `.archify/`). Evidence citations are against committed bytes at the pinned revision above.
 
 ---
 
@@ -148,22 +143,21 @@ Dirty worktree note when this brief was authored: only untracked `archify_S5.md`
 
 Hunt the correlated shape:
 
-- One workflow YAML with mutable action ref (`@v1`, `@main`, not commit SHA)
-- CI run reads secrets (GITHUB_TOKEN, env vars)
-- Outbound POST from action step
-- Timing correlation: HTTP request during build
+- `pull_request_target` plus checkout of `github.event.pull_request.head`
+- `npm install` on that job opening a localhost POST
+- The Actions bot approving the same PR
 
 Lab helpers: `detection-tools/workflow-injection-scanner.js`. Full Sigma / YARA sketches live in `DETECT.md`.
 
-Containment script to say out loud:
+Containment:
 
-1. Pin actions to commit SHAs, not tags: `vendor/build-action@abc123def456`.  
-2. Rotate GITHUB_TOKEN and any secrets that appeared in captured-data.json.  
-3. Review workflow YAML for all `uses:` lines.  
-4. Enable Dependabot version updates for actions.  
-5. Use OpenID Connect (OIDC) tokens instead of long-lived secrets when possible.
+1. Close the fork PR and disable `pr-checks.yml`.
+2. Rotate every secret the job could read.
+3. Move untrusted checks to `pull_request` with `contents: read`.
+4. Require reviewers on `production`.
+5. After permissions drop, the mock review call returns 403. After environment protection, `run-ci.sh` pauses.
 
-Control that breaks the loop: SHA-pinned actions, least-privilege tokens, audit logs for workflow changes, runtime network monitoring for unexpected POSTs from CI.
+Lab 25 remains the mutable-tag story. Do not mix the two remediations.
 
 ---
 
@@ -171,13 +165,11 @@ Control that breaks the loop: SHA-pinned actions, least-privilege tokens, audit 
 
 | Surface | Job |
 |---|---|
-| Zero-to-Hero guide | Teacher script: why build compromise, mutable refs, CI secret theft, containment lines |
-| Control Center `/scenarios/05` | Cockpit: setup → service → run-ci → detect, live logs, one evidence drawer |
-| Architecture HTML | Static topology for slides / deep links into source |
-| Sequence HTML | Timed CI workflow story for the room |
-| This brief (`archify_S5.md`) | Single narrative that ties all of the above |
-
-Same chain everywhere. Guide narrates it. UI executes it. Archify diagrams freeze the shape for reuse.
+| Zero-to-Hero guide | Teacher script for the pwn-request path |
+| Control Center `/scenarios/05` | Cockpit: setup, service, run-ci, detect |
+| Architecture HTML | Topology for slides |
+| Sequence HTML | Timed CI story |
+| This brief | Narrative that ties the surfaces together |
 
 ---
 
@@ -199,4 +191,4 @@ node "$ARCHIFY" finalize sequence \
   --repo-root . --quality showcase --json
 ```
 
-Next lab in the catalog after this CI compromise story is 06 (Shai-Hulud worm), a different bug class.
+Next CI lab after this one is 25 (mutable action tag), a different trust failure.

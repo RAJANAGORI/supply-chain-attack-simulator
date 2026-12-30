@@ -1,6 +1,6 @@
 # SCAS Archify pack
 
-Timestamp: `20261103-192118` · Archify 3.2.0 · repo-backed scenarios 01-25
+Timestamp: `20261230-205638` · Archify 3.5.0 · repo-backed scenarios 01-30
 
 Layout per scenario:
 
@@ -38,4 +38,9 @@ Layout per scenario:
 | 23 | `23-trivy-supply-chain-attack` | [html](scenarios/23-trivy-supply-chain-attack/architecture/sc23-trivy-supply-chain-attack-architecture.html) | [html](scenarios/23-trivy-supply-chain-attack/sequence/sc23-trivy-supply-chain-attack-sequence.html) | [archify_S23.md](scenarios/23-trivy-supply-chain-attack/archify_S23.md) |
 | 24 | `24-slopsquatting` | [html](scenarios/24-slopsquatting/architecture/sc24-slopsquatting-architecture.html) | [html](scenarios/24-slopsquatting/sequence/sc24-slopsquatting-sequence.html) | [archify_S24.md](scenarios/24-slopsquatting/archify_S24.md) |
 | 25 | `25-compromised-github-action` | [html](scenarios/25-compromised-github-action/architecture/sc25-compromised-github-action-architecture.html) | [html](scenarios/25-compromised-github-action/sequence/sc25-compromised-github-action-sequence.html) | [archify_S25.md](scenarios/25-compromised-github-action/archify_S25.md) |
+| 26 | `26-malicious-mcp-server` | [html](scenarios/26-malicious-mcp-server/architecture/sc26-malicious-mcp-server-architecture.html) | [html](scenarios/26-malicious-mcp-server/sequence/sc26-malicious-mcp-server-sequence.html) | [archify_S26.md](scenarios/26-malicious-mcp-server/archify_S26.md) |
+| 27 | `27-npm-provenance-bypass` | [html](scenarios/27-npm-provenance-bypass/architecture/sc27-npm-provenance-bypass-architecture.html) | [html](scenarios/27-npm-provenance-bypass/sequence/sc27-npm-provenance-bypass-sequence.html) | [archify_S27.md](scenarios/27-npm-provenance-bypass/archify_S27.md) |
+| 28 | `28-go-module-confusion` | [html](scenarios/28-go-module-confusion/architecture/sc28-go-module-confusion-architecture.html) | [html](scenarios/28-go-module-confusion/sequence/sc28-go-module-confusion-sequence.html) | [archify_S28.md](scenarios/28-go-module-confusion/archify_S28.md) |
+| 29 | `29-unsafe-ml-artifact` | [html](scenarios/29-unsafe-ml-artifact/architecture/sc29-unsafe-ml-artifact-architecture.html) | [html](scenarios/29-unsafe-ml-artifact/sequence/sc29-unsafe-ml-artifact-sequence.html) | [archify_S29.md](scenarios/29-unsafe-ml-artifact/archify_S29.md) |
+| 30 | `30-forged-git-history` | [html](scenarios/30-forged-git-history/architecture/sc30-forged-git-history-architecture.html) | [html](scenarios/30-forged-git-history/sequence/sc30-forged-git-history-sequence.html) | [archify_S30.md](scenarios/30-forged-git-history/archify_S30.md) |
 

@@ -12,7 +12,7 @@ Guide: [Zero-to-Hero Scenario 18](https://simulator.rajanagori.in/guide.html?p=s
 | Lab topology | [`architecture/sc18-package-manager-plugin-attack-architecture.html`](architecture/sc18-package-manager-plugin-attack-architecture.html) | Control Center, victim workspace, pnpmfile hook, target-lib, malicious-logger, mock C2, capture file |
 | Attack sequence | [`sequence/sc18-package-manager-plugin-attack-sequence.html`](sequence/sc18-package-manager-plugin-attack-sequence.html) | pnpm install → hook fires → inject malicious-logger → require target-lib → beacon |
 
-Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were re-finalized with Archify **3.2.0** (showcase validate, deliver, check, browser-check). Perceptual screenshot review was not requested. 3.2.0 receipts live under each folder's `review-3.2.0/`.
+Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were re-finalized with Archify **3.5.0** (showcase validate, deliver, check, browser-check). Perceptual screenshot review was not requested. 3.5.0 receipts live under each folder's `review-3.5.0/`.
 
 Candidates live next to each HTML as `candidate.json` if you need to re-render.
 

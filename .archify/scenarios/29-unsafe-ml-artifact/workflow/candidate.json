@@ -1,0 +1,131 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Scenario 29 Unsafe ML model artifact calls",
+    "subtitle": "load_model.py calls pickle.loads, which runs the lab beacon.",
+    "output": ".archify/scenarios/29-unsafe-ml-artifact/workflow/sc29-unsafe-ml-artifact-workflow.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/RAJANAGORI/supply-chain-attack-simulator.git",
+      "provider": "github",
+      "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
+    }
+  },
+  "lanes": [
+    {
+      "id": "app",
+      "label": "victim load_model.py"
+    },
+    {
+      "id": "pkg",
+      "label": "lab_payload"
+    },
+    {
+      "id": "net",
+      "label": "localhost"
+    },
+    {
+      "id": "stop",
+      "label": "early return",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "run",
+    "load",
+    "http"
+  ],
+  "nodes": [
+    {
+      "id": "run",
+      "lane": "app",
+      "col": 0,
+      "type": "frontend",
+      "label": "main",
+      "sublabel": "downloads unsafe.pkl",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/victim-app/index.js",
+          "line": 12,
+          "label": "HEAD stand-in until committed"
+        }
+      ]
+    },
+    {
+      "id": "load",
+      "lane": "pkg",
+      "col": 1,
+      "type": "security",
+      "label": "LabModel",
+      "sublabel": "reduce calls beacon",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/victim-app/index.js",
+          "line": 12,
+          "label": "HEAD stand-in until committed"
+        }
+      ]
+    },
+    {
+      "id": "http",
+      "lane": "net",
+      "col": 2,
+      "type": "backend",
+      "label": "urlopen",
+      "sublabel": "POST /collect :3029",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/victim-app/index.js",
+          "line": 12,
+          "label": "HEAD stand-in until committed"
+        }
+      ]
+    },
+    {
+      "id": "ret",
+      "lane": "stop",
+      "col": 1,
+      "type": "external",
+      "label": "SAFE MODE",
+      "sublabel": "skips the POST",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/victim-app/index.js",
+          "line": 12,
+          "label": "HEAD stand-in until committed"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "run",
+      "to": "load",
+      "label": "calls"
+    },
+    {
+      "from": "load",
+      "to": "http",
+      "variant": "security"
+    },
+    {
+      "from": "load",
+      "to": "ret",
+      "variant": "dashed",
+      "role": "error"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Who calls whom",
+      "items": [
+        "load_model.py calls pickle.loads on model-unsafe.pkl.",
+        "LabModel.__reduce__ calls beacon().",
+        "beacon returns when TESTBENCH_MODE is off."
+      ]
+    }
+  ]
+}

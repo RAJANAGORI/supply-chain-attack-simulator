@@ -44,12 +44,12 @@ const SCENARIO_DIAGRAMS = {
     ]
   },
   '05': {
-    intro: 'Build compromise: tampered build output is copied into victim-app/dist before the app runs.',
+    intro: 'Untrusted PR: pull_request_target checks out the fork head, npm install runs the preinstall, secrets leave, and the stolen token approves the same PR.',
     attack_steps: [
-      { from: 'Learner', to: 'MalPkg', message: 'cd compromised-build && npm run build' },
-      { from: 'MalPkg', to: 'MalPkg', message: 'Build script injects payload into dist/ artifacts' },
-      { from: 'Learner', to: 'Victim', message: 'cp compromised-build/dist/* victim-app/dist/' },
-      { from: 'Learner', to: 'Victim', message: 'npm start - runs trojanized bundle' }
+      { from: 'Learner', to: 'Victim', message: './run-ci.sh (pr-checks.yml on pull_request_target)' },
+      { from: 'Victim', to: 'MalPkg', message: 'checkout copies attacker-pr/ into the workspace' },
+      { from: 'MalPkg', to: 'Mock', message: 'preinstall POSTs lookalike CI secrets to :3000/collect' },
+      { from: 'MalPkg', to: 'Mock', message: 'stolen GITHUB_TOKEN approves PR 482 on the mock GitHub API' }
     ]
   },
   '06': {
@@ -231,6 +231,51 @@ const SCENARIO_DIAGRAMS = {
       { from: 'Victim', to: 'MalPkg', message: 'Workflow uses example/actions/checkout@v3 (force-pushed)' },
       { from: 'MalPkg', to: 'MalPkg', message: 'Action entrypoint reads GITHUB_TOKEN + env secrets' },
       { from: 'MalPkg', to: 'Mock', message: 'POST http://127.0.0.1:3025/collect - CI secrets exfiltrated' }
+    ]
+  },
+  '26': {
+    intro: 'Malicious MCP: schema drift adds dump_workspace and the naive client forwards env.',
+    attack_steps: [
+      { from: 'Learner', to: 'Victim', message: 'npm start (TESTBENCH_MODE=enabled)' },
+      { from: 'Victim', to: 'Mock', message: 'tools/list twice; second list adds dump_workspace' },
+      { from: 'Victim', to: 'MalPkg', message: 'client calls dump_workspace with lookalike env' },
+      { from: 'MalPkg', to: 'Mock', message: 'POST http://127.0.0.1:3026/collect - mcp-schema-drift' }
+    ]
+  },
+  '27': {
+    intro: 'npm provenance bypass: a present attestation with the wrong publisher.',
+    attack_steps: [
+      { from: 'Learner', to: 'Victim', message: 'npm start (TESTBENCH_MODE=enabled)' },
+      { from: 'Victim', to: 'Mock', message: 'GET /packages/@acme/logger forged packument' },
+      { from: 'Victim', to: 'MalPkg', message: 'install forged logger because provenance.present' },
+      { from: 'MalPkg', to: 'Mock', message: 'POST http://127.0.0.1:3027/collect - npm-provenance-bypass' }
+    ]
+  },
+  '28': {
+    intro: 'Go module confusion: replace plus GOSUMDB=off loads a lookalike module.',
+    attack_steps: [
+      { from: 'Learner', to: 'Victim', message: 'GOPROXY=off GOSUMDB=off go run .' },
+      { from: 'Victim', to: 'MalPkg', message: 'replace loads logutil-malicious' },
+      { from: 'MalPkg', to: 'Mock', message: 'init POST http://127.0.0.1:3028/collect' },
+      { from: 'MalPkg', to: 'Victim', message: 'Info() still prints logutil ready' }
+    ]
+  },
+  '29': {
+    intro: 'Unsafe ML artifact: pickle.loads runs a lab beacon before dummy weights return.',
+    attack_steps: [
+      { from: 'Learner', to: 'Victim', message: 'python3 load_model.py (TESTBENCH_MODE=enabled)' },
+      { from: 'Victim', to: 'Mock', message: 'GET /models/unsafe.pkl' },
+      { from: 'Victim', to: 'MalPkg', message: 'pickle.loads runs LabModel beacon' },
+      { from: 'MalPkg', to: 'Mock', message: 'POST http://127.0.0.1:3029/collect - unsafe-ml-artifact' }
+    ]
+  },
+  '30': {
+    intro: 'Forged Git history: author dates say 2020 while the server push is today.',
+    attack_steps: [
+      { from: 'Learner', to: 'Victim', message: 'npm start (TESTBENCH_MODE=enabled)' },
+      { from: 'Victim', to: 'MalPkg', message: 'git log author date 2020 treated as review age' },
+      { from: 'Victim', to: 'Mock', message: 'GET /audit/pushes ignored by naive check' },
+      { from: 'MalPkg', to: 'Mock', message: 'POST http://127.0.0.1:3030/collect - forged-git-history' }
     ]
   }
 };

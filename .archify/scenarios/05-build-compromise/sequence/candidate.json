@@ -2,15 +2,15 @@
   "schema_version": 1,
   "diagram_type": "sequence",
   "meta": {
-    "title": "Scenario 05 Build Compromise attack sequence",
-    "subtitle": "CI runs \u2192 mutable action \u2192 read secrets \u2192 exfiltrate \u2192 build completes",
+    "title": "Scenario 05 privileged PR attack sequence",
+    "subtitle": "fork PR -> pull_request_target -> preinstall -> exfil + self-approve -> green checks",
     "output": ".archify/scenarios/05-build-compromise/sequence/sc05-build-compromise-sequence.html",
     "quality_profile": "showcase",
     "locale": "en",
     "repository": {
       "url": "https://github.com/RAJANAGORI/supply-chain-attack-simulator.git",
       "provider": "github",
-      "revision": "71a87109b510ca824ad5077975365ea4659c6597"
+      "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
     }
   },
   "participants": [
@@ -31,8 +31,8 @@
     {
       "id": "workflow",
       "type": "backend",
-      "label": "build.yml",
-      "sublabel": "CI workflow",
+      "label": "pr-checks.yml",
+      "sublabel": "pull_request_target",
       "sources": [
         {
           "path": "scenarios/05-build-compromise/victim-app/.github/workflows/build.yml",
@@ -43,10 +43,10 @@
       ]
     },
     {
-      "id": "action",
+      "id": "pr",
       "type": "security",
-      "label": "vendor/build-action",
-      "sublabel": "@v1 malicious",
+      "label": "attacker-pr",
+      "sublabel": "preinstall hook",
       "sources": [
         {
           "path": "scenarios/05-build-compromise/malicious-action/index.js",
@@ -64,8 +64,8 @@
       "sources": [
         {
           "path": "scenarios/_shared/plant-lookalike-secrets.sh",
-          "line": 1,
-          "end_line": 30,
+          "line": 39,
+          "end_line": 50,
           "label": "CI secret planting"
         }
       ]
@@ -112,16 +112,16 @@
       "variant": "emphasis"
     },
     {
-      "id": "run-action",
+      "id": "run-pr",
       "from": "workflow",
-      "to": "action",
+      "to": "pr",
       "y": 200,
-      "label": "run vendor/build-action@v1",
+      "label": "checkout head + npm install",
       "variant": "emphasis"
     },
     {
       "id": "read-secrets",
-      "from": "action",
+      "from": "pr",
       "to": "secrets",
       "y": 260,
       "label": "read GITHUB_TOKEN + env vars",
@@ -129,26 +129,26 @@
     },
     {
       "id": "exfil",
-      "from": "action",
+      "from": "pr",
       "to": "mock",
       "y": 310,
-      "label": "POST /collect CI secrets + artifacts",
+      "label": "POST /collect then APPROVE PR 482",
       "variant": "security"
     },
     {
       "id": "ack",
       "from": "mock",
-      "to": "action",
+      "to": "pr",
       "y": 345,
-      "label": "200 OK",
+      "label": "200 OK / 201 review",
       "variant": "return"
     },
     {
       "id": "build-ok",
-      "from": "action",
+      "from": "pr",
       "to": "workflow",
       "y": 375,
-      "label": "build complete (cover)",
+      "label": "tests pass (cover)",
       "variant": "return"
     },
     {
@@ -168,7 +168,7 @@
       "type": "backend"
     },
     {
-      "participant": "action",
+      "participant": "pr",
       "from": 200,
       "to": 385,
       "type": "security"
@@ -189,29 +189,29 @@
   "cards": [
     {
       "dot": "rose",
-      "title": "Mutable action ref",
+      "title": "Privileged trigger",
       "items": [
-        "Workflow uses vendor/build-action@v1 \u2014 mutable tag, not SHA",
-        "Attacker force-pushes malicious code to v1",
-        "Next CI run pulls compromised version"
+        "pull_request_target runs with the base repo token",
+        "Checkout of the fork head puts contributor code in that job",
+        "Write permissions let the job approve its own PR"
       ]
     },
     {
       "dot": "amber",
       "title": "CI secret theft",
       "items": [
-        "Action reads GITHUB_TOKEN and all env vars",
-        "Collects build artifacts and filesystem context",
-        "Exfiltrates to :3000/collect"
+        "preinstall reads GITHUB_TOKEN and deploy secrets",
+        "Exfiltrates to :3000/collect",
+        "Reuses the token on the mock GitHub API"
       ]
     },
     {
       "dot": "emerald",
       "title": "Cover story",
       "items": [
-        "Build completes successfully",
-        "CI passes \u2014 no visible failure",
-        "Developer sees green checkmark"
+        "npm test still passes",
+        "CI passes with no visible failure",
+        "Developer sees a green checkmark"
       ]
     }
   ]

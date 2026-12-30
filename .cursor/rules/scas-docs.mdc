@@ -16,7 +16,7 @@ Canonical source: `documentation/` (`index.md` hub). GitHub Pages build reads `d
 | `learning-path/SUPPLY_CHAIN_ATTACKS_ZERO_TO_HERO.md` | Full curriculum |
 | `scenario-guides/zero-to-hero/ZERO_TO_HERO_SCENARIO_NN.md` | Per-scenario walkthrough |
 
-Quick refs: `scenario-guides/quick-reference/QUICK_REFERENCE_SCENARIO_NN.md`. Floci track (all 25 labs; deeper on several): `guides/FLOCI_INTEGRATION.md`.
+Quick refs: `scenario-guides/quick-reference/QUICK_REFERENCE_SCENARIO_NN.md`. Floci track (all 30 labs; deeper on several): `guides/FLOCI_INTEGRATION.md`.
 
 Command Center learner path: `getting-started/COMMAND_CENTER.md`. UI / lesson / campaign maintainer note: `platform/DASHBOARD.md`. Tabletop facilitator: `guides/tabletop-quiet-carrier.md`.
 

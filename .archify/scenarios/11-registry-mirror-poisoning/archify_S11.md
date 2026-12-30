@@ -12,7 +12,7 @@ Guide: [Zero-to-Hero Scenario 11](https://simulator.rajanagori.in/guide.html?p=s
 | Lab topology | [`architecture/sc11-registry-mirror-poisoning-architecture.html`](architecture/sc11-registry-mirror-poisoning-architecture.html) | Control Center, corporate-app, poisoned registry :4873, mock collector :3000, two compromised packages, optional Floci |
 | Attack sequence | [`sequence/sc11-registry-mirror-poisoning-sequence.html`](sequence/sc11-registry-mirror-poisoning-sequence.html) | Install → query mirror → fetch poisoned tarballs → postinstall lifecycle x2 → beacon x2 |
 
-Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were re-finalized with Archify **3.2.0** (showcase validate, deliver, check, browser-check). Perceptual screenshot review was not requested. 3.2.0 receipts live under each folder's `review-3.2.0/`.
+Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were re-finalized with Archify **3.5.0** (showcase validate, deliver, check, browser-check). Perceptual screenshot review was not requested. 3.5.0 receipts live under each folder's `review-3.5.0/`.
 
 Candidates live next to each HTML as `candidate.json` if you need to re-render.
 

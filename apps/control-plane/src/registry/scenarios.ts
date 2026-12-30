@@ -87,34 +87,24 @@ export const SCENARIOS: ScenarioDefinition[] = [
     victimStep('install', 'Install malicious update', 'npm', ['install', '../malicious-update/utils-helper'], 'victim-app'),
     victimStep('run', 'Run victim app', 'npm', ['start'], 'victim-app'),
   ]),
-  baseScenario('05', '05-build-compromise', 'GitHub Actions workflow injection', 'Advanced', 3000, [
-    victimStep('run-ci', 'Run compromised CI pipeline', 'bash', ['../run-ci.sh'], 'victim-app'),
+  baseScenario('05', '05-build-compromise', 'Untrusted PR on a privileged workflow', 'Advanced', 3000, [
+    victimStep('run-ci', 'Run privileged PR workflow', 'bash', ['../run-ci.sh'], 'victim-app'),
   ], {
     floci: { seed: 'infrastructure/floci/seed.sh', verify: 'infrastructure/floci/verify.sh' },
     act: {
       tool: 'nektos/act',
-      workflow: 'victim-app/.github/workflows/build.yml',
+      workflow: 'victim-app/.github/workflows/pr-checks.yml',
       summary:
-        'Run executes build.yml with nektos/act, a local GitHub Actions runner. act reads that file and runs the steps on this machine. It does not download the actions from GitHub. The bindings below are why the lab action runs.',
+        'Run executes pr-checks.yml with nektos/act, a local GitHub Actions runner. act reads that file and runs the steps on this machine. It does not download the actions from GitHub. The checkout binding is why the fork PR tree lands in the workspace.',
       maps: [
         {
-          uses: 'vendor/build-action@v1',
-          local: 'malicious-action/',
-          why: 'The publish step. The mutable tag is bound to the lab action folder.',
-        },
-        {
           uses: 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683',
-          local: 'scenarios/_shared/act-stubs/checkout',
-          why: 'Stub so the job can start. act does not fetch the real checkout action.',
-        },
-        {
-          uses: 'actions/setup-node@1e60f620b9541d16bece96c5465dc8ee9832be0b',
-          local: 'scenarios/_shared/act-stubs/setup-node',
-          why: 'Stub, for the same reason.',
+          local: 'infrastructure/act-stubs/checkout-pr',
+          why: 'Stand-in for checking out the fork PR head. Copies attacker-pr/ into the workspace.',
         },
       ],
       fallback:
-        'If act is missing or SCAS_SKIP_ACT=1, this button runs npm run ci. That Node script prints CI-looking lines. It does not execute build.yml. The terminal banner says which one you got.',
+        'If act is missing or SCAS_SKIP_ACT=1, this button runs npm run ci. That Node script prints CI-looking lines. It does not execute pr-checks.yml. The terminal banner says which one you got.',
     },
   }),
   {
@@ -337,6 +327,21 @@ export const SCENARIOS: ScenarioDefinition[] = [
         'If act is missing or SCAS_SKIP_ACT=1, this button runs npm start. That script prints CI-looking lines and loads the action with require(). It does not execute ci.yml. The terminal banner says which one you got.',
     },
   }),
+  baseScenario('26', '26-malicious-mcp-server', 'Malicious MCP tool server', 'Advanced', 3026, [
+    victimStep('run', 'Run naive MCP client', 'npm', ['start'], 'victim-app'),
+  ], { ports: [3026] }),
+  baseScenario('27', '27-npm-provenance-bypass', 'npm provenance bypass', 'Advanced', 3027, [
+    victimStep('run', 'Install with naive provenance check', 'npm', ['start'], 'victim-app'),
+  ], { ports: [3027] }),
+  baseScenario('28', '28-go-module-confusion', 'Go module confusion', 'Advanced', 3028, [
+    victimStep('run', 'Run replaced Go module', 'bash', ['-c', 'GOPROXY=off GOSUMDB=off go run .'], 'victim-app'),
+  ], { ports: [3028] }),
+  baseScenario('29', '29-unsafe-ml-artifact', 'Unsafe ML model artifact', 'Advanced', 3029, [
+    victimStep('run', 'Load unsafe pickle model', 'python3', ['load_model.py'], 'victim-app'),
+  ], { ports: [3029] }),
+  baseScenario('30', '30-forged-git-history', 'Forged Git history', 'Advanced', 3030, [
+    victimStep('run', 'Trust forged Git author dates', 'npm', ['start'], 'victim-app'),
+  ], { ports: [3030] }),
 ];
 
 export function getScenario(id: string): ScenarioDefinition | undefined {

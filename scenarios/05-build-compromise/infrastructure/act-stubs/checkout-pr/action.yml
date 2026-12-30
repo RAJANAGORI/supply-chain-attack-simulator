@@ -1,0 +1,7 @@
+name: 'Checkout PR head (SCAS act stub)'
+description: >-
+  Local stand-in for actions/checkout under pull_request_target. Copies the
+  fork PR fixture into the workspace so the job runs attacker-controlled code.
+runs:
+  using: node20
+  main: index.js

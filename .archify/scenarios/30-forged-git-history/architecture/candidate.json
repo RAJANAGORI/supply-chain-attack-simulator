@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Scenario 30 Forged Git history lab architecture",
+    "subtitle": "Author dates say 2020; git.push received_at is today",
+    "output": ".archify/scenarios/30-forged-git-history/architecture/sc30-forged-git-history-architecture.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/RAJANAGORI/supply-chain-attack-simulator.git",
+      "provider": "github",
+      "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
+    },
+    "views": [
+      {
+        "id": "main-flow",
+        "label": "Attack path",
+        "focus": [
+          "control-center",
+          "victim-app",
+          "payload",
+          "mock-server"
+        ],
+        "note": "Author dates say 2020; git.push received_at is today"
+      },
+      {
+        "id": "safety",
+        "label": "Safety gate",
+        "focus": [
+          "payload",
+          "mock-server"
+        ],
+        "note": "Malicious path waits for TESTBENCH_MODE=enabled"
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "control-center",
+      "type": "frontend",
+      "label": "Command Center",
+      "sublabel": ":3100 lab cockpit",
+      "tag": "Purple/Red/Blue",
+      "pos": [
+        40,
+        260
+      ],
+      "size": [
+        150,
+        70
+      ],
+      "sources": [
+        {
+          "path": "apps/control-plane/src/registry/scenarios.ts",
+          "line": 320,
+          "end_line": 339,
+          "label": "HEAD last lab registry"
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "type": "backend",
+      "label": "setup.sh",
+      "sublabel": "enables testbench",
+      "pos": [
+        40,
+        100
+      ],
+      "size": [
+        150,
+        64
+      ],
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/setup.sh",
+          "line": 6,
+          "end_line": 12,
+          "label": "HEAD stand-in: setup sources testbench"
+        }
+      ]
+    },
+    {
+      "id": "victim-app",
+      "type": "backend",
+      "label": "victim-app",
+      "sublabel": "trusts git log dates",
+      "pos": [
+        280,
+        260
+      ],
+      "size": [
+        170,
+        70
+      ],
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/victim-app/index.js",
+          "line": 12,
+          "end_line": 12,
+          "label": "HEAD stand-in: victim entry"
+        }
+      ]
+    },
+    {
+      "id": "payload",
+      "type": "security",
+      "label": "forged 2020 commit",
+      "sublabel": "TESTBENCH gate",
+      "tag": "TESTBENCH gate",
+      "pos": [
+        530,
+        260
+      ],
+      "size": [
+        180,
+        76
+      ],
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/templates/malicious-package-template.js",
+          "line": 96,
+          "end_line": 100,
+          "label": "HEAD stand-in: payload gate"
+        }
+      ]
+    },
+    {
+      "id": "mock-server",
+      "type": "backend",
+      "label": "Mock server",
+      "sublabel": ":3030 POST /collect",
+      "pos": [
+        790,
+        260
+      ],
+      "size": [
+        180,
+        70
+      ],
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/infrastructure/mock-server.js",
+          "line": 19,
+          "end_line": 25,
+          "label": "HEAD stand-in: POST /collect"
+        }
+      ]
+    },
+    {
+      "id": "captured-data",
+      "type": "database",
+      "label": "captured-data.json",
+      "sublabel": "captures array",
+      "pos": [
+        790,
+        420
+      ],
+      "size": [
+        180,
+        70
+      ],
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/infrastructure/mock-server.js",
+          "line": 13,
+          "end_line": 16,
+          "label": "HEAD stand-in: capture file"
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "127.0.0.1 lab only",
+      "wraps": [
+        "victim-app",
+        "payload",
+        "mock-server",
+        "captured-data"
+      ],
+      "pad": 28
+    },
+    {
+      "kind": "security-group",
+      "label": "TESTBENCH_MODE=enabled",
+      "wraps": [
+        "payload"
+      ],
+      "pad": 18
+    }
+  ],
+  "connections": [
+    {
+      "id": "ui-starts-setup",
+      "from": "control-center",
+      "to": "setup",
+      "label": "Setup step",
+      "variant": "dashed",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "setup-builds-victim",
+      "from": "setup",
+      "to": "victim-app",
+      "label": "prepare victim",
+      "variant": "dashed"
+    },
+    {
+      "id": "ui-runs-app",
+      "from": "control-center",
+      "to": "victim-app",
+      "label": "run lab",
+      "variant": "emphasis"
+    },
+    {
+      "id": "victim-loads",
+      "from": "victim-app",
+      "to": "payload",
+      "label": "load artifact",
+      "variant": "emphasis"
+    },
+    {
+      "id": "payload-beacon",
+      "from": "payload",
+      "to": "mock-server",
+      "label": "POST /collect",
+      "variant": "security"
+    },
+    {
+      "id": "server-writes",
+      "from": "mock-server",
+      "to": "captured-data",
+      "label": "append JSON",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Git dates are metadata",
+      "items": [
+        "GIT_AUTHOR_DATE can be 2020",
+        "Server push received_at is today",
+        "Ordinary commit API is not a receive clock"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Independent evidence",
+      "items": [
+        "Mock GET /audit/pushes",
+        "CI run creation times",
+        "Verified signatures"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Safety",
+      "items": [
+        "Beacon waits for TESTBENCH_MODE=enabled",
+        "Mock binds 127.0.0.1:3030",
+        "No real GitHub API"
+      ]
+    }
+  ]
+}

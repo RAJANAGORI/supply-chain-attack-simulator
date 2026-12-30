@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "sequence",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/20-package-version-confusion/sequence/candidate.json",
+    "sha256": "8b81848b481793b57b798a101082a729ee13c0608c5f1b8359c771f7bcb6f9e3",
+    "bytes": 5315
+  },
+  "artifact": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/20-package-version-confusion/sequence/sc20-package-version-confusion-sequence.html",
+    "sha256": "3e0cf94b99d63027f0f618773d394ce892f62ee662efb96235d940db2c36625f",
+    "bytes": 852057
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/20-package-version-confusion/sequence/review-3.5.0/sc20-package-version-confusion-sequence.finalize.json",
+    "summaryReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/20-package-version-confusion/sequence/review-3.5.0/sc20-package-version-confusion-sequence.finalize-summary.json",
+    "browserCheckReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/20-package-version-confusion/sequence/review-3.5.0/sc20-package-version-confusion-sequence.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "71a87109b510ca824ad5077975365ea4659c6597",
+    "count": 5
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.5.0",
+    "availableVersion": "3.5.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-30T15:18:00.019Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2347,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

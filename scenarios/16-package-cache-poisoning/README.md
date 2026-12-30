@@ -4,15 +4,6 @@
 - **Estimated Time**: 45-60 minutes
 - **Primary Attack Surface**: Package cache integrity
 
-
-
-
-
-
-
-
-
-
 ## Table of Contents
 
 <div class="doc-toc">
@@ -38,6 +29,7 @@
 </div>
 
 ---
+
 ## Learning Objectives
 
 - Understand how a **poisoned local cache** can reinstall the same bad artifact even after upstream fixes.

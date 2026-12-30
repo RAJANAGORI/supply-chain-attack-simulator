@@ -1,15 +1,6 @@
 # Scenario 10: Git Submodule Attack 🎯
 
-
-
-
 > **Live attack mechanism:** `setup.sh` builds real local git repositories (`work/awesome-project` with `work/malicious-lib` registered as a genuine submodule). A real `git clone --recurse-submodules` fetches the malicious submodule, and `npm install` triggers the submodule's `postinstall.sh` through the normal npm lifecycle - exactly as the attack works against a real developer machine. No shortcuts or manual script invocations.
-
-
-
-
-
-
 
 ## Table of Contents
 
@@ -30,9 +21,11 @@
 </div>
 
 ---
+
 ## 🎓 Learning Objectives
 
 By completing this scenario, you will learn:
+
 - How git submodules work
 - How attackers use malicious submodules to compromise repositories
 - Techniques to detect malicious submodules
@@ -71,6 +64,7 @@ The same risks apply to modern alternatives such as git subtrees and vendored pa
 ## 🔧 Setup
 
 ### Prerequisites
+
 - Node.js 16+ and npm installed
 - Git installed
 - Basic understanding of git submodules
@@ -129,12 +123,14 @@ The sections below expand on **Run the lab** with analysis, detection, and preve
 ### Part 1: Understanding Git Submodules (15 minutes)
 
 **Submodule Basics**:
+
 - Submodules allow including other repositories
 - Stored in `.gitmodules` file
 - Executed during clone/update operations
 - Can contain malicious code
 
 **Your Tasks**:
+
 - Examine the legitimate repository
 - Understand `.gitmodules` structure
 - Review submodule configuration
@@ -156,6 +152,7 @@ cat malicious-submodule/postinstall.sh
 ```
 
 **What Happens**:
+
 1. Attacker adds malicious submodule to repository
 2. Submodule contains malicious scripts
 3. When developers clone/update, submodule executes
@@ -165,6 +162,7 @@ cat malicious-submodule/postinstall.sh
 ### Part 3: Detection Methods (30 minutes)
 
 **Detection Techniques**:
+
 - Review `.gitmodules` file
 - Check submodule URLs and paths
 - Validate submodule integrity
@@ -176,6 +174,7 @@ See detection tools and README for detailed detection methods.
 ### Part 4: Incident Response (25 minutes)
 
 **Response Steps**:
+
 1. Remove malicious submodule
 2. Update `.gitmodules` file
 3. Clean submodule cache
@@ -272,4 +271,3 @@ git config --global protocol.file.allow never
 **Remember**: Git submodules can execute code automatically. Always review submodule additions carefully and validate submodule repositories!
 
 🔐 Happy Learning!
-

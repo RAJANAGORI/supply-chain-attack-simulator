@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "7630e168-4bc7-40da-9784-534f8247c3e9",
+  "receiptId": "cc88a0c8-9a6f-46d6-90a8-f414717ed12a",
   "status": "current",
   "command": "deliver",
   "type": "sequence",
-  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/sequence-sc15-developer-tool-compromise-20261103-192118/candidate.json",
-  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/sequence-sc15-developer-tool-compromise-20261103-192118/sc15-developer-tool-compromise-sequence.html",
+  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/15-developer-tool-compromise/sequence/candidate.json",
+  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/15-developer-tool-compromise/sequence/sc15-developer-tool-compromise-sequence.html",
   "specification": {
-    "sha256": "585fbba74d25bebdd5248f9543b26eb30eab24f25e6145ad3b6d199d351a422d",
-    "bytes": 4323
+    "sha256": "ab1c4f7f6044b4bc12d4145ae98ed4b6e0ca834416f2169d9d204d6237e7840e",
+    "bytes": 4333
   },
   "artifact": {
-    "sha256": "4082cf90570fb5b202fde0c06c255ba06b8c0cd995afcbb4c04aa70827d2b5ba",
-    "bytes": 812286
+    "sha256": "59d514b50ee255ee58d209980b23b06963cfd30f2ac57bbbbbc18106902de8a2",
+    "bytes": 848373
   }
 }

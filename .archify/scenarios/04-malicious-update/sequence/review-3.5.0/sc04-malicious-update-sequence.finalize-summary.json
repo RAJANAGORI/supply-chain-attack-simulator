@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "sequence",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/04-malicious-update/sequence/candidate.json",
+    "sha256": "c3d243b064523630f938a6d3690d7e6fddde7c4a986ba24349d48ad39fde1a12",
+    "bytes": 4227
+  },
+  "artifact": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/04-malicious-update/sequence/sc04-malicious-update-sequence.html",
+    "sha256": "bcfe7d379fa11d40916781d8bbf8a49718373b34332d76aaac4cc7484f93ae90",
+    "bytes": 848970
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "fail"
+  },
+  "failedStage": "browser-check",
+  "diagnostics": [
+    {
+      "code": "viewer/primary-label-collision",
+      "severity": "error",
+      "message": "Label \"Install\" spills outside its bounds or overlaps other rendered content.",
+      "subject": {
+        "artifact": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/04-malicious-update/sequence/sc04-malicious-update-sequence.html",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "theme": "light"
+        },
+        "diagramType": "sequence"
+      },
+      "evidence": {
+        "label": "Install",
+        "role": "sequence-segment",
+        "owner": "0",
+        "qualityProfile": "showcase",
+        "collisions": [
+          {
+            "line": 1,
+            "coordinateUnit": "svg",
+            "rect": {
+              "left": 62,
+              "top": 115.04,
+              "right": 99.8,
+              "bottom": 126.44
+            },
+            "kind": "overlap",
+            "competitor": "node:learner",
+            "box": {
+              "left": 62,
+              "top": 72,
+              "right": 237,
+              "bottom": 132
+            },
+            "overlapWidth": 37.8,
+            "overlapHeight": 11.4
+          }
+        ]
+      },
+      "supportedFixes": [
+        "shorten the segment caption or adjust its range so the title clears the participant cards, deliver the updated source, and rerun browser-check"
+      ]
+    },
+    {
+      "code": "viewer/primary-label-collision",
+      "severity": "error",
+      "message": "Label \"Install\" spills outside its bounds or overlaps other rendered content.",
+      "subject": {
+        "artifact": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/04-malicious-update/sequence/sc04-malicious-update-sequence.html",
+        "viewport": {
+          "width": 1600,
+          "height": 1000,
+          "theme": "light"
+        },
+        "diagramType": "sequence"
+      },
+      "evidence": {
+        "label": "Install",
+        "role": "sequence-segment",
+        "owner": "0",
+        "qualityProfile": "showcase",
+        "collisions": [
+          {
+            "line": 1,
+            "coordinateUnit": "svg",
+            "rect": {
+              "left": 62,
+              "top": 114.62,
+              "right": 99.79,
+              "bottom": 126.34
+            },
+            "kind": "overlap",
+            "competitor": "node:learner",
+            "box": {
+              "left": 62,
+              "top": 72,
+              "right": 237,
+              "bottom": 132
+            },
+            "overlapWidth": 37.79,
+            "overlapHeight": 11.72
+          }
+        ]
+      },
+      "supportedFixes": [
+        "shorten the segment caption or adjust its range so the title clears the participant cards, deliver the updated source, and rerun browser-check"
+      ]
+    },
+    {
+      "code": "viewer/primary-label-collision",
+      "severity": "error",
+      "message": "Label \"Install\" spills outside its bounds or overlaps other rendered content.",
+      "subject": {
+        "artifact": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/04-malicious-update/sequence/sc04-malicious-update-sequence.html",
+        "viewport": {
+          "width": 1920,
+          "height": 1080,
+          "theme": "light"
+        },
+        "diagramType": "sequence"
+      },
+      "evidence": {
+        "label": "Install",
+        "role": "sequence-segment",
+        "owner": "0",
+        "qualityProfile": "showcase",
+        "collisions": [
+          {
+            "line": 1,
+            "coordinateUnit": "svg",
+            "rect": {
+              "left": 62,
+              "top": 114.48,
+              "right": 99.78,
+              "bottom": 126.38
+            },
+            "kind": "overlap",
+            "competitor": "node:learner",
+            "box": {
+              "left": 62,
+              "top": 72,
+              "right": 237,
+              "bottom": 132
+            },
+            "overlapWidth": 37.78,
+            "overlapHeight": 11.9
+          }
+        ]
+      },
+      "supportedFixes": [
+        "shorten the segment caption or adjust its range so the title clears the participant cards, deliver the updated source, and rerun browser-check"
+      ]
+    },
+    {
+      "code": "viewer/primary-label-collision",
+      "severity": "error",
+      "message": "Label \"Install\" spills outside its bounds or overlaps other rendered content.",
+      "subject": {
+        "artifact": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/04-malicious-update/sequence/sc04-malicious-update-sequence.html",
+        "viewport": {
+          "width": 2048,
+          "height": 1320,
+          "theme": "light"
+        },
+        "diagramType": "sequence"
+      },
+      "evidence": {
+        "label": "Install",
+        "role": "sequence-segment",
+        "owner": "0",
+        "qualityProfile": "showcase",
+        "collisions": [
+          {
+            "line": 1,
+            "coordinateUnit": "svg",
+            "rect": {
+              "left": 62,
+              "top": 115.11,
+              "right": 99.78,
+              "bottom": 126.96
+            },
+            "kind": "overlap",
+            "competitor": "node:learner",
+            "box": {
+              "left": 62,
+              "top": 72,
+              "right": 237,
+              "bottom": 132
+            },
+            "overlapWidth": 37.78,
+            "overlapHeight": 11.85
+          }
+        ]
+      },
+      "supportedFixes": [
+        "shorten the segment caption or adjust its range so the title clears the participant cards, deliver the updated source, and rerun browser-check"
+      ]
+    },
+    {
+      "code": "viewer/primary-label-collision",
+      "severity": "error",
+      "message": "Label \"Install\" spills outside its bounds or overlaps other rendered content.",
+      "subject": {
+        "artifact": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/04-malicious-update/sequence/sc04-malicious-update-sequence.html",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "theme": "dark"
+        },
+        "diagramType": "sequence"
+      },
+      "evidence": {
+        "label": "Install",
+        "role": "sequence-segment",
+        "owner": "0",
+        "qualityProfile": "showcase",
+        "collisions": [
+          {
+            "line": 1,
+            "coordinateUnit": "svg",
+            "rect": {
+              "left": 62,
+              "top": 115.04,
+              "right": 99.8,
+              "bottom": 126.44
+            },
+            "kind": "overlap",
+            "competitor": "node:learner",
+            "box": {
+              "left": 62,
+              "top": 72,
+              "right": 237,
+              "bottom": 132
+            },
+            "overlapWidth": 37.8,
+            "overlapHeight": 11.4
+          }
+        ]
+      },
+      "supportedFixes": [
+        "shorten the segment caption or adjust its range so the title clears the participant cards, deliver the updated source, and rerun browser-check"
+      ]
+    },
+    {
+      "code": "viewer/primary-label-collision",
+      "severity": "error",
+      "message": "Label \"Install\" spills outside its bounds or overlaps other rendered content.",
+      "subject": {
+        "artifact": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/04-malicious-update/sequence/sc04-malicious-update-sequence.html",
+        "viewport": {
+          "width": 2048,
+          "height": 1320,
+          "theme": "dark"
+        },
+        "diagramType": "sequence"
+      },
+      "evidence": {
+        "label": "Install",
+        "role": "sequence-segment",
+        "owner": "0",
+        "qualityProfile": "showcase",
+        "collisions": [
+          {
+            "line": 1,
+            "coordinateUnit": "svg",
+            "rect": {
+              "left": 62,
+              "top": 115.11,
+              "right": 99.78,
+              "bottom": 126.96
+            },
+            "kind": "overlap",
+            "competitor": "node:learner",
+            "box": {
+              "left": 62,
+              "top": 72,
+              "right": 237,
+              "bottom": 132
+            },
+            "overlapWidth": 37.78,
+            "overlapHeight": 11.85
+          }
+        ]
+      },
+      "supportedFixes": [
+        "shorten the segment caption or adjust its range so the title clears the participant cards, deliver the updated source, and rerun browser-check"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 6,
+    "shown": 6,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/04-malicious-update/sequence/review-3.5.0/sc04-malicious-update-sequence.finalize.json",
+    "summaryReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/04-malicious-update/sequence/review-3.5.0/sc04-malicious-update-sequence.finalize-summary.json",
+    "browserCheckReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/04-malicious-update/sequence/review-3.5.0/sc04-malicious-update-sequence.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.5.0",
+    "availableVersion": "3.5.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-30T15:18:00.019Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2154,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

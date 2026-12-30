@@ -144,7 +144,7 @@ fi
 
 # --- 05 ---
 if smoke_wanted 05; then
-note "Scenario 05 GitHub Actions workflow injection"
+note "Scenario 05 Untrusted PR on a privileged workflow"
 free_common_ports
 {
   cd "$ROOT"
@@ -631,6 +631,106 @@ free_common_ports
   C="$(curl -s http://127.0.0.1:3025/captured-data)"
   if has_capture_payload "$C"; then ok "25"; else bad "25"; fi
   kill "$(cat /tmp/tb25-mock.pid)" 2>/dev/null || true
+}
+fi
+
+# --- 26 ---
+if smoke_wanted 26; then
+note "Scenario 26 malicious MCP tool server"
+free_common_ports
+{
+  cd "$ROOT"
+  cd scenarios/26-malicious-mcp-server
+  ./setup.sh >/tmp/tb26-setup.log 2>&1
+  node infrastructure/mock-server.js >/tmp/tb26-mock.log 2>&1 &
+  echo $! >/tmp/tb26-mock.pid
+  sleep 1
+  cd victim-app
+  TESTBENCH_MODE=enabled npm start >/tmp/tb26-app.log 2>&1 || true
+  sleep 2
+  C="$(curl -s http://127.0.0.1:3026/captured-data)"
+  if has_capture_payload "$C"; then ok "26"; else bad "26"; fi
+  kill "$(cat /tmp/tb26-mock.pid)" 2>/dev/null || true
+}
+fi
+
+# --- 27 ---
+if smoke_wanted 27; then
+note "Scenario 27 npm provenance bypass"
+free_common_ports
+{
+  cd "$ROOT"
+  cd scenarios/27-npm-provenance-bypass
+  ./setup.sh >/tmp/tb27-setup.log 2>&1
+  node infrastructure/mock-server.js >/tmp/tb27-mock.log 2>&1 &
+  echo $! >/tmp/tb27-mock.pid
+  sleep 1
+  cd victim-app
+  TESTBENCH_MODE=enabled npm start >/tmp/tb27-app.log 2>&1 || true
+  sleep 2
+  C="$(curl -s http://127.0.0.1:3027/captured-data)"
+  if has_capture_payload "$C"; then ok "27"; else bad "27"; fi
+  kill "$(cat /tmp/tb27-mock.pid)" 2>/dev/null || true
+}
+fi
+
+# --- 28 ---
+if smoke_wanted 28; then
+note "Scenario 28 Go module confusion"
+free_common_ports
+{
+  cd "$ROOT"
+  cd scenarios/28-go-module-confusion
+  ./setup.sh >/tmp/tb28-setup.log 2>&1
+  node infrastructure/mock-server.js >/tmp/tb28-mock.log 2>&1 &
+  echo $! >/tmp/tb28-mock.pid
+  sleep 1
+  cd victim-app
+  TESTBENCH_MODE=enabled GOPROXY=off GOSUMDB=off go run . >/tmp/tb28-app.log 2>&1 || true
+  sleep 2
+  C="$(curl -s http://127.0.0.1:3028/captured-data)"
+  if has_capture_payload "$C"; then ok "28"; else bad "28"; fi
+  kill "$(cat /tmp/tb28-mock.pid)" 2>/dev/null || true
+}
+fi
+
+# --- 29 ---
+if smoke_wanted 29; then
+note "Scenario 29 unsafe ML model artifact"
+free_common_ports
+{
+  cd "$ROOT"
+  cd scenarios/29-unsafe-ml-artifact
+  ./setup.sh >/tmp/tb29-setup.log 2>&1
+  node infrastructure/mock-server.js >/tmp/tb29-mock.log 2>&1 &
+  echo $! >/tmp/tb29-mock.pid
+  sleep 1
+  cd victim-app
+  TESTBENCH_MODE=enabled python3 load_model.py >/tmp/tb29-app.log 2>&1 || true
+  sleep 2
+  C="$(curl -s http://127.0.0.1:3029/captured-data)"
+  if has_capture_payload "$C"; then ok "29"; else bad "29"; fi
+  kill "$(cat /tmp/tb29-mock.pid)" 2>/dev/null || true
+}
+fi
+
+# --- 30 ---
+if smoke_wanted 30; then
+note "Scenario 30 forged Git history"
+free_common_ports
+{
+  cd "$ROOT"
+  cd scenarios/30-forged-git-history
+  ./setup.sh >/tmp/tb30-setup.log 2>&1
+  node infrastructure/mock-server.js >/tmp/tb30-mock.log 2>&1 &
+  echo $! >/tmp/tb30-mock.pid
+  sleep 1
+  cd victim-app
+  TESTBENCH_MODE=enabled npm start >/tmp/tb30-app.log 2>&1 || true
+  sleep 2
+  C="$(curl -s http://127.0.0.1:3030/captured-data)"
+  if has_capture_payload "$C"; then ok "30"; else bad "30"; fi
+  kill "$(cat /tmp/tb30-mock.pid)" 2>/dev/null || true
 }
 fi
 

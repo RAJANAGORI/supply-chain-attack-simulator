@@ -329,7 +329,11 @@
       "from": "victim-app",
       "to": "stage2",
       "label": "require stage2-compromised-lib",
-      "variant": "emphasis"
+      "variant": "emphasis",
+      "labelAt": [
+        318,
+        392
+      ]
     },
     {
       "id": "stage2-reads-token",

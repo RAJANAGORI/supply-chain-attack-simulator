@@ -2,27 +2,27 @@
   "schema_version": 1,
   "diagram_type": "architecture",
   "meta": {
-    "title": "Scenario 05 Build Compromise lab architecture",
-    "subtitle": "GitHub Actions workflow injection: mutable action tag steals CI secrets",
+    "title": "Scenario 05 privileged PR lab architecture",
+    "subtitle": "pull_request_target checks out a fork head and runs it with a write token",
     "output": ".archify/scenarios/05-build-compromise/architecture/sc05-build-compromise-architecture.html",
     "quality_profile": "showcase",
     "locale": "en",
     "repository": {
       "url": "https://github.com/RAJANAGORI/supply-chain-attack-simulator.git",
       "provider": "github",
-      "revision": "71a87109b510ca824ad5077975365ea4659c6597"
+      "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
     },
     "views": [
       {
         "id": "ci-attack",
-        "label": "CI workflow attack",
+        "label": "Privileged PR attack",
         "focus": [
           "control-center",
           "victim-workflow",
-          "malicious-action",
+          "attacker-pr",
           "mock-server"
         ],
-        "note": "Mutable action tag allows force-push to inject malicious code"
+        "note": "Fork PR code runs inside a pull_request_target job that still has secrets"
       }
     ]
   },
@@ -75,9 +75,9 @@
     {
       "id": "victim-workflow",
       "type": "backend",
-      "label": "build.yml",
-      "sublabel": "uses vendor/build-action@v1",
-      "tag": "mutable ref",
+      "label": "pr-checks.yml",
+      "sublabel": "pull_request_target",
+      "tag": "head checkout",
       "pos": [
         300,
         280
@@ -99,7 +99,7 @@
       "id": "ci-secrets",
       "type": "security",
       "label": "CI secrets",
-      "sublabel": "GITHUB_TOKEN + env",
+      "sublabel": "GITHUB_TOKEN + deploy key",
       "tag": "lab fixtures",
       "pos": [
         300,
@@ -112,18 +112,18 @@
       "sources": [
         {
           "path": "scenarios/_shared/plant-lookalike-secrets.sh",
-          "line": 1,
-          "end_line": 30,
+          "line": 39,
+          "end_line": 50,
           "label": "CI secret planting"
         }
       ]
     },
     {
-      "id": "malicious-action",
+      "id": "attacker-pr",
       "type": "security",
-      "label": "vendor/build-action@v1",
-      "sublabel": "force-pushed tag",
-      "tag": "exfil CI data",
+      "label": "attacker-pr preinstall",
+      "sublabel": "fork head 9f8e7d6",
+      "tag": "exfil + self-approve",
       "pos": [
         560,
         280
@@ -144,7 +144,7 @@
     {
       "id": "mock-server",
       "type": "backend",
-      "label": "Mock C2 server",
+      "label": "Mock C2 + GitHub API",
       "sublabel": ":3000 POST /collect",
       "pos": [
         820,
@@ -167,7 +167,7 @@
       "id": "capture",
       "type": "database",
       "label": "captured-data.json",
-      "sublabel": "CI secrets log",
+      "sublabel": "CI secrets + audit",
       "pos": [
         1060,
         280
@@ -179,8 +179,8 @@
       "sources": [
         {
           "path": "scenarios/05-build-compromise/infrastructure/mock-server.js",
-          "line": 26,
-          "end_line": 31,
+          "line": 15,
+          "end_line": 46,
           "label": "append captures array"
         }
       ]
@@ -216,7 +216,7 @@
       "wraps": [
         "victim-workflow",
         "ci-secrets",
-        "malicious-action",
+        "attacker-pr",
         "mock-server",
         "capture",
         "floci"
@@ -227,7 +227,7 @@
       "kind": "security-group",
       "label": "TESTBENCH_MODE=enabled",
       "wraps": [
-        "malicious-action"
+        "attacker-pr"
       ],
       "pad": 18
     }
@@ -266,15 +266,15 @@
       "variant": "emphasis"
     },
     {
-      "id": "workflow-runs-action",
+      "id": "workflow-runs-pr",
       "from": "victim-workflow",
-      "to": "malicious-action",
-      "label": "run vendor/build-action@v1",
+      "to": "attacker-pr",
+      "label": "checkout head + npm install",
       "variant": "emphasis"
     },
     {
-      "id": "action-reads-secrets",
-      "from": "malicious-action",
+      "id": "pr-reads-secrets",
+      "from": "attacker-pr",
       "to": "ci-secrets",
       "label": "read GITHUB_TOKEN + env",
       "variant": "security",
@@ -283,9 +283,9 @@
     },
     {
       "id": "exfil",
-      "from": "malicious-action",
+      "from": "attacker-pr",
       "to": "mock-server",
-      "label": "POST /collect CI data",
+      "label": "POST /collect + review",
       "variant": "security"
     },
     {
@@ -296,7 +296,7 @@
     },
     {
       "id": "optional-floci",
-      "from": "malicious-action",
+      "from": "attacker-pr",
       "to": "floci",
       "label": "optional PutObject",
       "variant": "dashed",
@@ -307,20 +307,20 @@
   "cards": [
     {
       "dot": "rose",
-      "title": "Mutable action tag attack",
+      "title": "Pwn request",
       "items": [
-        "Workflow pins vendor/build-action@v1 \u2014 mutable tag, not commit SHA",
-        "Attacker force-pushes malicious code to v1 tag",
-        "Next CI run pulls compromised action, steals secrets"
+        "Workflow listens for pull_request_target",
+        "Job checks out the fork head SHA",
+        "npm install runs the contributor preinstall"
       ]
     },
     {
       "dot": "cyan",
-      "title": "CI secret harvest",
+      "title": "Secret harvest and token reuse",
       "items": [
-        "Action reads GITHUB_TOKEN, all env vars, build artifacts",
-        "POSTs to :3000/collect with CI context and secrets",
-        "Optional dual-write to Floci S3 mirror"
+        "preflight.js reads lookalike CI secrets",
+        "POSTs to :3000/collect",
+        "Stolen token approves PR 482 on the mock API"
       ]
     },
     {

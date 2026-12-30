@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "bc37dbbc-3281-44b5-98bc-e6ac1d42fcb0",
+  "receiptId": "52737613-7295-4eda-a46f-4c49e8fdb271",
   "status": "current",
   "command": "deliver",
   "type": "sequence",
-  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/sequence-sc08-package-lock-file-manipulation-20261103-192118/candidate.json",
-  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/sequence-sc08-package-lock-file-manipulation-20261103-192118/sc08-package-lock-file-manipulation-sequence.html",
+  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/08-package-lock-file-manipulation/sequence/candidate.json",
+  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/08-package-lock-file-manipulation/sequence/sc08-package-lock-file-manipulation-sequence.html",
   "specification": {
-    "sha256": "cacdd692008ee485f00b614f592557209add4e999c242bade234048c21a3c546",
-    "bytes": 5264
+    "sha256": "457213ad36f0f35f1f2ea353c1486b715631ffdd8aef529bfa2c2a3f079ccf32",
+    "bytes": 5265
   },
   "artifact": {
-    "sha256": "0ada19054e99ef00afa7478f56e1d03b5ac93f255004ae07d4ac1ece998a7e9b",
-    "bytes": 816313
+    "sha256": "b5f671b6fd20b6ac8a1a3d85be471a00e86f7ebf7e62bd405d366259f78573c6",
+    "bytes": 852712
   }
 }

@@ -12,7 +12,7 @@ Guide: [Zero-to-Hero Scenario 13](https://simulator.rajanagori.in/guide.html?p=s
 | Lab topology | [`architecture/sc13-package-metadata-manipulation-architecture.html`](architecture/sc13-package-metadata-manipulation-architecture.html) | Control Center, victim-app, clean-utils package with tampered package.json, mock collector :3001 |
 | Attack sequence | [`sequence/sc13-package-metadata-manipulation-sequence.html`](sequence/sc13-package-metadata-manipulation-sequence.html) | Install clean-utils → npm runs tampered postinstall → beacon to :3001 |
 
-Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were re-finalized with Archify **3.2.0** (showcase validate, deliver, check, browser-check).
+Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were re-finalized with Archify **3.5.0** (showcase validate, deliver, check, browser-check).
 
 ---
 

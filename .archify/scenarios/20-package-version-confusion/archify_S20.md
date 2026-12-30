@@ -12,7 +12,7 @@ Guide: [Zero-to-Hero Scenario 20](https://simulator.rajanagori.in/guide.html?p=s
 | Lab topology | [`architecture/sc20-package-version-confusion-architecture.html`](architecture/sc20-package-version-confusion-architecture.html) | Control Center, victim workspace, build-provenance, signed provenance bundles, malicious package, mock C2, capture file |
 | Attack sequence | [`sequence/sc20-package-version-confusion-sequence.html`](sequence/sc20-package-version-confusion-sequence.html) | Install → verify provenance → verify attestation → load highest-version malware → beacon |
 
-Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were re-finalized with Archify **3.2.0** (showcase validate, deliver, check, browser-check). Perceptual screenshot review was not requested. 3.2.0 receipts live under each folder's `review-3.2.0/`.
+Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were re-finalized with Archify **3.5.0** (showcase validate, deliver, check, browser-check). Perceptual screenshot review was not requested. 3.5.0 receipts live under each folder's `review-3.5.0/`.
 
 Candidates live next to each HTML as `candidate.json` if you need to re-render.
 

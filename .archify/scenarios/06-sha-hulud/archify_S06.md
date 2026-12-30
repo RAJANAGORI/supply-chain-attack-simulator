@@ -12,7 +12,7 @@ Guide: [Zero-to-Hero Scenario 06](https://simulator.rajanagori.in/guide.html?p=s
 | Lab topology | [`architecture/sc06-sha-hulud-architecture.html`](architecture/sc06-sha-hulud-architecture.html) | Control Center, victim workspace, worm, three localhost listeners, capture files, optional Floci |
 | Attack sequence | [`sequence/sc06-sha-hulud-sequence.html`](sequence/sc06-sha-hulud-sequence.html) | Install → harvest → lockfile discovery → publish x4 → backdoor PR x4 → complete |
 
-Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were re-finalized with Archify **3.2.0** (showcase validate, deliver, check, browser-check). Perceptual screenshot review was not requested. 3.2.0 receipts live under each folder's `review-3.2.0/`.
+Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were re-finalized with Archify **3.5.0** (showcase validate, deliver, check, browser-check). Perceptual screenshot review was not requested. 3.5.0 receipts live under each folder's `review-3.5.0/`.
 
 Candidates live next to each HTML as `candidate.json` if you need to re-render.
 

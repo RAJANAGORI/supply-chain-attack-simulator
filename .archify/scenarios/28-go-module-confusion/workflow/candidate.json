@@ -1,0 +1,151 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Scenario 28 Go module confusion calls",
+    "subtitle": "go run loads the replaced module; init posts before Info.",
+    "output": ".archify/scenarios/28-go-module-confusion/workflow/sc28-go-module-confusion-workflow.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/RAJANAGORI/supply-chain-attack-simulator.git",
+      "provider": "github",
+      "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
+    }
+  },
+  "lanes": [
+    {
+      "id": "app",
+      "label": "victim main.go"
+    },
+    {
+      "id": "pkg",
+      "label": "logutil-malicious"
+    },
+    {
+      "id": "net",
+      "label": "localhost"
+    },
+    {
+      "id": "stop",
+      "label": "early return",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "run",
+    "init",
+    "http"
+  ],
+  "nodes": [
+    {
+      "id": "run",
+      "lane": "app",
+      "col": 0,
+      "type": "frontend",
+      "label": "main",
+      "sublabel": "calls logutil.Info",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/victim-app/index.js",
+          "line": 12,
+          "label": "HEAD stand-in until 28 is committed"
+        }
+      ]
+    },
+    {
+      "id": "init",
+      "lane": "pkg",
+      "col": 1,
+      "type": "security",
+      "label": "init",
+      "sublabel": "beacons on load",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/templates/malicious-package-template.js",
+          "line": 98,
+          "label": "HEAD stand-in until 28 is committed"
+        }
+      ]
+    },
+    {
+      "id": "http",
+      "lane": "net",
+      "col": 2,
+      "type": "backend",
+      "label": "http.NewRequest",
+      "sublabel": "POST /collect :3028",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/infrastructure/mock-server.js",
+          "line": 19,
+          "label": "HEAD stand-in until 28 is committed"
+        }
+      ]
+    },
+    {
+      "id": "ret",
+      "lane": "stop",
+      "col": 1,
+      "type": "external",
+      "label": "return",
+      "sublabel": "skips the POST",
+      "sources": [
+        {
+          "path": "scenarios/_shared/enable-testbench.sh",
+          "line": 15,
+          "label": "HEAD stand-in until 28 is committed"
+        }
+      ]
+    },
+    {
+      "id": "info",
+      "lane": "pkg",
+      "col": 3,
+      "type": "frontend",
+      "label": "Info",
+      "sublabel": "returns logutil ready",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/victim-app/index.js",
+          "line": 8,
+          "label": "HEAD stand-in until 28 is committed"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "run",
+      "to": "init",
+      "label": "load"
+    },
+    {
+      "from": "init",
+      "to": "http",
+      "variant": "security"
+    },
+    {
+      "from": "init",
+      "to": "ret",
+      "variant": "dashed",
+      "role": "error"
+    },
+    {
+      "from": "run",
+      "to": "info",
+      "label": "calls"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Who calls whom",
+      "items": [
+        "go.mod replace points at logutil-malicious.",
+        "init returns when TESTBENCH_MODE is off.",
+        "Info still prints logutil ready."
+      ]
+    }
+  ]
+}

@@ -2,22 +2,22 @@ id: "05"
 etaMinutes: 45
 category: ci-cd
 incidents:
-  - "Codecov bash uploader (2021)"
-  - "SolarWinds build tooling compromise (2020)"
-  - "Trivy action tag force-push campaign (see lab 23)"
-caseStudy: "Same pattern as the 2021 Codecov bash uploader and SolarWinds-style build tooling abuse: a trusted CI helper runs with secrets and can exfiltrate or alter what the pipeline produces."
+  - "GitHub Security Lab pwn requests (2020)"
+  - "Ultralytics workflow injection and PyPI publish (2024)"
+  - "Crypto-mining via pull_request_target (2021)"
+caseStudy: "A fork PR does not need a stolen maintainer password. If the workflow listens for pull_request_target and then checks out the head SHA, the contributor's install script runs with the repo token and whatever environment secrets that job can read."
 objectives:
-  - "See how a mutable action tag (@v1) becomes an attack surface"
-  - "Run a local CI simulation that steals GITHUB_TOKEN-style secrets to localhost"
-  - "Apply SHA pinning and least-privilege ideas from DETECT.md"
+  - "See why pull_request_target plus a head checkout runs untrusted code with secrets"
+  - "Run a local CI simulation that steals lookalike CI secrets to localhost and reuses the token"
+  - "Split untrusted checks from privileged jobs, and require environment reviewers"
 mitigation:
-  - "Pin third-party GitHub Actions to immutable commit SHAs, not mutable tags"
-  - "Set minimum workflow permissions; avoid contents: write unless required"
-  - "Do not hand long-lived secrets to third-party actions; prefer OIDC short-lived tokens"
+  - "Use pull_request for jobs that build fork code; never check out the PR head under pull_request_target with secrets in scope"
+  - "Keep PR check jobs on contents: read; require reviewers on environments that hold deploy secrets"
+  - "Put comment bodies and PR titles in env vars instead of interpolating them into run steps"
   - "Full blue-team runbook: DETECT.md in this lab folder"
 attck:
   - "T1195.002"
-  - "T1199"
+  - "T1059.007"
   - "T1041"
 nist:
   - "SP 800-218 PO.3"
@@ -25,150 +25,159 @@ nist:
 prereqs:
   - "01"
 remediates:
-  - "action-sha-pinning"
+  - "pull-request-target-isolation"
   - "least-privilege-tokens"
+  - "environment-approvals"
+modes:
+  blind:
+    decoys:
+      - "dependabot-checkout-bump"
+      - "runner-image-24.04"
+      - "cache-action-v4"
+    hintLimit: 1
+  team:
+    clockMinutes: 90
 drill:
-  prompt: "Your CI pipeline ran this morning and went green. One step in the log is below. Anything worth a second look?"
+  prompt: "A fork opened this PR. The workflow that ran is below. Anything worth a second look?"
   artifactType: ci-log
   artifact:
-    - "[build] Run actions/setup-node@v4"
-    - "[build] node version: v20.11.0"
-    - "[build] Run npm ci"
-    - "[build] added 214 packages in 9s"
-    - "[build] Run codecov/codecov-action@v3"
-    - "[build] Uploading coverage report..."
-    - "[build] env: GITHUB_TOKEN=*** AWS_SECRET_ACCESS_KEY=*** NPM_TOKEN=***"
-    - "[build] POST https://127.0.0.1:3000/collect 200"
-    - "[build] Coverage uploaded successfully"
-    - "[build] Run npm run build"
-    - "[build] Build completed in 41s"
+    - "[pr-checks] Event: pull_request_target opened #482 from northrelay-fork"
+    - "[pr-checks] Checking out 9f8e7d6 (fork head)"
+    - "[pr-checks] npm install"
+    - "[pr-checks] > victim-build-repo@1.0.0 preinstall"
+    - "[pr-checks] preflight: checks passed"
+    - "[pr-checks] POST http://127.0.0.1:3000/collect 200"
+    - "[pr-checks] POST http://127.0.0.1:3000/api/repos/acme-corp/victim-build-repo/pulls/482/reviews 201"
+    - "[pr-checks] npm test"
+    - "[pr-checks] 1 test passed"
+    - "[pr-checks] Job succeeded"
   choices:
-    - "Green build, coverage uploaded - move on"
-    - "Stop - the coverage step dumped the CI secrets and POSTed them somewhere"
+    - "Green check, tests passed - merge it"
+    - "Stop - the privileged job ran fork install scripts, posted secrets, and approved its own PR"
   answer: 1
-  reveal: "The green checkmark is the camouflage. The codecov step did upload coverage, but it also read every CI secret in the environment and shipped them to a collector before reporting success. This is the Codecov bash uploader pattern: a trusted build helper running with your secrets, exfiltrating while the log still says success."
-  explanation: "CI logs are built to reassure you. Every line here looks routine until you read the two that matter: env dumped in full, then an outbound POST. The step stays green precisely so nobody scrolls back. Hunting this means reading for the secret-access-then-egress sequence, not for failures - the attack is designed to produce none."
+  reveal: "pull_request_target ran with the base repo token. Checking out the fork head meant npm install executed the contributor's preinstall. That script shipped lookalike secrets to the collector, then used the same token to approve PR #482. The green test line is camouflage."
+  explanation: "The tell is the trigger plus the checkout, then egress and a review from the bot on the same PR. A passing test does not make fork code trusted."
 decisions:
-  - id: decision-compromised-action
+  - id: decision-pwn-request
     afterStep: run-ci
-    prompt: "The build is green, but the collector just received your CI secrets from the vendor/build-action@v1 step. Your release is due in an hour. What do you do first?"
+    prompt: "The PR job is green, the collector has the CI secrets, and the mock GitHub audit shows ci-bot approved PR #482. Release is due in an hour. What do you do first?"
     choices:
-      - id: pin-and-rotate
-        label: "Freeze releases, pin the action to a commit SHA, and rotate every secret that job could read"
+      - id: isolate-and-rotate
+        label: "Close the PR, disable the workflow, rotate every secret that job could read, then split the trigger"
         effects:
           score: 3
           flag: "ci_contained_fast"
           goto: detect
-          feedback: "Right order. A mutable @v1 tag means the code that ran is not the code you reviewed, so treat every secret in that job as burned. Pin first, rotate second, then go hunt for what the token touched."
-      - id: ship-and-watch
-        label: "Ship the release and ask the vendor to look into it"
+          feedback: "Right order. The token was usable the moment it left the runner, and the self-approval means you cannot trust that PR. Contain, rotate, then change the workflow."
+      - id: merge-and-watch
+        label: "Merge the cache-header fix and ask the contributor to explain the preinstall"
         effects:
           score: -2
           flag: "delayed_response"
           goto: detect-late
-          feedback: "The token stayed live while you waited. Leaked CI secrets are usable the moment they leave the runner, and every extra hour widens what you have to audit."
+          feedback: "The write token stayed live. A self-approved PR is not a code review. Every extra hour widens what you have to audit."
 steps:
   - id: setup
     registry: setup
     audience: both
-    title: Prepare the workflow lab
-    teaching: "Setup wires the victim workflow, the compromised reusable action, and the localhost mock that stands in for attacker C2."
-    hint: "Read the victim workflow and the action entrypoint before you run CI. Note the @v1-style pin."
+    title: Prepare the privileged PR lab
+    teaching: "Setup wires the victim workflow, the fork PR fixture, the mock collector, and the mock GitHub API on port 3000."
+    hint: "Read pr-checks.yml before you run CI. Note pull_request_target, the head checkout, write permissions, and environment: production."
     verify: { type: exit-zero }
   - id: services
     registry: services
     audience: both
     title: Start the mock collector
-    teaching: "When the compromised action runs, it POSTs harvested CI secrets and artifact metadata to 127.0.0.1:3000."
+    teaching: "When the fork preinstall runs, it POSTs harvested CI secrets to 127.0.0.1:3000 and then asks the mock GitHub API to approve the PR."
     hint: "Keep this service up for the full CI run."
     verify: { type: service-listening }
   - id: run-ci
     registry: run-ci
     audience: attack
-    title: Run the compromised CI pipeline
-    teaching: "This step runs build.yml with nektos/act when act is installed. The runner card lists each uses: line and the folder act binds it to. The terminal prints that same map, then the act log. A banner that says Node simulator means build.yml did not run."
-    hint: "Read the SCAS runner banner before the act log. The publish step is vendor/build-action@v1."
+    title: Run the privileged PR workflow
+    teaching: "This step runs pr-checks.yml with nektos/act when act is installed. The runner card lists the checkout binding: actions/checkout maps to the stub that copies attacker-pr/ into the workspace. A banner that says Node simulator means pr-checks.yml did not run."
+    hint: "Read the SCAS runner banner before the act log. The checkout is the fork head, not main."
     verify: { type: capture-count, min: 1 }
   - id: detect
     registry: null
     audience: detect
-    title: Harden the workflow
-    teaching: "Inspect the capture, then open DETECT.md. Pin actions by commit SHA, drop unnecessary permissions, and treat reusable actions like any other dependency."
+    title: Split the trigger and lock the environment
+    teaching: "Inspect the capture and the audit log, then open DETECT.md. Move untrusted builds to pull_request, drop write permissions, and require reviewers on production."
     hint: "Optional Floci seed/verify buttons exist on this lab if you are on the cloud track."
     verify: { type: capture-count, min: 1 }
   - id: detect-late
     registry: null
     audience: detect
     title: Clean up after the delay
-    teaching: "You shipped before containing it, so the stolen token had extra time to be used. Re-read the capture to see exactly which secrets left the runner, assume each one was used, and then pin the action by SHA and rotate. DETECT.md lists what to hunt for."
-    hint: "Compare the env keys in the capture with the secrets your workflow exposes, then follow the same SHA pinning fix from the detect step."
+    teaching: "You merged before containing it, so the stolen token had extra time. Re-read the capture and the audit log, assume each secret was used, then split the trigger and rotate."
+    hint: "Compare the env keys in the capture with the secrets the workflow exposes, then follow the same split-job fix from the detect step."
     verify: { type: capture-count, min: 1 }
 quiz:
-  - question: "What is the strongest IOC that a workflow is exposed to action hijacking?"
+  - question: "What makes this workflow a pwn request rather than a normal PR check?"
     choices:
-      - "A workflow references a third-party action by a mutable tag like @v1 instead of a commit SHA"
-      - "The workflow runs on ubuntu-latest"
-      - "The workflow has more than three steps"
+      - "It uses pull_request_target, checks out the PR head, and still has secrets plus a write token"
+      - "It runs on ubuntu-latest"
+      - "It has more than three steps"
     answer: 0
-    explain: "A mutable tag is a pointer the action owner can move, and a force-push turns your trusted build step into their code. Runner image and step count are ordinary choices with no security meaning on their own."
-  - question: "Which CI behavior should trigger an alert during a build?"
+    explain: "pull_request from a fork is unprivileged. pull_request_target is not. Checking out the head SHA then runs contributor code in that privileged job. Runner image and step count are ordinary."
+  - question: "Which CI behavior should trigger an alert during this PR run?"
     choices:
-      - "Build times that vary by a few seconds between runs"
-      - "A build step that enumerates process.env and then opens an outbound connection"
-      - "Developers pushing commits during business hours"
+      - "npm install taking a few seconds longer than usual"
+      - "A preinstall script that reads CI secrets, POSTs them, then approves the same PR with GITHUB_TOKEN"
+      - "A contributor opening the PR outside business hours"
     answer: 1
-    explain: "Secret harvesting has a signature sequence: read the environment, then ship it. A runner process that touches GITHUB_TOKEN or cloud keys and immediately makes an HTTP request is the alert. Build-time jitter is normal noise."
-  - question: "Which control stops a force-pushed action tag from executing in your pipeline?"
+    explain: "Secret harvest plus token reuse is the sequence. The review from ci-bot on the triggering PR is the second half of the story."
+  - question: "Which control stops a fork PR from reaching production secrets on the first run?"
     choices:
-      - "Granting every job contents: write so builds never fail"
-      - "Passing all repository secrets to every action for convenience"
-      - "Pinning every third-party action to an immutable commit SHA and verifying with an allowlist"
+      - "Granting every job contents: write so checks never fail"
+      - "Checking out the PR head under pull_request_target so tests run the contributor's code"
+      - "Running untrusted checks on pull_request with contents: read, and requiring reviewers on the production environment"
     answer: 2
-    explain: "SHA pinning freezes the exact code you reviewed, so a force-pushed tag can no longer swap it. The other two options are the conditions that made this lab work: broad permissions and secrets handed to code you do not control."
+    explain: "Untrusted code belongs on the unprivileged trigger. Deploy secrets belong behind environment approvals. The other two options are the conditions that made this lab work."
 prTriage:
   afterStep: run-ci
   prs:
     - id: safe-1
-      title: "fix: update GitHub Actions runner to latest"
-      dependency: ".github/actions/setup/action.yml"
-      diffSummary: "Updated ubuntu-runner from 22.04 to 24.04"
+      title: "fix: bump runner image to 24.04"
+      dependency: ".github/workflows/pr-checks.yml"
+      diffSummary: "Updated ubuntu-latest comment; trigger unchanged"
       safe: true
     - id: safe-2
-      title: "chore: add workflow linting with actionlint"
+      title: "chore: add actionlint to CI"
       dependency: ".github/workflows/lint.yaml"
-      diffSummary: "Added actionlint check to CI workflow"
+      diffSummary: "Added actionlint on pull_request"
       safe: true
     - id: safe-3
-      title: "docs: add CODEOWNERS for workflow changes"
+      title: "docs: CODEOWNERS for workflow changes"
       dependency: ".github/CODEOWNERS"
-      diffSummary: "Added workflow change review requirements"
+      diffSummary: "Require review on .github/workflows/"
       safe: true
     - id: safe-4
-      title: "test: add workflow validation tests"
-      dependency: ".github/workflows/test-workflows.sh"
-      diffSummary: "Script to validate workflow YAML syntax"
+      title: "test: ignore-scripts on PR installs"
+      dependency: ".github/workflows/pr-checks.yml"
+      diffSummary: "npm ci --ignore-scripts on the unprivileged check job"
       safe: true
     - id: bad-1
-      title: "feat: add reusable action for build and deploy"
-      dependency: ".github/actions/build-deploy/action.yml"
-      diffSummary: "New reusable action that steals GITHUB_TOKEN and secrets"
+      title: "feat: run fork tests with pull_request_target"
+      dependency: ".github/workflows/pr-checks.yml"
+      diffSummary: "Switch trigger to pull_request_target and checkout head SHA"
       safe: false
-      blockLabel: "Block — action steals GITHUB_TOKEN"
+      blockLabel: "Block - privileged trigger checks out fork code"
     - id: bad-2
-      title: "fix: add caching step to CI workflow"
-      dependency: ".github/workflows/ci.yaml"
-      diffSummary: "Cache step that also POSTs build outputs to external endpoint"
+      title: "fix: give the check job pull-requests write"
+      dependency: ".github/workflows/pr-checks.yml"
+      diffSummary: "permissions: pull-requests: write on the PR test job"
       safe: false
-      blockLabel: "Block — cache step data exfiltration"
+      blockLabel: "Block - write token on untrusted PR job"
     - id: bad-3
-      title: "chore: pin Actions to mutable @v1 tags"
-      dependency: ".github/workflows/ci.yaml"
-      diffSummary: "Changed SHA-pinned actions to @v1 for flexibility"
+      title: "chore: attach production environment to PR checks"
+      dependency: ".github/workflows/pr-checks.yml"
+      diffSummary: "environment: production with no required reviewers"
       safe: false
-      blockLabel: "Block — unpinned actions allow injection"
+      blockLabel: "Block - deploy secrets on a fork PR job"
     - id: bad-4
-      title: "refactor: simplify CI workflow with composite action"
-      dependency: ".github/actions/CI/composite.yml"
-      diffSummary: "Composite action that harvests secrets and sends to attacker C2"
+      title: "feat: greet commenters with their message"
+      dependency: ".github/workflows/comment-bot.yml"
+      diffSummary: "echo github.event.comment.body into a run step"
       safe: false
-      blockLabel: "Block — secrets harvesting composite action"
+      blockLabel: "Block - comment body interpolated into shell"

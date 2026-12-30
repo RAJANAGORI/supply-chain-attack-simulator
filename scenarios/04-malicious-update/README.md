@@ -1,15 +1,6 @@
 # Scenario 4: Malicious Update Attack 🎯
 
-
-
-
 > **Simulation scope:** The victim installs the malicious `utils-helper` via a `file:` path rather than auto-resolving `^2.1.0` from a registry, so the semver auto-update is modeled rather than executed by npm. The malicious patch behavior - hidden exfiltration on load, gated by `TESTBENCH_MODE` - is real.
-
-
-
-
-
-
 
 ## Table of Contents
 
@@ -34,9 +25,11 @@
 </div>
 
 ---
+
 ## 🎓 Learning Objectives
 
 By completing this scenario, you will learn:
+
 - How malicious updates exploit automatic version updates
 - Techniques attackers use to hide malicious code in updates
 - How version ranges (^, ~) enable automatic updates
@@ -46,6 +39,7 @@ By completing this scenario, you will learn:
 ## 📖 Background
 
 **Malicious Update** attacks occur when attackers inject malicious code into what appears to be a legitimate package update. These updates often:
+
 - Appear as normal bug fixes or feature additions
 - Maintain backward compatibility
 - Include legitimate functionality
@@ -54,15 +48,16 @@ By completing this scenario, you will learn:
 ### The Vulnerability
 
 Many projects use version ranges in `package.json`:
+
 - `^2.5.0` - Allows updates to any version < 3.0.0
 - `~2.5.0` - Allows updates to any version < 2.6.0
 - `*` or `latest` - Allows any version
 
 When developers run `npm update` or `npm install`, these ranges automatically pull in the latest compatible version, which could be malicious.
 
-### Real-World Examples:
+### Real-World Examples
 
-- **coa & rc (2021)**: 
+- **coa & rc (2021)**:
   - Maintainer account compromised
   - Password stealer injected in updates
   - Affected React, Vue, Angular projects
@@ -79,11 +74,13 @@ When developers run `npm update` or `npm install`, these ranges automatically pu
 ## 🎯 Scenario Description
 
 **Scenario**: A popular npm package `utils-helper` (8M weekly downloads) has been compromised. The attacker has:
+
 1. Gained access to the maintainer's npm account
 2. Published a malicious update (version 2.1.1) that appears to be a bug fix
 3. The update includes legitimate fixes but also hidden malicious code
 
 You will:
+
 1. **Attacker Role**: Understand how malicious updates work
 2. **Victim Role**: Experience automatic update installation
 3. **Defender Role**: Detect and prevent malicious updates
@@ -150,13 +147,15 @@ cat index.js
 ```
 
 **Package Details**:
+
 - Name: `utils-helper`
 - Version: 2.1.0
 - Purpose: Utility functions for common operations
 - Weekly Downloads: 8,000,000+
-- Maintainer: Sarah Johnson (sarah@example.com)
+- Maintainer: Sarah Johnson (<sarah@example.com>)
 
 **Your Tasks**:
+
 - Understand the package functionality
 - Review the codebase
 - Note the version and features
@@ -174,6 +173,7 @@ cat index.js
 ```
 
 **Key Changes**:
+
 1. **Version Bump**: 2.1.0 → 2.1.1 (patch version, seems safe)
 2. **Legitimate Fixes**: Includes real bug fixes
 3. **Hidden Malicious Code**: Malicious functionality hidden in the update
@@ -182,6 +182,7 @@ cat index.js
 #### Step 2: Understand the Update Strategy
 
 **Attacker's Approach**:
+
 - Publish as patch version (2.1.1) - users expect patches to be safe
 - Include legitimate bug fixes - appears normal
 - Hide malicious code in new features or error handling
@@ -194,6 +195,7 @@ cat ../../templates/malicious-update-template.js
 ```
 
 **Techniques Used**:
+
 - Code hidden in new utility functions
 - Malicious code in error handlers
 - Conditional execution based on environment
@@ -233,6 +235,7 @@ npm update utils-helper
 ```
 
 **What happens**:
+
 - npm checks for updates
 - Finds version 2.1.1 (within ^2.1.0 range)
 - Automatically installs the malicious update
@@ -291,6 +294,7 @@ node update-scanner.js ../scenarios/04-malicious-update/victim-app
 ```
 
 **What to Look For**:
+
 - Unexpected code changes in patch versions
 - New network requests
 - Access to sensitive APIs
@@ -371,6 +375,7 @@ npm test
 #### Prevention Strategy 6: Changelog Review
 
 Always review changelogs before updating:
+
 - Check what changed
 - Verify changes match the version bump
 - Look for suspicious additions
@@ -424,6 +429,7 @@ Merge dependency updates to a "staging" branch first. Run smoke tests for 24 hou
 ## ✅ Success Criteria
 
 You've completed this scenario when you can:
+
 - [ ] Understand how automatic updates work
 - [ ] Successfully simulate a malicious update
 - [ ] Detect malicious updates using multiple methods
@@ -453,12 +459,14 @@ You've completed this scenario when you can:
 ### Case Study: colors.js & faker.js (2022)
 
 **What Happened**:
+
 - Maintainer deliberately sabotaged own packages
 - Published updates with infinite loops
 - Affected thousands of projects
 - Caused denial of service
 
 **Lessons Learned**:
+
 - Even trusted maintainers can be malicious
 - Automatic updates can be dangerous
 - Need to verify all updates, even from trusted sources
@@ -487,4 +495,3 @@ You've completed this scenario when you can:
 ---
 
 **Next**: [Scenario 5: Build Compromise →](../05-build-compromise/README.md)
-

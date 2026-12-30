@@ -4,15 +4,6 @@
 - **Estimated Time**: 45-60 minutes
 - **Primary Attack Surface**: Package metadata trust
 
-
-
-
-
-
-
-
-
-
 ## Table of Contents
 
 <div class="doc-toc">
@@ -37,6 +28,7 @@
 </div>
 
 ---
+
 ## Learning Objectives
 
 - Understand how package metadata can be manipulated to mislead consumers.
@@ -48,6 +40,7 @@
 Package metadata (name, repository, homepage, maintainers, publish time) is often trusted by consumers and automated tools. Attackers can manipulate metadata to hide malicious intent or redirect consumers to attacker-controlled resources.
 
 Two common techniques are:
+
 - **README and homepage URL social engineering**: a polished README and a legitimate-looking homepage URL convince developers that the package is official, even when the tarball contains something else.
 - **Registry API versus tarball mismatch**: the registry API may list one repository URL, author, or integrity hash while the actual downloaded tarball contains different metadata or altered code.
 

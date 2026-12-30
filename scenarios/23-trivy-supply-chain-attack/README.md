@@ -1,11 +1,5 @@
 # Scenario 23: Trivy Supply Chain Attack (CVE-2026-33634)
 
-
-
-
-
-
-
 ## Table of Contents
 
 <div class="doc-toc">
@@ -25,6 +19,7 @@
 </div>
 
 ---
+
 ## Learning Objectives
 
 By completing this scenario, you will learn:
@@ -172,10 +167,12 @@ npm run audit
 ### Part 1: Understanding the Attack (20 minutes)
 
 **Tasks:**
+
 - Compare `legitimate/trivy-scanner/index.js` with `malicious-trivy/v0.69.4/trivy-action-like.js`
 - Review the reference CI workflow at `victim-ci/.github/workflows/ci.yml`
 
 **Questions:**
+
 - How did the attackers initially gain access to Trivy's repository?
 - Why was the March 1 credential rotation insufficient?
 - What is force-pushing and why is it dangerous for version tags?
@@ -184,11 +181,13 @@ npm run audit
 ### Part 2: Simulating the Attack (25 minutes)
 
 **Tasks:**
+
 - Run the victim CI pipeline with `TESTBENCH_MODE=enabled`
 - Observe the exfiltration in Terminal A
 - Set environment variables to simulate real CI secrets and re-run
 
 **Questions:**
+
 - Which environment variables were harvested in your run?
 - What does the pipeline output show to an unsuspecting developer?
 - What makes this attack hard to notice in normal CI logs?
@@ -196,11 +195,13 @@ npm run audit
 ### Part 3: Detection and Response (25 minutes)
 
 **Tasks:**
+
 - Run `trivy-version-scanner.js` on the victim CI directory
 - Run `ci-workflow-auditor.js` and review each finding
 - Read through `DETECT.md` for the full detection runbook
 
 **Questions:**
+
 - Which `WF-0x` check identifies the initial access vector used by TeamPCP?
 - What does a force-pushed tag look like in GitHub's audit log vs. a normal release?
 - How would you determine if your organization ran affected pipelines between March 19-22?
@@ -208,10 +209,12 @@ npm run audit
 ### Part 4: Hardening and Prevention (20 minutes)
 
 **Tasks:**
+
 - Edit `victim-ci/.github/workflows/ci.yml` to use the commented-out safe SHA reference
 - Re-run `ci-workflow-auditor.js` and verify `WF-02` and `WF-05` are cleared
 
 **Questions:**
+
 - Why does pinning to a commit SHA prevent force-push attacks?
 - What is `step-security/harden-runner` and how does it complement SHA pinning?
 - What changes to the credential rotation process on March 1 could have prevented the March 19 attack?

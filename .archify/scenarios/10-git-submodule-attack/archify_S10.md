@@ -12,7 +12,7 @@ Guide: [Zero-to-Hero Scenario 10](https://simulator.rajanagori.in/guide.html?p=s
 | Lab topology | [`architecture/sc10-git-submodule-attack-architecture.html`](architecture/sc10-git-submodule-attack-architecture.html) | Control Center, build-repos.sh, awesome-project parent repo, .gitmodules config, malicious-submodule, mock C2, capture file, submodule-validator.js |
 | Attack sequence | [`sequence/sc10-git-submodule-attack-sequence.html`](sequence/sc10-git-submodule-attack-sequence.html) | Clone with --recurse-submodules → npm install → postinstall.sh exfil → app runs |
 
-Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were finalized with Archify **3.2.0** (showcase validate, deliver, check, browser-check). Automated checks passed; not visually reviewed.
+Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were finalized with Archify **3.5.0** (showcase validate, deliver, check, browser-check). Automated checks passed; not visually reviewed.
 
 Candidates live next to each HTML as `candidate.json` if you need to re-render.
 

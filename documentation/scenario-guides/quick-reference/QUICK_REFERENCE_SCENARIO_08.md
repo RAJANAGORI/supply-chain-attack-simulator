@@ -10,6 +10,9 @@ Use this as your runbook for Scenario 8 when you are teaching live or practicing
 
 
 
+
+
+
 ## Table of Contents
 
 <div class="doc-toc">

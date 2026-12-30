@@ -1,6 +1,6 @@
 # Command Center (browser labs)
 
-Same 25 labs as the CLI. Different driver. You click storyboard steps in the browser instead of typing `setup.sh` by hand.
+Same 30 labs as the CLI. Different driver. You click storyboard steps in the browser instead of typing `setup.sh` by hand.
 
 Recommended when you are learning, teaching, or demoing. Keep the CLI for CI, scripts, and headless debugging. Attack theory and `DETECT.md` stay identical either way.
 
@@ -55,7 +55,7 @@ Prefer a concept walkthrough with CLI commands still listed? Use [Scenario 01 ze
 |----------|------------|
 | Welcome | Safety model and product pitch inside the UI |
 | Overview | Stack status, resume card, start ES / Kibana / Floci |
-| Labs | Guided storyboard for all 25 scenarios (Red / Blue / Purple) |
+| Labs | Guided storyboard for all 30 scenarios (Red / Blue / Purple) |
 | Campaign | Lab chains under one actor (`campaigns/*.yaml`) |
 | Observatory | Elasticsearch detection timeline when the stack is up |
 | Skills | Category matrix + export |

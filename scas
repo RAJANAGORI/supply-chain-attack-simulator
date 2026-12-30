@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# SCAS-FP-RN-8d4f2c9a1e7b3065 — Supply Chain Attack Simulator © Raja Nagori
+# scas - repo dispatcher for maintainer and learner commands.
+#
+#   ./scas doctor           read-only environment diagnostics
+#   ./scas support-bundle   sanitized support archive (you run it, you share it)
+#   ./scas teardown         free lab ports, clear captures and progress
+#
+# Everything stays on localhost. No subcommand phones home.
+
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+usage() {
+  cat <<'EOF'
+scas - Supply Chain Attack Simulator command line
+
+Usage: ./scas <command> [args]
+
+Commands:
+  doctor           Read-only environment diagnostics (runtimes, ports, services)
+  support-bundle   Build a sanitized support archive you can attach to an issue
+  teardown         Free lab ports, remove captures, clear learner progress
+  setup            Bootstrap the testbench (scripts/setup/setup.sh)
+  run              Full Command Center stack (./run.sh)
+
+No telemetry. Every command runs locally and only touches 127.0.0.1.
+EOF
+}
+
+cmd="${1:-}"
+case "$cmd" in
+  doctor)
+    shift
+    exec "${ROOT}/scripts/setup/doctor.sh" "$@"
+    ;;
+  support-bundle|bundle)
+    shift
+    exec "${ROOT}/scripts/setup/support-bundle.sh" "$@"
+    ;;
+  teardown)
+    shift
+    exec "${ROOT}/scripts/setup/teardown.sh" "$@"
+    ;;
+  setup)
+    shift
+    exec "${ROOT}/scripts/setup/setup.sh" "$@"
+    ;;
+  run)
+    shift
+    exec "${ROOT}/run.sh" "$@"
+    ;;
+  -h|--help|help|"")
+    usage
+    ;;
+  *)
+    echo "Unknown command: ${cmd}" >&2
+    usage >&2
+    exit 2
+    ;;
+esac

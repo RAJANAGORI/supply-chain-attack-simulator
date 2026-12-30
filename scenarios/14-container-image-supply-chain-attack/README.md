@@ -4,15 +4,6 @@
 - **Estimated Time**: 45-60 minutes
 - **Primary Attack Surface**: Container image build/runtime trust
 
-
-
-
-
-
-
-
-
-
 ## Table of Contents
 
 <div class="doc-toc">
@@ -35,6 +26,7 @@
 </div>
 
 ---
+
 ## Learning Objectives
 
 By the end of this lab, you should be able to:

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "b606e8c0-8a7c-45d9-9ff8-5a184f315600",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/26-malicious-mcp-server/workflow/candidate.json",
+  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/26-malicious-mcp-server/workflow/sc26-malicious-mcp-server-workflow.html",
+  "specification": {
+    "sha256": "abdadb3f84e929805751e01258bf1d3ff3e04df78d7cfad6e56b7e128693d4dc",
+    "bytes": 3424
+  },
+  "artifact": {
+    "sha256": "f8063753a066d2f3696b6015ee1f81bfe85440200dd6e3a2f1b158e3645022a8",
+    "bytes": 866267
+  }
+}

@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "4658faf4-435f-4da8-8575-c933fcec9346",
+  "receiptId": "8de194dc-52d2-4601-ac1a-b1ae0497685c",
   "status": "current",
   "command": "deliver",
   "type": "architecture",
-  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/architecture-sc22-litellm-pypi-compromise-20261103-192118/candidate.json",
-  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/architecture-sc22-litellm-pypi-compromise-20261103-192118/sc22-litellm-pypi-compromise-architecture.html",
+  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/22-litellm-pypi-compromise/architecture/candidate.json",
+  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/22-litellm-pypi-compromise/architecture/sc22-litellm-pypi-compromise-architecture.html",
   "specification": {
-    "sha256": "01f90211ddb98a236e0580d68a0f1844585003d77f3a8cd23b6022b1f44ea903",
-    "bytes": 9044
+    "sha256": "effa3afc8e44633d295bcfbe86fb15be7dcfcd4e4054a6725c0258df60842944",
+    "bytes": 9700
   },
   "artifact": {
-    "sha256": "e0cd7474fd964d95888a7086b65081824e605c9e77e2246757da0e74ca9e662c",
-    "bytes": 835429
+    "sha256": "6db5afbd98476a7b4a5e88d2b243d93f286209a503f4d224b71f37be77d3b49c",
+    "bytes": 878872
   }
 }

@@ -262,6 +262,7 @@ export function normalizeLesson(raw: Record<string, unknown>, expectedId: string
   const prTriageStep = raw.prTriageStep === true || raw.prTriageStep === 'true';
   const prTriage = normalizePrTriage(raw.prTriage);
   const diffWorkbench = normalizeDiffWorkbench(raw.diffWorkbench);
+  const modes = normalizeModes(raw.modes);
 
   return {
     id,
@@ -283,7 +284,43 @@ export function normalizeLesson(raw: Record<string, unknown>, expectedId: string
     prTriageStep,
     prTriage,
     diffWorkbench,
+    modes,
   };
+}
+
+/** Normalize a lesson.yaml `modes` block (guided is the default; blind/team are metadata). */
+function normalizeModes(raw: unknown): LessonDefinition['modes'] | undefined {
+  if (raw === undefined || raw === null) return undefined;
+  if (typeof raw !== 'object' || Array.isArray(raw)) {
+    throw new Error('modes must be a mapping');
+  }
+  const m = raw as Record<string, unknown>;
+  const out: LessonDefinition['modes'] = {};
+  if (m.blind !== undefined && m.blind !== null) {
+    if (typeof m.blind !== 'object' || Array.isArray(m.blind)) throw new Error('modes.blind must be a mapping');
+    const b = m.blind as Record<string, unknown>;
+    const decoys = b.decoys === undefined || b.decoys === null
+      ? undefined
+      : (() => {
+          if (!Array.isArray(b.decoys)) throw new Error('modes.blind.decoys must be a list');
+          return b.decoys.map((d, i) => asString(d, `modes.blind.decoys[${i}]`)).filter((d) => d.trim().length > 0);
+        })();
+    const hintLimit = b.hintLimit === undefined || b.hintLimit === null ? undefined : Number(b.hintLimit);
+    if (hintLimit !== undefined && (!Number.isInteger(hintLimit) || hintLimit < 0 || hintLimit > 10)) {
+      throw new Error('modes.blind.hintLimit must be an integer 0-10');
+    }
+    out.blind = { ...(decoys?.length ? { decoys } : {}), ...(hintLimit !== undefined ? { hintLimit } : {}) };
+  }
+  if (m.team !== undefined && m.team !== null) {
+    if (typeof m.team !== 'object' || Array.isArray(m.team)) throw new Error('modes.team must be a mapping');
+    const t = m.team as Record<string, unknown>;
+    const clockMinutes = t.clockMinutes === undefined || t.clockMinutes === null ? undefined : Number(t.clockMinutes);
+    if (clockMinutes !== undefined && (!Number.isInteger(clockMinutes) || clockMinutes < 15 || clockMinutes > 480)) {
+      throw new Error('modes.team.clockMinutes must be an integer 15-480');
+    }
+    out.team = { ...(clockMinutes !== undefined ? { clockMinutes } : {}) };
+  }
+  return Object.keys(out).length > 0 ? out : undefined;
 }
 
 function optionalString(raw: Record<string, unknown>, key: string, field: string): string | undefined {

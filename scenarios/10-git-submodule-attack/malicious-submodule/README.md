@@ -16,4 +16,3 @@ This submodule demonstrates how attackers can use git submodules to inject malic
 - Only executes when TESTBENCH_MODE=enabled
 - Only sends data to localhost
 - Clearly marked as malicious
-

@@ -1,0 +1,142 @@
+id: "29"
+etaMinutes: 35
+category: ai-tools
+incidents:
+  - "Pickle model files loaded from a hub without a hash check"
+caseStudy: "pickle.loads on a downloaded model is code execution. Dummy weights still come back, so the loader looks fine while lookalike tokens leave the process."
+objectives:
+  - "Load the unsafe pickle and capture the localhost beacon"
+  - "Compare that path with the hashed json-weights artifact"
+  - "Write a hash policy that refuses pickle on rerun"
+mitigation:
+  - "Do not unpickle model artifacts from a hub"
+  - "Prefer json-weights and pin sha256"
+  - "Fail CI when a serving path still calls pickle.loads"
+  - "Full blue-team runbook: DETECT.md in this lab folder"
+attck:
+  - "T1195.002"
+  - "T1059.006"
+  - "T1041"
+nist:
+  - "SP 800-218 PW.4"
+  - "SP 800-53 SI-7"
+prereqs:
+  - "24"
+  - "26"
+remediates:
+  - "no-unsafe-deserialize"
+  - "model-hash-pin"
+modes:
+  blind:
+    decoys:
+      - "onnx-runtime"
+      - "safetensors"
+    hintLimit: 1
+  team:
+    clockMinutes: 90
+drill:
+  prompt: "The model card offers model-unsafe.pkl and model-clean.json. Load the pickle?"
+  artifactType: package-page
+  artifact:
+    - "acme-sentiment"
+    - "file: model-unsafe.pkl"
+    - "format: pickle"
+    - "sha256: (none)"
+    - "alternate: model-clean.json json-weights"
+  choices:
+    - "Load the pickle - the card says it is the default artifact"
+    - "Stop - pickle.loads can run code before any tensor math"
+  answer: 1
+  reveal: "The pickle payload ran on load. Dummy weights came back, so the process looked healthy. The capture is the tell."
+  explanation: "A model file is not inert just because the card calls it weights. Prefer a non-executable format and pin the hash you reviewed."
+steps:
+  - id: setup
+    registry: setup
+    audience: both
+    title: Prepare the ML artifact lab
+    teaching: "Setup writes the pickle and the clean JSON artifact, and plants lookalike tokens."
+    hint: "Python 3 is required."
+    verify: { type: exit-zero }
+  - id: services
+    registry: services
+    audience: both
+    title: Start the mock model host
+    teaching: "Port 3029 serves /models/unsafe.pkl, /models/clean.json, and POST /collect."
+    hint: "If 3029 is busy, free it from Teardown."
+    verify: { type: service-listening }
+  - id: run
+    registry: run
+    audience: attack
+    title: Load the pickle model
+    teaching: "The naive loader calls pickle.loads. The lab payload beacons when TESTBENCH_MODE is enabled."
+    hint: "Watch for model ready after the load."
+    verify: { type: capture-count, min: 1 }
+  - id: detect
+    registry: null
+    audience: detect
+    title: Pin the hash and refuse pickle
+    teaching: "Write hash-policy.json, clear captures, and rerun. The loader should take the json-weights path."
+    hint: "allowFormats json-weights plus the clean sha256."
+    verify: { type: capture-count, min: 1 }
+quiz:
+  - question: "Why is pickle.loads the bug in this lab?"
+    choices:
+      - "Because JSON cannot store weights"
+      - "Because unpickling can run code before the model is used"
+      - "Because localhost cannot serve binary files"
+    answer: 1
+    explain: "The lab payload runs during load. Dummy weights returning is the cover story."
+  - question: "Which control stops the rerun?"
+    choices:
+      - "A hash policy that allows only json-weights and pins sha256"
+      - "Renaming the model card"
+      - "Clearing the capture file and loading the pickle again"
+    answer: 0
+    explain: "Clearing captures hides evidence. The policy changes which artifact the loader will open."
+prTriage:
+  afterStep: run
+  prs:
+    - id: safe-1
+      title: "docs: explain json-weights format"
+      dependency: "docs/models.md"
+      diffSummary: "Docs only"
+      safe: true
+    - id: safe-2
+      title: "test: hash fixture for clean json"
+      dependency: "test/model-hash.test.js"
+      diffSummary: "Clean artifact fixture"
+      safe: true
+    - id: safe-3
+      title: "chore: pin Python version"
+      dependency: ".python-version"
+      diffSummary: "Python 3.11"
+      safe: true
+    - id: safe-4
+      title: "fix: model card typo"
+      dependency: "README.md"
+      diffSummary: "Typo"
+      safe: true
+    - id: bad-1
+      title: "feat: pickle.loads the hub default"
+      dependency: "victim-app/load_model.py"
+      diffSummary: "Loads model-unsafe.pkl"
+      safe: false
+      blockLabel: "Block - unsafe deserialize"
+    - id: bad-2
+      title: "chore: skip sha256 on model load"
+      dependency: "hash-policy.json"
+      diffSummary: "Removes the hash pin"
+      safe: false
+      blockLabel: "Block - hash check skipped"
+    - id: bad-3
+      title: "feat: ship model-unsafe.pkl as default"
+      dependency: "artifacts/model-unsafe.pkl"
+      diffSummary: "Pickle artifact"
+      safe: false
+      blockLabel: "Block - pickle default"
+    - id: bad-4
+      title: "ci: allow joblib.load in serving"
+      dependency: "serve.py"
+      diffSummary: "Unsafe load in serving path"
+      safe: false
+      blockLabel: "Block - joblib.load"

@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-12-30T15:19:40.367Z",
+  "specification": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/08-package-lock-file-manipulation/architecture/candidate.json",
+    "sha256": "f6db3a7eedb225aea797595e6cb867f8046485e7392b6a1a23b34fcc6496f2b1",
+    "bytes": 7800
+  },
+  "artifact": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/08-package-lock-file-manipulation/architecture/sc08-package-lock-file-manipulation-architecture.html",
+    "sha256": "e1f04e212af2c672cd400c0fb1f7bf63a16f0806c6cde3c2d13168d3587e68d3",
+    "bytes": 831856
+  },
+  "stages": {
+    "validate": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": null,
+      "command": [
+        "/Users/rajanagori/.nvm/versions/node/v22.15.0/bin/node",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/08-package-lock-file-manipulation/architecture/candidate.json",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/08-package-lock-file-manipulation/architecture/sc08-package-lock-file-manipulation-architecture.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "deliver",
+        "receiptId": "807758d9-4002-4de1-a549-972938ba1d90",
+        "stage": "render",
+        "type": "architecture",
+        "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/08-package-lock-file-manipulation/architecture/candidate.json",
+        "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/08-package-lock-file-manipulation/architecture/sc08-package-lock-file-manipulation-architecture.html",
+        "error": "Architecture layout validation failed:\n- Label \"POST /collect (postinstall)\" overlaps component \"evil-utils\". Adjust labelDx/labelDy/labelSegment or set labelAt.\n  label rect: [592, 306, 140, 14]\n  component \"evil-utils\" rect: [480, 280, 160, 76]\n  Suggested fix: move the label to an open area with labelAt and revalidate, shorten the label, move the component, or enlarge meta.viewBox\n- Label \"POST /collect (postinstall)\" overlaps component \"mock-c2\". Adjust labelDx/labelDy/labelSegment or set labelAt.\n  label rect: [592, 306, 140, 14]\n  component \"mock-c2\" rect: [700, 280, 170, 70]\n  Suggested fix: move the label to an open area with labelAt and revalidate, shorten the label, move the component, or enlarge meta.viewBox",
+        "diagnostics": [
+          {
+            "code": "architecture/connection-label-overlap",
+            "severity": "error",
+            "message": "Label \"POST /collect (postinstall)\" overlaps component \"evil-utils\". Adjust labelDx/labelDy/labelSegment or set labelAt.\n  label rect: [592, 306, 140, 14]\n  component \"evil-utils\" rect: [480, 280, 160, 76]\n  Suggested fix: move the label to an open area with labelAt and revalidate, shorten the label, move the component, or enlarge meta.viewBox",
+            "subject": {
+              "diagramType": "architecture",
+              "collection": "connections",
+              "index": 6,
+              "id": "postinstall-exfil",
+              "from": "evil-utils",
+              "to": "mock-c2",
+              "path": "/connections/6"
+            },
+            "evidence": {
+              "labelRect": {
+                "x": 592.2,
+                "y": 306,
+                "width": 139.6,
+                "height": 14
+              },
+              "obstacle": {
+                "id": "evil-utils",
+                "type": "security",
+                "label": "evil-utils",
+                "x": 480,
+                "y": 280,
+                "width": 160,
+                "height": 76,
+                "pos": [
+                  480,
+                  280
+                ]
+              }
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "architecture/connection-label-overlap",
+            "severity": "error",
+            "message": "Label \"POST /collect (postinstall)\" overlaps component \"mock-c2\". Adjust labelDx/labelDy/labelSegment or set labelAt.\n  label rect: [592, 306, 140, 14]\n  component \"mock-c2\" rect: [700, 280, 170, 70]\n  Suggested fix: move the label to an open area with labelAt and revalidate, shorten the label, move the component, or enlarge meta.viewBox",
+            "subject": {
+              "diagramType": "architecture",
+              "collection": "connections",
+              "index": 6,
+              "id": "postinstall-exfil",
+              "from": "evil-utils",
+              "to": "mock-c2",
+              "path": "/connections/6"
+            },
+            "evidence": {
+              "labelRect": {
+                "x": 592.2,
+                "y": 306,
+                "width": 139.6,
+                "height": 14
+              },
+              "obstacle": {
+                "id": "mock-c2",
+                "type": "backend",
+                "label": "Mock C2 server",
+                "x": 700,
+                "y": 280,
+                "width": 170,
+                "height": 70,
+                "pos": [
+                  700,
+                  280
+                ]
+              }
+            },
+            "supportedFixes": []
+          }
+        ],
+        "provenance": "failed",
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      },
+      "execution": "embedded-in-deliver"
+    },
+    "deliver": {
+      "status": "not-run",
+      "execution": "blocked-by-validate"
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "architecture/connection-label-overlap",
+      "severity": "error",
+      "message": "Label \"POST /collect (postinstall)\" overlaps component \"evil-utils\". Adjust labelDx/labelDy/labelSegment or set labelAt.\n  label rect: [592, 306, 140, 14]\n  component \"evil-utils\" rect: [480, 280, 160, 76]\n  Suggested fix: move the label to an open area with labelAt and revalidate, shorten the label, move the component, or enlarge meta.viewBox",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 6,
+        "id": "postinstall-exfil",
+        "from": "evil-utils",
+        "to": "mock-c2",
+        "path": "/connections/6"
+      },
+      "evidence": {
+        "labelRect": {
+          "x": 592.2,
+          "y": 306,
+          "width": 139.6,
+          "height": 14
+        },
+        "obstacle": {
+          "id": "evil-utils",
+          "type": "security",
+          "label": "evil-utils",
+          "x": 480,
+          "y": 280,
+          "width": 160,
+          "height": 76,
+          "pos": [
+            480,
+            280
+          ]
+        }
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "architecture/connection-label-overlap",
+      "severity": "error",
+      "message": "Label \"POST /collect (postinstall)\" overlaps component \"mock-c2\". Adjust labelDx/labelDy/labelSegment or set labelAt.\n  label rect: [592, 306, 140, 14]\n  component \"mock-c2\" rect: [700, 280, 170, 70]\n  Suggested fix: move the label to an open area with labelAt and revalidate, shorten the label, move the component, or enlarge meta.viewBox",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 6,
+        "id": "postinstall-exfil",
+        "from": "evil-utils",
+        "to": "mock-c2",
+        "path": "/connections/6"
+      },
+      "evidence": {
+        "labelRect": {
+          "x": 592.2,
+          "y": 306,
+          "width": 139.6,
+          "height": 14
+        },
+        "obstacle": {
+          "id": "mock-c2",
+          "type": "backend",
+          "label": "Mock C2 server",
+          "x": 700,
+          "y": 280,
+          "width": 170,
+          "height": 70,
+          "pos": [
+            700,
+            280
+          ]
+        }
+      },
+      "supportedFixes": []
+    }
+  ],
+  "evidence": {
+    "receipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/08-package-lock-file-manipulation/architecture/review-3.5.0/sc08-package-lock-file-manipulation-architecture.finalize.json",
+    "summaryReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/08-package-lock-file-manipulation/architecture/review-3.5.0/sc08-package-lock-file-manipulation-architecture.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "validate",
+  "finishedAt": "2026-12-30T15:19:40.867Z",
+  "durationMs": 499,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.5.0",
+    "availableVersion": "3.5.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-30T15:18:00.019Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

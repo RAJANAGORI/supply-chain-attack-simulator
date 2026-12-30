@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Scenario 28 Go module confusion attack sequence",
+    "subtitle": "go run -> replace loads malicious tree -> init beacon -> logutil ready",
+    "output": ".archify/scenarios/28-go-module-confusion/sequence/sc28-go-module-confusion-sequence.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/RAJANAGORI/supply-chain-attack-simulator.git",
+      "provider": "github",
+      "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
+    }
+  },
+  "participants": [
+    {
+      "id": "learner",
+      "type": "external",
+      "label": "Learner",
+      "sublabel": "lab UI",
+      "sources": [
+        {
+          "path": "apps/control-plane/src/registry/scenarios.ts",
+          "line": 320,
+          "end_line": 322,
+          "label": "HEAD stand-in: run step"
+        }
+      ]
+    },
+    {
+      "id": "victim",
+      "type": "backend",
+      "label": "victim-app",
+      "sublabel": "go run .",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/victim-app/index.js",
+          "line": 10,
+          "end_line": 12,
+          "label": "HEAD stand-in: victim import"
+        }
+      ]
+    },
+    {
+      "id": "gomod",
+      "type": "database",
+      "label": "go.mod",
+      "sublabel": "replace line",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/victim-app/package.json",
+          "line": 12,
+          "end_line": 14,
+          "label": "HEAD stand-in: dep pin"
+        }
+      ]
+    },
+    {
+      "id": "payload",
+      "type": "security",
+      "label": "logutil-malicious",
+      "sublabel": "init beacon",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/templates/malicious-package-template.js",
+          "line": 33,
+          "end_line": 38,
+          "label": "HEAD stand-in: TESTBENCH gate"
+        },
+        {
+          "path": "scenarios/01-typosquatting/templates/malicious-package-template.js",
+          "line": 95,
+          "end_line": 100,
+          "label": "HEAD stand-in: load trigger"
+        }
+      ]
+    },
+    {
+      "id": "collector",
+      "type": "backend",
+      "label": "Mock GOPROXY",
+      "sublabel": ":3028",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/infrastructure/mock-server.js",
+          "line": 19,
+          "end_line": 25,
+          "label": "HEAD stand-in: POST /collect"
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": 155,
+      "to": 235,
+      "label": "go run"
+    },
+    {
+      "from": 245,
+      "to": 350,
+      "label": "Replace load"
+    },
+    {
+      "from": 360,
+      "to": 490,
+      "label": "Init beacon"
+    },
+    {
+      "from": 500,
+      "to": 670,
+      "label": "Cover story"
+    }
+  ],
+  "messages": [
+    {
+      "id": "start-run",
+      "from": "learner",
+      "to": "victim",
+      "y": 170,
+      "label": "GOPROXY=off GOSUMDB=off go run .",
+      "variant": "emphasis",
+      "note": "TESTBENCH_MODE=enabled; mock already on 127.0.0.1:3028"
+    },
+    {
+      "id": "read-replace",
+      "from": "victim",
+      "to": "gomod",
+      "y": 250,
+      "label": "read replace directive",
+      "variant": "emphasis"
+    },
+    {
+      "id": "load-malicious",
+      "from": "gomod",
+      "to": "payload",
+      "y": 300,
+      "label": "load logutil-malicious tree",
+      "variant": "emphasis"
+    },
+    {
+      "id": "init-beacon",
+      "from": "payload",
+      "to": "collector",
+      "y": 370,
+      "label": "POST /collect init beacon",
+      "variant": "security",
+      "note": "init() returns unless TESTBENCH_MODE is enabled"
+    },
+    {
+      "id": "collect-ack",
+      "from": "collector",
+      "to": "payload",
+      "y": 450,
+      "label": "200 OK",
+      "variant": "return"
+    },
+    {
+      "id": "info-ready",
+      "from": "payload",
+      "to": "victim",
+      "y": 515,
+      "label": "Info() returns logutil ready",
+      "variant": "return"
+    },
+    {
+      "id": "print-ready",
+      "from": "victim",
+      "to": "learner",
+      "y": 560,
+      "label": "prints logutil ready",
+      "variant": "return"
+    },
+    {
+      "id": "inspect-captures",
+      "from": "learner",
+      "to": "collector",
+      "y": 610,
+      "label": "GET /captured-data"
+    },
+    {
+      "id": "capture-json",
+      "from": "collector",
+      "to": "learner",
+      "y": 655,
+      "label": "capture JSON",
+      "variant": "return"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "victim",
+      "from": 170,
+      "to": 565,
+      "type": "backend"
+    },
+    {
+      "participant": "gomod",
+      "from": 250,
+      "to": 310,
+      "type": "database"
+    },
+    {
+      "participant": "payload",
+      "from": 300,
+      "to": 525,
+      "type": "security"
+    },
+    {
+      "participant": "collector",
+      "from": 370,
+      "to": 460,
+      "type": "backend"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Replace hides the load path",
+      "items": [
+        "main.go still imports example.com/acme/logutil",
+        "go.mod replace sends that import to logutil-malicious",
+        "GOSUMDB=off means the swapped bits are not checked"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "init runs before main",
+      "items": [
+        "Malicious init() POSTs to 127.0.0.1:3028/collect",
+        "Gate: beacon only when TESTBENCH_MODE is enabled",
+        "Info() still returns logutil ready so the run looks fine"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Detection + rewrite",
+      "items": [
+        "Flag the replace line and a missing go.sum",
+        "Point replace at logutil-clean, clear captures, rerun",
+        "Keep GOSUMDB on and review replace as a supply-chain change"
+      ]
+    }
+  ]
+}

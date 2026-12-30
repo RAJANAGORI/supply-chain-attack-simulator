@@ -107,7 +107,7 @@
       "id": "start-ci",
       "from": "learner",
       "to": "workflow",
-      "y": 160,
+      "y": 176,
       "label": "run ./run-ci.sh (TESTBENCH on + env loaded)",
       "variant": "emphasis"
     },
@@ -115,7 +115,7 @@
       "id": "workflow-uses-action",
       "from": "workflow",
       "to": "action",
-      "y": 195,
+      "y": 204,
       "label": "uses example/actions/checkout@v3",
       "variant": "emphasis",
       "note": "act binds @v3 to .github/actions/checkout; no GitHub fetch"
@@ -149,13 +149,13 @@
   "activations": [
     {
       "participant": "workflow",
-      "from": 160,
+      "from": 176,
       "to": 350,
       "type": "backend"
     },
     {
       "participant": "action",
-      "from": 195,
+      "from": 204,
       "to": 350,
       "type": "security"
     },

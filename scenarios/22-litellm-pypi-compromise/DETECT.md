@@ -1,16 +1,19 @@
 # Detection Runbook: Scenario 22 (LiteLLM-style PyPI Compromise)
 
 ## IOCs
+
 - Unexpected `.pth` file in site-packages (`zzz_testbench_litellm_like.pth`).
 - Import/startup marker files `.testbench-litellm-*.json`.
 - Beacon/capture activity to `127.0.0.1:3022`.
 
 ## Sample Log Lines
+
 ```json
 {"scenario_id":"22","event_type":"python_startup_hook_exec","source":"litellm_like_pth_hook","destination":"127.0.0.1:3022","timestamp_utc":"2026-04-20T13:45:00Z"}
 ```
 
 ## Sigma (example)
+
 ```yaml
 title: Python Startup Hook (.pth) Execution Indicator
 detection:
@@ -22,6 +25,7 @@ level: high
 ```
 
 ## YARA-like Text Rule (example)
+
 ```text
 rule PyPI_PTH_Compromise_IOC {
   strings:
@@ -34,12 +38,13 @@ rule PyPI_PTH_Compromise_IOC {
 ```
 
 ## EDR/SIEM What To Expect
+
 - Python process execution with no explicit package import still triggering activity.
 - Site-packages file integrity drift (`.pth` additions).
 - Detector findings from `litellm_pth_scanner.py` and mock capture output.
 
-
 ## Floci (optional cloud track)
+
 - Unexpected `PutObject` under `s3://scas-sc22-artifacts/exfil/` when `SCAS_FLOCI_ENABLED=1`.
 - Verify: `./infrastructure/floci/verify.sh` or `detection-tools/floci/s3-exfil-check.sh 22`.
 

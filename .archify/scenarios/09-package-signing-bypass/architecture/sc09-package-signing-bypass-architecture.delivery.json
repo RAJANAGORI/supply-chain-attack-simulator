@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "112d60f9-0c0a-437c-8370-650eb418f584",
+  "receiptId": "99368022-8325-4f23-808c-9b635c741ff3",
   "status": "current",
   "command": "deliver",
   "type": "architecture",
-  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/architecture-sc09-package-signing-bypass-20261103-192118/candidate.json",
-  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/architecture-sc09-package-signing-bypass-20261103-192118/sc09-package-signing-bypass-architecture.html",
+  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/09-package-signing-bypass/architecture/candidate.json",
+  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/09-package-signing-bypass/architecture/sc09-package-signing-bypass-architecture.html",
   "specification": {
-    "sha256": "e9553ac9f3ba9b8f2e438b799e30b961fa3223d9c4ec2336685d36fae61d21de",
-    "bytes": 8700
+    "sha256": "aaa68d4624cddc814f6ad973e2cdfa2e5d590bd60792d6b5af5fdc32e4263a11",
+    "bytes": 9278
   },
   "artifact": {
-    "sha256": "a614cb2d2d9b3537ed78197cad44359997883e07d66b61a8c5c969d433e28f74",
-    "bytes": 835394
+    "sha256": "e20e31d2a4f4f997fb06220efe186902554c30172967210aaaeb018668880e7d",
+    "bytes": 879078
   }
 }

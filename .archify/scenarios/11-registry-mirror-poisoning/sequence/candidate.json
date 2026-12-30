@@ -2,8 +2,8 @@
   "schema_version": 1,
   "diagram_type": "sequence",
   "meta": {
-    "title": "Scenario 11 Registry Mirror Poisoning attack sequence",
-    "subtitle": "Install from corporate mirror; mirror serves poisoned tarballs with postinstall hooks",
+    "title": "Scenario 11 Registry mirror sequence",
+    "subtitle": "Corporate mirror serves poisoned tarballs with postinstall hooks",
     "output": ".archify/scenarios/11-registry-mirror-poisoning/sequence/sc11-registry-mirror-poisoning-sequence.html",
     "quality_profile": "showcase",
     "locale": "en",
@@ -218,7 +218,7 @@
       "items": [
         ".npmrc redirects to :4873 instead of npmjs.com",
         "Corporate installs think they are using approved mirror",
-        "Mirror returns poisoned tarballs indistinguishable until postinstall runs"
+        "Poisoned tarballs look normal until postinstall runs"
       ]
     },
     {
@@ -236,7 +236,7 @@
       "items": [
         "Compare tarball hashes from mirror against official registry",
         "Monitor unexpected postinstall network calls during install",
-        "Audit mirror integrity with detection-tools/mirror-validator.js"
+        "Audit mirror hashes with mirror-validator.js"
       ]
     }
   ]

@@ -1,0 +1,26 @@
+# Second vulnerable surface (EDUCATIONAL). This workflow is not executed by
+# the lab runner. It exists so the scanner, the PR triage drill, and DETECT.md
+# can cover issue-comment script injection next to the main pull_request_target
+# attack.
+#
+# The mistake: github.event.comment.body is attacker-controlled text interpolated
+# straight into a shell command. The safe pattern is an intermediate env var
+# plus quoting, or a JavaScript action that never touches the shell.
+name: Comment bot
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Thank the commenter
+        run: |
+          echo "Thanks for the comment: ${{ github.event.comment.body }}"

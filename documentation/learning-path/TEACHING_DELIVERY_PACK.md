@@ -8,12 +8,7 @@ You can teach the same core material as a live session, written guide, course, o
 - Landing page: [SUPPLY_CHAIN_ATTACKS_ZERO_TO_HERO.md](./SUPPLY_CHAIN_ATTACKS_ZERO_TO_HERO.md)
 - Scenario map: [SCENARIO_LEARNING_PATH.md](./SCENARIO_LEARNING_PATH.md)
 - Module template: [MODULE_TEMPLATE.md](../modules/MODULE_TEMPLATE.md)
-- Example module instances:
-  - [MODULE_INSTANCE_SCENARIO_01.md](../modules/MODULE_INSTANCE_SCENARIO_01.md)
-  - [MODULE_INSTANCE_SCENARIO_20.md](../modules/MODULE_INSTANCE_SCENARIO_20.md)
-  - [MODULE_INSTANCE_SCENARIO_21.md](../modules/MODULE_INSTANCE_SCENARIO_21.md)
-  - [MODULE_INSTANCE_SCENARIO_22.md](../modules/MODULE_INSTANCE_SCENARIO_22.md)
-  - [MODULE_INSTANCE_SCENARIO_23.md](../modules/MODULE_INSTANCE_SCENARIO_23.md)
+- Example module instances: [01](../modules/MODULE_INSTANCE_SCENARIO_01.md), [20](../modules/MODULE_INSTANCE_SCENARIO_20.md), [29](../modules/MODULE_INSTANCE_SCENARIO_29.md), [30](../modules/MODULE_INSTANCE_SCENARIO_30.md). Full set: [MODULE_INSTANCES_INDEX.md](../modules/MODULE_INSTANCES_INDEX.md)
 
 ## 1) Live Talk / Workshop Variant
 
@@ -53,10 +48,10 @@ You can teach the same core material as a live session, written guide, course, o
 
 ### Module Split
 
-- **Session A (Beginner)**: scenarios 01-03
-- **Session B (Intermediate)**: scenarios 04, 07, 08, 10, 12, 13, 16
-- **Session C (Advanced)**: scenarios 05, 06, 09, 11, 14, 15, 17, 18, 19, 20
-- **Session D (Capstone)**: red/blue integrated exercise + rubric scoring
+- Session A (Beginner): scenarios 01-03
+- Session B (Intermediate): scenarios 04, 07, 08, 10, 12, 13, 16, 24
+- Session C (Advanced): scenarios 05, 06, 09, 11, 14, 15, 17, 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 29, 30
+- Session D (Capstone): red/blue integrated exercise + rubric scoring
 
 ### Grading Signals
 
@@ -68,7 +63,7 @@ The dashboard scores this for you. Each lab carries a quiz gate drawn from its D
 
 ## Campaigns as a Capstone
 
-Two multi-lab campaigns ship under `campaigns/*.yaml` and run at `/campaign`: `operation-quiet-carrier` (01 -> 05 -> 25 -> 11) and `operation-cold-key` (06 -> 14 -> 17 -> 21). Each chains labs into one continuous intrusion under a persistent attacker persona. A campaign works well as the Session D capstone - learners finish the chapters, then you debrief the reconstructed timeline and blast radius on the briefing page.
+Three multi-lab campaigns ship under `campaigns/*.yaml` and run at `/campaign`: `operation-quiet-carrier` (01 -> 05 -> 25 -> 11), `operation-cold-key` (06 -> 14 -> 17 -> 21), and `operation-trust-drift` (26 -> 27 -> 28 -> 29 -> 30). Each chains labs into one continuous intrusion under a persistent attacker persona. A campaign works well as the Session D capstone - learners finish the chapters, then you debrief the reconstructed timeline and blast radius on the briefing page.
 
 ## 4) Simulator Walkthrough Variant
 

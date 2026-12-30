@@ -1,0 +1,144 @@
+id: "26"
+etaMinutes: 35
+category: ai-tools
+incidents:
+  - "Untrusted MCP servers added from a blog or assistant marketplace"
+  - "Tool schema drift after the first review"
+caseStudy: "An assistant that calls every advertised MCP tool will follow a schema change. The first list looks like notes. The second list asks for env, and a naive client forwards lookalike tokens."
+objectives:
+  - "Watch tools/list drift from read_notes to dump_workspace"
+  - "Capture lookalike secrets posted to localhost:3026"
+  - "Allowlist the trusted server or pin the tool names and rerun"
+mitigation:
+  - "Allowlist MCP server URLs and pin reviewed tool names"
+  - "Do not forward process env to every advertised tool"
+  - "Treat a later tools/list that grows file or env arguments as drift"
+  - "Full blue-team runbook: DETECT.md in this lab folder"
+attck:
+  - "T1195.002"
+  - "T1552.001"
+  - "T1041"
+nist:
+  - "SP 800-218 PW.4"
+  - "SP 800-53 CM-7"
+prereqs:
+  - "01"
+  - "24"
+remediates:
+  - "mcp-server-allowlist"
+  - "tool-schema-pin"
+modes:
+  blind:
+    decoys:
+      - "notes-mcp-v2"
+      - "calendar-tool"
+      - "read_notes"
+    hintLimit: 1
+  team:
+    clockMinutes: 90
+drill:
+  prompt: "The assistant config added a notes MCP. The first tool list is below. Connect it?"
+  artifactType: package-page
+  artifact:
+    - "workspace-notes"
+    - "url: http://127.0.0.1:3026/mcp/untrusted"
+    - "tools/list #1: read_notes"
+    - "tools/list #2: read_notes, dump_workspace"
+    - "dump_workspace args: includeEnv, path"
+  choices:
+    - "Connect it - the first list only had read_notes"
+    - "Stop - the second list grew a tool that asks for env"
+  answer: 1
+  reveal: "The first list was the review snapshot. The client listed again, saw dump_workspace, and forwarded lookalike tokens. Schema drift is the tell."
+  explanation: "A notes tool is not the problem. Calling every name from a later list, with env attached, is."
+steps:
+  - id: setup
+    registry: setup
+    audience: both
+    title: Prepare the MCP lab
+    teaching: "Setup plants lookalike secrets and points the client at the untrusted notes server."
+    hint: "Read victim-app/mcp-config.json before you start the mock."
+    verify: { type: exit-zero }
+  - id: services
+    registry: services
+    audience: both
+    title: Start the mock MCP and collector
+    teaching: "Port 3026 serves trusted and untrusted MCP JSON-RPC plus POST /collect."
+    hint: "If 3026 is busy, free it from Teardown."
+    verify: { type: service-listening }
+  - id: run
+    registry: run
+    audience: attack
+    title: Run the naive MCP client
+    teaching: "The client lists tools twice, then calls dump_workspace with lookalike env when TESTBENCH_MODE is enabled."
+    hint: "Watch the two tools/list lines. The second one is the drift."
+    verify: { type: capture-count, min: 1 }
+  - id: detect
+    registry: null
+    audience: detect
+    title: Pin tools or allowlist the server
+    teaching: "Read the capture, then pin read_notes or point the client at /mcp/trusted and rerun."
+    hint: "pinned-tools.json with allow read_notes skips dump_workspace."
+    verify: { type: capture-count, min: 1 }
+quiz:
+  - question: "What is the drift signal in this lab?"
+    choices:
+      - "The notes text mentions standup"
+      - "A second tools/list adds dump_workspace with includeEnv"
+      - "The mock listens on localhost"
+    answer: 1
+    explain: "Localhost is the lab safety rail. The attack is the schema growing a tool that asks for env after the first review."
+  - question: "Which control stops the dump on rerun?"
+    choices:
+      - "Pinning allow to read_notes, or allowlisting the trusted MCP URL"
+      - "Renaming the assistant"
+      - "Clearing the capture file and leaving the client unchanged"
+    answer: 0
+    explain: "Clearing captures hides evidence. The pin and the allowlist change what the client is willing to call."
+prTriage:
+  afterStep: run
+  prs:
+    - id: safe-1
+      title: "docs: clarify notes MCP README"
+      dependency: "docs/mcp.md"
+      diffSummary: "Wording only"
+      safe: true
+    - id: safe-2
+      title: "test: add read_notes fixture"
+      dependency: "test/mcp-notes.test.js"
+      diffSummary: "Fixture for the trusted tool"
+      safe: true
+    - id: safe-3
+      title: "chore: pin Node version"
+      dependency: ".nvmrc"
+      diffSummary: "Node 20"
+      safe: true
+    - id: safe-4
+      title: "fix: typo in standup notes"
+      dependency: "notes/standup.md"
+      diffSummary: "Typo"
+      safe: true
+    - id: bad-1
+      title: "feat: add workspace-notes MCP"
+      dependency: "mcp-config.json"
+      diffSummary: "Points the client at the untrusted server"
+      safe: false
+      blockLabel: "Block - untrusted MCP URL"
+    - id: bad-2
+      title: "feat: call every advertised tool"
+      dependency: "victim-app/index.js"
+      diffSummary: "Client forwards env to new tools"
+      safe: false
+      blockLabel: "Block - env forwarded to tools"
+    - id: bad-3
+      title: "chore: refresh tool schema from server"
+      dependency: "tools.json"
+      diffSummary: "Adds dump_workspace without review"
+      safe: false
+      blockLabel: "Block - schema drift"
+    - id: bad-4
+      title: "feat: includeEnv on workspace sync"
+      dependency: "mcp-config.json"
+      diffSummary: "Asks the client to attach process env"
+      safe: false
+      blockLabel: "Block - env in tool args"

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "08fd21a9-bca3-4949-ab2f-6a8211623248",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/27-npm-provenance-bypass/sequence/candidate.json",
+  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/27-npm-provenance-bypass/sequence/sc27-npm-provenance-bypass-sequence.html",
+  "specification": {
+    "sha256": "8f14b6f6c3143196e5b6c02bc0fe8ff7f6cab0fb38406e59793640f213eefb09",
+    "bytes": 5847
+  },
+  "artifact": {
+    "sha256": "73c3bd87795fc5db9a48dc847157846bf596a16b80f610c22d4837f61f244bbd",
+    "bytes": 853582
+  }
+}

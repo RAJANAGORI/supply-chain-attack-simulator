@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "db81e585-06d2-4082-96ad-33938a36c0c5",
+  "receiptId": "32f64515-f12b-4106-869f-e2d94d0e84f9",
   "status": "current",
   "command": "deliver",
   "type": "sequence",
-  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/sequence-sc18-plugin-hook-20261103-192118/candidate.json",
-  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/sequence-sc18-plugin-hook-20261103-192118/sc18-plugin-hook-sequence.html",
+  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/18-package-manager-plugin-attack/sequence/candidate.json",
+  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/18-package-manager-plugin-attack/sequence/sc18-package-manager-plugin-attack-sequence.html",
   "specification": {
-    "sha256": "ff73c84a9400f6a464428a6f9065b73034f39857083c3e7253f5051e0eb0908d",
-    "bytes": 5673
+    "sha256": "289880cda20bc76d55b3655b655d14ca9d9b7a1630f24bd9a64dd00f1f81f799",
+    "bytes": 5701
   },
   "artifact": {
-    "sha256": "1cc65e45767e3f34a978cfaa717f2374f0dcc8c8dcb99d55dfd441664dfa01fc",
-    "bytes": 817535
+    "sha256": "a1fa3395edb1a6407cce763dd5d0c62e8e2fbac58b431f709965ee77be0a55e1",
+    "bytes": 854055
   }
 }

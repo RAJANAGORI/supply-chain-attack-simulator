@@ -4,15 +4,6 @@
 - **Estimated Time**: 45-60 minutes
 - **Primary Attack Surface**: SBOM generation and verification trust
 
-
-
-
-
-
-
-
-
-
 ## Table of Contents
 
 <div class="doc-toc">
@@ -38,6 +29,7 @@
 </div>
 
 ---
+
 ## Learning Objectives
 
 - Understand why **SBOMs** are only useful when they faithfully represent what is installed and executed.

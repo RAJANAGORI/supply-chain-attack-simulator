@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-12-30T15:20:46.380Z",
+  "specification": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/17-multi-stage-attack-chain/architecture/candidate.json",
+    "sha256": "e731ab1a79a04c31dc5f9c7a6f42297ad5fba5800eef225e9b8c1671cc02ef54",
+    "bytes": 9032
+  },
+  "artifact": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/17-multi-stage-attack-chain/architecture/sc17-multi-stage-attack-chain-architecture.html",
+    "sha256": "b824a3241e3a60c7cbee247b8270f63a91486f141af361c7920618f54adcf388",
+    "bytes": 836372
+  },
+  "stages": {
+    "validate": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": null,
+      "command": [
+        "/Users/rajanagori/.nvm/versions/node/v22.15.0/bin/node",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/17-multi-stage-attack-chain/architecture/candidate.json",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/17-multi-stage-attack-chain/architecture/sc17-multi-stage-attack-chain-architecture.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "deliver",
+        "receiptId": "4fc84dcd-789d-49b6-aea1-584ffa5e938d",
+        "stage": "render",
+        "type": "architecture",
+        "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/17-multi-stage-attack-chain/architecture/candidate.json",
+        "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/17-multi-stage-attack-chain/architecture/sc17-multi-stage-attack-chain-architecture.html",
+        "error": "Architecture layout validation failed:\n- [composition/label-route-clearance] showcase architecture label \"require stage2-compromised-lib\" on connections[6] id \"victim-runs-stage2\" \"victim-app\" -> \"stage2\" label \"require stage2-compromised-lib\" is 0px from connections[4] id \"stage1-writes-token\" \"stage1\" -> \"stolen-dir\" label \"write stolen-<ts>.json\" segment 1 [534, 225] -> [534, 446] (label rect [408, 324, 154, 14]; minimum 4px) — if the authored fromSide/toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust labelAt, labelDx, labelDy, or labelSegment; otherwise adjust the other relationship route/via/channel.",
+        "diagnostics": [
+          {
+            "code": "composition/label-route-clearance",
+            "severity": "error",
+            "message": "[composition/label-route-clearance] showcase architecture label \"require stage2-compromised-lib\" on connections[6] id \"victim-runs-stage2\" \"victim-app\" -> \"stage2\" label \"require stage2-compromised-lib\" is 0px from connections[4] id \"stage1-writes-token\" \"stage1\" -> \"stolen-dir\" label \"write stolen-<ts>.json\" segment 1 [534, 225] -> [534, 446] (label rect [408, 324, 154, 14]; minimum 4px) — if the authored fromSide/toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust labelAt, labelDx, labelDy, or labelSegment; otherwise adjust the other relationship route/via/channel.",
+            "subject": {
+              "diagramType": "architecture",
+              "collection": "connections",
+              "index": 6,
+              "id": "victim-runs-stage2",
+              "from": "victim-app",
+              "to": "stage2"
+            },
+            "evidence": {
+              "label": "require stage2-compromised-lib",
+              "otherRelationship": {
+                "diagramType": "architecture",
+                "collection": "connections",
+                "index": 4,
+                "id": "stage1-writes-token",
+                "from": "stage1",
+                "to": "stolen-dir"
+              },
+              "segmentIndex": 1,
+              "clearancePx": 0,
+              "minimumPx": 4,
+              "labelRect": {
+                "relation": {
+                  "id": "victim-runs-stage2",
+                  "from": "victim-app",
+                  "to": "stage2",
+                  "label": "require stage2-compromised-lib",
+                  "variant": "emphasis"
+                },
+                "relationIndex": 6,
+                "label": "require stage2-compromised-lib",
+                "x": 408,
+                "y": 324.1,
+                "width": 154,
+                "height": 14,
+                "lx": 485,
+                "ly": 334.1,
+                "parts": null
+              },
+              "from": [
+                534,
+                225
+              ],
+              "to": [
+                534,
+                446
+              ]
+            },
+            "supportedFixes": [
+              "if the authored fromSide/toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust labelAt, labelDx, labelDy, or labelSegment; otherwise adjust the other relationship route/via/channel"
+            ]
+          }
+        ],
+        "provenance": "failed",
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      },
+      "execution": "embedded-in-deliver"
+    },
+    "deliver": {
+      "status": "not-run",
+      "execution": "blocked-by-validate"
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "composition/label-route-clearance",
+      "severity": "error",
+      "message": "[composition/label-route-clearance] showcase architecture label \"require stage2-compromised-lib\" on connections[6] id \"victim-runs-stage2\" \"victim-app\" -> \"stage2\" label \"require stage2-compromised-lib\" is 0px from connections[4] id \"stage1-writes-token\" \"stage1\" -> \"stolen-dir\" label \"write stolen-<ts>.json\" segment 1 [534, 225] -> [534, 446] (label rect [408, 324, 154, 14]; minimum 4px) — if the authored fromSide/toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust labelAt, labelDx, labelDy, or labelSegment; otherwise adjust the other relationship route/via/channel.",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 6,
+        "id": "victim-runs-stage2",
+        "from": "victim-app",
+        "to": "stage2"
+      },
+      "evidence": {
+        "label": "require stage2-compromised-lib",
+        "otherRelationship": {
+          "diagramType": "architecture",
+          "collection": "connections",
+          "index": 4,
+          "id": "stage1-writes-token",
+          "from": "stage1",
+          "to": "stolen-dir"
+        },
+        "segmentIndex": 1,
+        "clearancePx": 0,
+        "minimumPx": 4,
+        "labelRect": {
+          "relation": {
+            "id": "victim-runs-stage2",
+            "from": "victim-app",
+            "to": "stage2",
+            "label": "require stage2-compromised-lib",
+            "variant": "emphasis"
+          },
+          "relationIndex": 6,
+          "label": "require stage2-compromised-lib",
+          "x": 408,
+          "y": 324.1,
+          "width": 154,
+          "height": 14,
+          "lx": 485,
+          "ly": 334.1,
+          "parts": null
+        },
+        "from": [
+          534,
+          225
+        ],
+        "to": [
+          534,
+          446
+        ]
+      },
+      "supportedFixes": [
+        "if the authored fromSide/toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust labelAt, labelDx, labelDy, or labelSegment; otherwise adjust the other relationship route/via/channel"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/17-multi-stage-attack-chain/architecture/review-3.5.0/sc17-multi-stage-attack-chain-architecture.finalize.json",
+    "summaryReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/17-multi-stage-attack-chain/architecture/review-3.5.0/sc17-multi-stage-attack-chain-architecture.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "validate",
+  "finishedAt": "2026-12-30T15:20:46.845Z",
+  "durationMs": 464,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.5.0",
+    "availableVersion": "3.5.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-30T15:18:00.019Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

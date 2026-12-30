@@ -15,4 +15,3 @@ cd scenarios/11-registry-mirror-poisoning
 Dual-write: mock server (primary) + `s3://scas-sc11-artifacts/exfil/mirror-exfil-*.json`
 
 Extended seed also creates **ECR** repo `scas-sc11-app` as an enterprise container-registry analog.
-

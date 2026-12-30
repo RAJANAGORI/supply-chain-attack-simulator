@@ -1,0 +1,6 @@
+{
+  "name": "@acme/logger",
+  "version": "2.0.0",
+  "main": "index.js",
+  "description": "Same version string, forged provenance, install-time beacon"
+}

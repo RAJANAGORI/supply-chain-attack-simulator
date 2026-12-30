@@ -12,7 +12,7 @@ Guide: [Zero-to-Hero Scenario 02](https://simulator.rajanagori.in/guide.html?p=s
 | Lab topology | [`architecture/sc02-dependency-confusion-architecture.html`](architecture/sc02-dependency-confusion-architecture.html) | Control Center, corporate app, .npmrc misconfig, attacker registry, mock C2, capture files |
 | Attack sequence | [`sequence/sc02-dependency-confusion-sequence.html`](sequence/sc02-dependency-confusion-sequence.html) | npm queries :4874 → v999.999.999 → postinstall → exfiltrate |
 
-Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were finalized with Archify **3.2.0** (showcase validate, deliver, check, browser-check). Perceptual screenshot review was not requested. 3.2.0 receipts live under each folder.
+Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were finalized with Archify **3.5.0** (showcase validate, deliver, check, browser-check). Perceptual screenshot review was not requested. 3.5.0 receipts live under each folder.
 
 Candidates live next to each HTML as `candidate.json` if you need to re-render.
 

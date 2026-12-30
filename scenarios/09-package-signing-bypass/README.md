@@ -1,15 +1,6 @@
 # Scenario 9: Package Signing Bypass Attack 🎯
 
-
-
-
 > **Live crypto mechanism:** `setup.sh` generates a real **Ed25519 keypair** (Node.js built-in `crypto`) and signs *both* the legitimate v1.0.0 and the attacker's v1.0.1 package with the same private key. `infrastructure/verify-signature.js` performs a genuine `crypto.verify()` - and **both packages pass**. The detection tool then finds the CRITICAL indicator: the malicious postinstall. This is the authentic key-compromise signing bypass: valid signatures everywhere, danger in the behaviour.
-
-
-
-
-
-
 
 ## Table of Contents
 
@@ -30,9 +21,11 @@
 </div>
 
 ---
+
 ## 🎓 Learning Objectives
 
 By completing this scenario, you will learn:
+
 - How package signing and verification works
 - How attackers bypass signature verification by compromising signing keys
 - Techniques to detect signature anomalies
@@ -71,6 +64,7 @@ Modern registries also support provenance, such as npm provenance via Sigstore a
 ## 🔧 Setup
 
 ### Prerequisites
+
 - Node.js 16+ and npm installed
 - Git installed
 - Basic understanding of code signing concepts
@@ -128,12 +122,14 @@ The sections below expand on **Run the lab** with analysis, detection, and preve
 ### Part 1: Understanding Package Signing (20 minutes)
 
 **Package Signing Basics**:
+
 - Packages are signed with private keys
 - Public keys verify signatures
 - Signatures prove authenticity and integrity
 - Compromised keys can sign malicious packages
 
 **Your Tasks**:
+
 - Examine the legitimate package
 - Understand signature verification
 - Review signing key setup
@@ -155,6 +151,7 @@ cat SIGNATURE.md  # Shows compromised signature
 ```
 
 **What Happens**:
+
 1. Attacker compromises signing keys
 2. Creates malicious package version
 3. Signs malicious package with compromised keys
@@ -164,6 +161,7 @@ cat SIGNATURE.md  # Shows compromised signature
 ### Part 3: Detection Methods (30 minutes)
 
 **Detection Techniques**:
+
 - Signature verification
 - Key fingerprint comparison
 - Certificate chain validation
@@ -175,6 +173,7 @@ See detection tools and README for detailed detection methods.
 ### Part 4: Incident Response (25 minutes)
 
 **Response Steps**:
+
 1. Revoke compromised keys
 2. Rotate to new keys
 3. Re-sign legitimate packages
@@ -261,4 +260,3 @@ Pin third-party actions by SHA, restrict workflow permissions to `id-token: writ
 **Remember**: Package signing provides security only if keys are protected. Compromised keys can sign malicious packages that appear legitimate!
 
 🔐 Happy Learning!
-

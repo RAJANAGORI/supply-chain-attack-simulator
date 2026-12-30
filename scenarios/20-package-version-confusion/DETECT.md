@@ -1,6 +1,7 @@
 # Detection Runbook: Scenario 20 (npm Provenance / Attestation Abuse)
 
 ## IOCs
+
 - Package `trusted-logger@9.9.9` carries a valid `provenance.json` and a valid `attestation.sigstore.json`.
 - Both bundles verify with the same Ed25519 public key (`victim-app/keys/provenance-public.pem`).
 - The provenance subject digest (sha512) matches the installed `index.js` artifact.
@@ -9,11 +10,13 @@
 - Application logs show `Provenance signature valid: YES` immediately before exfiltration.
 
 ## Sample Log Lines
+
 ```json
 {"scenario_id":"20","event_type":"provenance_abuse_exfil","package":"trusted-logger","version":"9.9.9","attackType":"npm-provenance-attestation-abuse","provenanceValid":true,"attestationValid":true,"destination":"127.0.0.1:3020","timestamp_utc":"2026-09-25T09:00:00Z"}
 ```
 
 ## Sigma (example)
+
 ```yaml
 title: Package With Valid Provenance But Runtime Exfiltration Pattern
 detection:
@@ -30,6 +33,7 @@ level: critical
 ```
 
 ## Sigma: Builder Identity Anomaly (example)
+
 ```yaml
 title: npm Provenance Signed By Unexpected Builder Identity
 detection:
@@ -44,6 +48,7 @@ level: high
 ```
 
 ## YARA-like Text Rule (example)
+
 ```text
 rule Provenance_Abuse_Indicator {
   strings:
@@ -58,14 +63,15 @@ rule Provenance_Abuse_Indicator {
 ```
 
 ## EDR/SIEM What To Expect
+
 - Node process logs successful provenance and attestation verification.
 - `http.request` call to `127.0.0.1:3020` shortly after package load.
 - No signature verification errors in application or registry logs.
 - Capture records in `infrastructure/captured-data.json` with `provenanceValid: true`.
 - The malicious package has no `postinstall` script; the abuse happens at runtime require time.
 
-
 ## Floci (optional cloud track)
+
 - Unexpected `PutObject` under `s3://scas-sc20-artifacts/exfil/` when `SCAS_FLOCI_ENABLED=1`.
 - Verify: `./infrastructure/floci/verify.sh` or `detection-tools/floci/s3-exfil-check.sh 20`.
 

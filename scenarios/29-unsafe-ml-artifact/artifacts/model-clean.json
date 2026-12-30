@@ -1,0 +1,10 @@
+{
+  "format": "json-weights",
+  "name": "acme-sentiment",
+  "weights": [
+    0.1,
+    0.2,
+    0.3
+  ],
+  "sha256": "32421e0c391dc009ead6e5d4f9641ab6eb4adb387536eef458ef369c628ec914"
+}

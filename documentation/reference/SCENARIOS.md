@@ -96,6 +96,34 @@ This file provides a concise reference for each scenario included in the testben
     Path: `scenarios/23-trivy-supply-chain-attack/`  
     Skills: force-push tag attacks, CI/CD secret harvesting, SHA pinning, GitHub Actions security hardening (CVE-2026-33634 / TeamPCP)
 
+24. Scenario 24 - Slopsquatting (Intermediate)  
+    Path: `scenarios/24-slopsquatting/`  
+    Skills: LLM-hallucinated package names, copy-paste install review, package existence checks
+
+25. Scenario 25 - Compromised reusable GitHub Action (Advanced)  
+    Path: `scenarios/25-compromised-github-action/`  
+    Skills: mutable action tags, force-push compromise, SHA pinning for `uses:`
+
+26. Scenario 26 - Malicious MCP tool server (Advanced)  
+    Path: `scenarios/26-malicious-mcp-server/`  
+    Skills: MCP `tools/list` drift, tool allowlists, keeping secrets out of tool arguments
+
+27. Scenario 27 - npm provenance bypass (Advanced)  
+    Path: `scenarios/27-npm-provenance-bypass/`  
+    Skills: `provenance.present` vs publisher identity, issuer/workflow/repository checks
+
+28. Scenario 28 - Go module confusion (Advanced)  
+    Path: `scenarios/28-go-module-confusion/`  
+    Skills: `replace` directives, `GOSUMDB=off`, module path trust
+
+29. Scenario 29 - Unsafe ML model artifact (Advanced)  
+    Path: `scenarios/29-unsafe-ml-artifact/`  
+    Skills: `pickle.loads` as code execution, hash pin, safer artifact formats
+
+30. Scenario 30 - Forged Git history (Advanced)  
+    Path: `scenarios/30-forged-git-history/`  
+    Skills: author/committer dates as metadata, server push audit, clock skew
+
 ---
 
 Tip: Use the **[scenario catalog](../scenario-guides/CATALOG.md)** for direct links to every lab's README, DETECT runbook, zero-to-hero guide, quick reference, and teaching module. For a short walkthrough see `documentation/scenario-guides/zero-to-hero/ZERO_TO_HERO_SCENARIO_NN.md`; for command cheat sheets see `documentation/scenario-guides/quick-reference/QUICK_REFERENCE_SCENARIO_NN.md` (replace `NN` with the scenario number).

@@ -12,7 +12,7 @@ Guide: [Zero-to-Hero Scenario 12](https://simulator.rajanagori.in/guide.html?p=s
 | Lab topology | [`architecture/sc12-workspace-monorepo-attack-architecture.html`](architecture/sc12-workspace-monorepo-attack-architecture.html) | Control Center, workspace root with packages (api, utils, auth), swap script, compromised @devcorp/utils, mock collector :3000 |
 | Attack sequence | [`sequence/sc12-workspace-monorepo-attack-sequence.html`](sequence/sc12-workspace-monorepo-attack-sequence.html) | Swap → npm start → require @devcorp/utils → postinstall beacon |
 
-Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were re-finalized with Archify **3.2.0** (showcase validate, deliver, check, browser-check). Perceptual screenshot review was not requested. 3.2.0 receipts live under each folder's `review-3.2.0/`.
+Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were re-finalized with Archify **3.5.0** (showcase validate, deliver, check, browser-check). Perceptual screenshot review was not requested. 3.5.0 receipts live under each folder's `review-3.5.0/`.
 
 Candidates live next to each HTML as `candidate.json` if you need to re-render.
 

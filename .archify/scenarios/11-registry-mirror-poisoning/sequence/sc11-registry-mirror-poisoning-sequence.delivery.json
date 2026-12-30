@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "c4a7890e-6276-4ec6-b528-e638c5afe807",
+  "receiptId": "9102b8d9-d192-4122-be3b-c6739998a381",
   "status": "current",
   "command": "deliver",
   "type": "sequence",
-  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/sequence-sc11-registry-mirror-poisoning-20261103-192118/candidate.json",
-  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/sequence-sc11-registry-mirror-poisoning-20261103-192118/sc11-registry-mirror-poisoning-sequence.html",
+  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/11-registry-mirror-poisoning/sequence/candidate.json",
+  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/11-registry-mirror-poisoning/sequence/sc11-registry-mirror-poisoning-sequence.html",
   "specification": {
-    "sha256": "b87a42115273db036a8372c70373b15e7faa96575cbef7a9c92b92becaecc7db",
-    "bytes": 5772
+    "sha256": "42c427bff685063217f31a5897f02466d98a6cc2651471bd445dddc4b8225a40",
+    "bytes": 5707
   },
   "artifact": {
-    "sha256": "a772d66408698e173c36d68a12ee2f04c917f438746182d5dfcbd53df0fbac41",
-    "bytes": 818058
+    "sha256": "b06472474ee3f82be04c575093e6836822658db5ad93b61ec59ffb712c821b48",
+    "bytes": 854417
   }
 }

@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "7ffdda55-ec1a-4d7d-ad5e-61bedb3b19de",
+  "receiptId": "fc0c7955-4ee2-4aa5-95c0-ee92f3699bfa",
   "status": "current",
   "command": "deliver",
   "type": "sequence",
-  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/sequence-sc20-prov-abuse-20261103-192118/candidate.json",
-  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/sequence-sc20-prov-abuse-20261103-192118/sc20-prov-abuse-sequence.html",
+  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/20-package-version-confusion/sequence/candidate.json",
+  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/20-package-version-confusion/sequence/sc20-package-version-confusion-sequence.html",
   "specification": {
-    "sha256": "0a5c6da7cd896fc3a03afad9e261dfdcc6e56b2ea6405fdf0260f196560e2975",
-    "bytes": 5287
+    "sha256": "8b81848b481793b57b798a101082a729ee13c0608c5f1b8359c771f7bcb6f9e3",
+    "bytes": 5315
   },
   "artifact": {
-    "sha256": "516d00b466bba43e4f9dc5ebf39edef1bffa995e4a07d1cdceafb32eb979791f",
-    "bytes": 815677
+    "sha256": "3e0cf94b99d63027f0f618773d394ce892f62ee662efb96235d940db2c36625f",
+    "bytes": 852057
   }
 }

@@ -1,0 +1,10 @@
+{
+  "name": "victim-provenance-app",
+  "version": "1.0.0",
+  "description": "Installs @acme/logger if a provenance blob is present",
+  "main": "index.js",
+  "scripts": {
+    "start": "node -r ../../_shared/testbench-env.js index.js",
+    "clean": "node -r ../../_shared/testbench-env.js index.js --clean"
+  }
+}

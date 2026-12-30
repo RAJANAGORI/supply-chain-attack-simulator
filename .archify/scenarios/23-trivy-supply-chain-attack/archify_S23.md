@@ -12,7 +12,7 @@ Guide: [Zero-to-Hero Scenario 23](https://simulator.rajanagori.in/guide.html?p=s
 | Lab topology | [`architecture/sc23-trivy-supply-chain-attack-architecture.html`](architecture/sc23-trivy-supply-chain-attack-architecture.html) | Control Center, victim-ci pipeline, compromised trivy-action-like@0.69.4, CI secrets, mock C2 server, optional Floci |
 | Attack sequence | [`sequence/sc23-trivy-supply-chain-attack-sequence.html`](sequence/sc23-trivy-supply-chain-attack-sequence.html) | CI run → load scanner → scan env secrets → POST to C2 → decoy output |
 
-Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were re-finalized with Archify **3.2.0** (showcase validate, deliver, check, browser-check). Perceptual screenshot review was not requested. 3.2.0 receipts live under each folder's `review-3.2.0/`.
+Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were re-finalized with Archify **3.5.0** (showcase validate, deliver, check, browser-check). Perceptual screenshot review was not requested. 3.5.0 receipts live under each folder's `review-3.5.0/`.
 
 Candidates live next to each HTML as `candidate.json` if you need to re-render.
 

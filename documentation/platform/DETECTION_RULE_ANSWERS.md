@@ -2,7 +2,7 @@
 
 Paste-ready rules for the "Write the detection" card, one lab at a time.
 
-The card only renders when a lab has `scenarios/<slug>/ctf-fixtures.json`. Today that is lab 01. I scored both rules below against those fixtures: Sigma 100/100, Semgrep 100/100. Labs 02-25 do not have a scored board yet. The Sigma blocks are the reference rules from each `DETECT.md`, which is what the card reveals as the Sigma answer once a lab grows fixtures.
+The card only renders when a lab has `scenarios/<slug>/ctf-fixtures.json`. Today that is lab 01. I scored both rules below against those fixtures: Sigma 100/100, Semgrep 100/100. Labs 02-30 do not have a scored board yet. The Sigma blocks are the reference rules from each `DETECT.md`, which is what the card reveals as the Sigma answer once a lab grows fixtures.
 
 The shipped Semgrep string in `scenarios/01-typosquatting/ctf-fixtures.json` only scores 85. It catches every sample and stays quiet on the benign ones, but the message never says `request-lib` or `npm install`, so the indicator points stay at zero. The Semgrep below keeps that same regex and puts those words in the message.
 
@@ -89,7 +89,7 @@ detection:
 level: medium
 ```
 
-## 05 GitHub Actions workflow injection
+## 05 Untrusted PR on a privileged workflow
 
 The same command line has to both touch a secret name (`GITHUB_TOKEN`, `AWS_SECRET_ACCESS_KEY`, or `DATABASE_PASSWORD`) and call `http.request`, `https.request`, or `fetch(`.
 

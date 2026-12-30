@@ -1,0 +1,142 @@
+id: "28"
+etaMinutes: 40
+category: package-registry
+incidents:
+  - "Malicious replace directives and disabled checksum databases"
+caseStudy: "Go will load whatever tree a replace points at. With GOSUMDB off, the same module path and version can hide different bits, and init() runs before main."
+objectives:
+  - "Find the replace that swaps logutil for a lookalike"
+  - "Run the victim with GOSUMDB=off and capture the init beacon"
+  - "Point the replace at the clean module and confirm the rerun is quiet"
+mitigation:
+  - "Keep GOSUMDB on and commit go.sum"
+  - "Review replace directives as supply-chain changes"
+  - "Pin GOPROXY to a proxy you operate"
+  - "Full blue-team runbook: DETECT.md in this lab folder"
+attck:
+  - "T1195.001"
+  - "T1036"
+  - "T1041"
+nist:
+  - "SP 800-218 PW.4"
+  - "SP 800-53 SI-7"
+prereqs:
+  - "02"
+  - "11"
+remediates:
+  - "gosumdb-on"
+  - "replace-review"
+modes:
+  blind:
+    decoys:
+      - "golang.org/x/mod"
+      - "GOPROXY=direct"
+    hintLimit: 1
+  team:
+    clockMinutes: 90
+drill:
+  prompt: "The victim go.mod is below. Build it?"
+  artifactType: diff
+  artifact:
+    - "require example.com/acme/logutil v1.0.0"
+    - "replace example.com/acme/logutil => ../modules/logutil-malicious"
+    - "GOSUMDB=off"
+    - "GOPROXY=off"
+    - "no go.sum"
+  choices:
+    - "Build it - the require line still names the acme module"
+    - "Stop - replace plus GOSUMDB=off loads a different tree for that path"
+  answer: 1
+  reveal: "The require line is camouflage. The replace is the load path, and sumdb is off so the bits are not checked."
+  explanation: "Review replace and sumdb together. A familiar module path is not enough."
+steps:
+  - id: setup
+    registry: setup
+    audience: both
+    title: Prepare the Go module lab
+    teaching: "Setup writes go.mod with the malicious replace and plants a lookalike GitHub token file."
+    hint: "Go 1.22+ is required."
+    verify: { type: exit-zero }
+  - id: services
+    registry: services
+    audience: both
+    title: Start the mock GOPROXY and collector
+    teaching: "Port 3028 answers GOPROXY lookups and POST /collect. The default attack still uses the local replace."
+    hint: "curl /proxy-status after the mock is up."
+    verify: { type: service-listening }
+  - id: run
+    registry: run
+    audience: attack
+    title: Run the replaced module
+    teaching: "GOPROXY=off GOSUMDB=off go run . loads the malicious replace. init() beacons when TESTBENCH_MODE is enabled."
+    hint: "The program still prints logutil ready."
+    verify: { type: capture-count, min: 1 }
+  - id: detect
+    registry: null
+    audience: detect
+    title: Drop the malicious replace
+    teaching: "Point replace at logutil-clean, clear captures, and rerun. The beacon should stop."
+    hint: "gomod-check.js flags the replace and the missing go.sum."
+    verify: { type: capture-count, min: 1 }
+quiz:
+  - question: "Why does GOSUMDB=off matter here?"
+    choices:
+      - "Because Go cannot compile without sumdb"
+      - "Because checksum verification would notice different bits for the same version"
+      - "Because GOPROXY=off requires sumdb"
+    answer: 1
+    explain: "Sumdb is the independent check on module bits. Turning it off is what lets a lookalike hide behind v1.0.0."
+  - question: "What should CI fail on?"
+    choices:
+      - "Any go.mod that contains a require line"
+      - "A new replace directive or a missing go.sum"
+      - "Printing logutil ready"
+    answer: 1
+    explain: "Require lines are normal. An unexpected replace or a missing checksum file is the change to stop."
+prTriage:
+  afterStep: run
+  prs:
+    - id: safe-1
+      title: "docs: explain go mod verify"
+      dependency: "docs/go.md"
+      diffSummary: "Docs"
+      safe: true
+    - id: safe-2
+      title: "test: clean logutil Info()"
+      dependency: "modules/logutil-clean/logutil.go"
+      diffSummary: "Clean module test"
+      safe: true
+    - id: safe-3
+      title: "chore: bump Go to 1.22"
+      dependency: "go.mod"
+      diffSummary: "Language version"
+      safe: true
+    - id: safe-4
+      title: "fix: logutil ready string"
+      dependency: "modules/logutil-clean/logutil.go"
+      diffSummary: "Clean string"
+      safe: true
+    - id: bad-1
+      title: "chore: replace logutil with local tree"
+      dependency: "go.mod"
+      diffSummary: "Adds the malicious replace"
+      safe: false
+      blockLabel: "Block - replace to lookalike"
+    - id: bad-2
+      title: "ci: set GOSUMDB=off"
+      dependency: ".github/workflows/go.yml"
+      diffSummary: "Disables checksum db"
+      safe: false
+      blockLabel: "Block - sumdb off"
+    - id: bad-3
+      title: "feat: vendor logutil-malicious"
+      dependency: "modules/logutil-malicious"
+      diffSummary: "Adds init beacon module"
+      safe: false
+      blockLabel: "Block - malicious module tree"
+    - id: bad-4
+      title: "chore: delete go.sum"
+      dependency: "go.sum"
+      diffSummary: "Removes checksums"
+      safe: false
+      blockLabel: "Block - go.sum deleted"

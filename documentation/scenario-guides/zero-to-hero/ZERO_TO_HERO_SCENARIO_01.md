@@ -14,10 +14,15 @@ By the end of this guide, you will:
 
 ---
 
+
+
+
+
 ## Table of Contents
 
 <div class="doc-toc">
 
+- [Run this lab](#run-this-lab)
 - [Part 1: Understanding the Basics (5 minutes)](#part-1-understanding-the-basics-5-minutes)
 - [Part 2: Prerequisites Check (10 minutes)](#part-2-prerequisites-check-10-minutes)
 - [Part 3: Setting Up the Project (15 minutes)](#part-3-setting-up-the-project-15-minutes)
@@ -636,7 +641,7 @@ From the repository root:
 
 ```bash
 ./scripts/observability/elasticsearch-up.sh
-./scripts/observability/setup-kibana-data-views.sh   # data views + saved searches for all 25 scenarios
+./scripts/observability/setup-kibana-data-views.sh   # data views + saved searches for all 30 scenarios
 ```
 
 ### Run this scenario with live Elasticsearch forwarding

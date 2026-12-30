@@ -10,7 +10,7 @@
     "column_fit": "spread",
     "viewBox": [
       1080,
-      640
+      610
     ],
     "repository": {
       "url": "https://github.com/RAJANAGORI/supply-chain-attack-simulator.git",
@@ -164,7 +164,7 @@
       "id": "start-install",
       "from": "learner",
       "to": "victim",
-      "y": 160,
+      "y": 176,
       "label": "npm install (TESTBENCH on)",
       "variant": "emphasis"
     },
@@ -172,7 +172,7 @@
       "id": "lifecycle",
       "from": "victim",
       "to": "worm",
-      "y": 195,
+      "y": 204,
       "label": "run postinstall",
       "variant": "emphasis"
     },
@@ -236,13 +236,13 @@
   "activations": [
     {
       "participant": "victim",
-      "from": 160,
+      "from": 176,
       "to": 490,
       "type": "backend"
     },
     {
       "participant": "worm",
-      "from": 195,
+      "from": 204,
       "to": 445,
       "type": "security"
     },

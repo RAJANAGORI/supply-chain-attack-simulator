@@ -1,15 +1,6 @@
 # Scenario 20: npm Provenance / Attestation Abuse
 
-
-
-
 > **Live signing mechanism:** `setup.sh` generates a real Ed25519 keypair and uses the private key to sign both an npm provenance statement and a GitHub artifact attestation for the malicious `trusted-logger` package. `victim-app/index.js` performs real `crypto.verify()` against both bundles and sees VALID. It loads the package, and the `TESTBENCH_MODE`-gated payload exfiltrates to `localhost:3020`. This is the authentic CI-compromise provenance-abuse pattern: valid identity, valid integrity, malicious contents.
-
-
-
-
-
-
 
 ## Table of Contents
 
@@ -36,6 +27,7 @@
 </div>
 
 ---
+
 ## Learning Objectives
 
 - Understand what npm provenance and GitHub artifact attestations actually prove.
@@ -152,6 +144,7 @@ cat victim-app/keys/provenance-public.pem
 ```
 
 **Questions:**
+
 - What repository and workflow identity is embedded in the provenance?
 - What digest algorithm and subject name is used?
 - Why does the artifact digest match even though the code is malicious?
@@ -163,6 +156,7 @@ node infrastructure/verify-provenance.js malicious-package/trusted-logger
 ```
 
 **What to observe:**
+
 - Both signatures verify as VALID.
 - The artifact digest matches the signed subject.
 - The package still contains a hidden exfiltration branch.
@@ -175,6 +169,7 @@ npm start
 ```
 
 **What happens:**
+
 1. `index.js` verifies `provenance.json`.
 2. `index.js` verifies `attestation.sigstore.json`.
 3. Both checks pass, so the app loads `trusted-logger`.

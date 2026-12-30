@@ -4,15 +4,6 @@
 - **Estimated Time**: 45-60 minutes
 - **Primary Attack Surface**: Developer tooling and install lifecycle hooks
 
-
-
-
-
-
-
-
-
-
 ## Table of Contents
 
 <div class="doc-toc">
@@ -38,6 +29,7 @@
 </div>
 
 ---
+
 ## Learning Objectives
 
 - Understand how compromised developer tools (CLI helpers, build plugins, local `npm` packages) can run arbitrary code during install or dev workflows.

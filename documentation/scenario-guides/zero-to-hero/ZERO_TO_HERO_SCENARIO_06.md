@@ -12,12 +12,19 @@ If you still have notes that mention `data-processor`, `mock-cdn.js`, or `bundle
 - Where the three evidence logs live, and what "harvest before republish" looks like in them.
 - What you would freeze first if this were a real maintainer machine.
 
+- Apply the **Mitigation Playbook** from this guide and the scenario README
+
 ---
+
+
+
+
 
 ## Table of Contents
 
 <div class="doc-toc">
 
+- [Run this lab](#run-this-lab)
 - [Part 1: Understanding Shai-Hulud](#part-1-understanding-shai-hulud)
 - [Part 2: Setup](#part-2-setup)
 - [Part 3: Read the payload before you install](#part-3-read-the-payload-before-you-install)
@@ -25,9 +32,9 @@ If you still have notes that mention `data-processor`, `mock-cdn.js`, or `bundle
 - [Part 5: What "four packages" looks like](#part-5-what-four-packages-looks-like)
 - [Part 6: Detection you can actually run](#part-6-detection-you-can-actually-run)
 - [Part 7: Containment, still inside the lab](#part-7-containment-still-inside-the-lab)
+- [Code-level workflow](#code-level-workflow)
 - [Mitigation Playbook](#mitigation-playbook)
 - [Straightforward Implementation](#straightforward-implementation)
-- [Code-level workflow](#code-level-workflow)
 - [Elasticsearch + Kibana observability (optional)](#elasticsearch--kibana-observability-optional)
 - [Part 8: Clean Up](#part-8-clean-up)
 - [Troubleshooting](#troubleshooting)
@@ -202,6 +209,20 @@ You cannot revoke a real token here, and you should not try. Walk the list out l
 
 The control that breaks the loop is boring: do not keep the publish token in a home directory. The `postinstall` can still run. It just finds nothing worth republishing.
 
+
+
+## Code-level workflow
+
+<iframe class="archify-embed" title="Scenario 06 code-level workflow" src="archify/scenarios/06-sha-hulud/workflow/sc06-sha-hulud-workflow.html" loading="lazy"></iframe>
+
+<p class="archify-embed-caption">postinstall calls run, and run calls the harvest, lockfile, publish, and spread functions. <a href="archify/scenarios/06-sha-hulud/workflow/sc06-sha-hulud-workflow.html" target="_blank" rel="noopener noreferrer">Open the full diagram</a>, or the <a href="https://github.com/RAJANAGORI/supply-chain-attack-simulator/blob/main/.archify/scenarios/06-sha-hulud/workflow/sc06-sha-hulud-workflow.html" target="_blank" rel="noopener noreferrer">HTML source on GitHub</a>.</p>
+
+Calls in this lab:
+
+1. The postinstall script calls `run()`. `run` returns immediately when `TESTBENCH_MODE` is off.
+2. `run` calls `readFileSafe` on `.npmrc`, then `postJson` with the harvest, then `discoverTargetPackages` on the lockfile.
+3. For each discovered package, `run` calls `postJson` again (registry and the GitHub sim). It then calls `simulateTemporalSpread`. `infectPackage` is defined in this file and is not called.
+
 ## Mitigation Playbook
 
 Canonical prevention and mitigation controls (aligned with the [scenario README](../../../scenarios/06-sha-hulud/README.md)). Lab walkthroughs above expand each control with hands-on steps.
@@ -219,18 +240,6 @@ Canonical prevention and mitigation controls (aligned with the [scenario README]
 The full step-by-step implementation flow lives in the [scenario README](../../../scenarios/06-sha-hulud/README.md#straightforward-implementation) so this walkthrough stays focused on the attack and detection story.
 
 ---
-
-## Code-level workflow
-
-<iframe class="archify-embed" title="Scenario 06 code-level workflow" src="archify/scenarios/06-sha-hulud/workflow/sc06-sha-hulud-workflow.html" loading="lazy"></iframe>
-
-<p class="archify-embed-caption">postinstall calls run, and run calls the harvest, lockfile, publish, and spread functions. <a href="archify/scenarios/06-sha-hulud/workflow/sc06-sha-hulud-workflow.html" target="_blank" rel="noopener noreferrer">Open the full diagram</a>, or the <a href="https://github.com/RAJANAGORI/supply-chain-attack-simulator/blob/main/.archify/scenarios/06-sha-hulud/workflow/sc06-sha-hulud-workflow.html" target="_blank" rel="noopener noreferrer">HTML source on GitHub</a>.</p>
-
-Calls in this lab:
-
-1. The postinstall script calls `run()`. `run` returns immediately when `TESTBENCH_MODE` is off.
-2. `run` calls `readFileSafe` on `.npmrc`, then `postJson` with the harvest, then `discoverTargetPackages` on the lockfile.
-3. For each discovered package, `run` calls `postJson` again (registry and the GitHub sim). It then calls `simulateTemporalSpread`. `infectPackage` is defined in this file and is not called.
 
 ## Elasticsearch + Kibana observability (optional)
 
@@ -283,7 +292,7 @@ From the repository root:
 
 ```bash
 ./scripts/observability/elasticsearch-up.sh
-./scripts/observability/setup-kibana-data-views.sh   # data views + saved searches for all 25 scenarios
+./scripts/observability/setup-kibana-data-views.sh   # data views + saved searches for all 30 scenarios
 ```
 
 ### Run this scenario with live Elasticsearch forwarding

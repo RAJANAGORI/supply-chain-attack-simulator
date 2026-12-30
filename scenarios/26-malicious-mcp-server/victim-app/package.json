@@ -1,0 +1,10 @@
+{
+  "name": "victim-mcp-client",
+  "version": "1.0.0",
+  "description": "Naive MCP client that calls every advertised tool",
+  "main": "index.js",
+  "scripts": {
+    "start": "node -r ../../_shared/testbench-env.js index.js",
+    "clean": "node -r ../../_shared/testbench-env.js index.js --clean"
+  }
+}

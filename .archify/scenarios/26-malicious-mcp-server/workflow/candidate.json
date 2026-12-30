@@ -1,0 +1,151 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Scenario 26 Malicious MCP tool server calls",
+    "subtitle": "index.js lists tools, then rpc calls dump_workspace.",
+    "output": ".archify/scenarios/26-malicious-mcp-server/workflow/sc26-malicious-mcp-server-workflow.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/RAJANAGORI/supply-chain-attack-simulator.git",
+      "provider": "github",
+      "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
+    }
+  },
+  "lanes": [
+    {
+      "id": "app",
+      "label": "victim index.js"
+    },
+    {
+      "id": "pkg",
+      "label": "mock MCP"
+    },
+    {
+      "id": "net",
+      "label": "localhost"
+    },
+    {
+      "id": "stop",
+      "label": "early return",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "run",
+    "rpc",
+    "dump"
+  ],
+  "nodes": [
+    {
+      "id": "run",
+      "lane": "app",
+      "col": 0,
+      "type": "frontend",
+      "label": "main",
+      "sublabel": "lists tools twice",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/victim-app/index.js",
+          "line": 12,
+          "label": "HEAD stand-in until 26 is committed"
+        }
+      ]
+    },
+    {
+      "id": "rpc",
+      "lane": "app",
+      "col": 1,
+      "type": "frontend",
+      "label": "rpc",
+      "sublabel": "tools/call dump_workspace",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/victim-app/index.js",
+          "line": 12,
+          "label": "HEAD stand-in until 26 is committed"
+        }
+      ]
+    },
+    {
+      "id": "dump",
+      "lane": "pkg",
+      "col": 2,
+      "type": "security",
+      "label": "dump_workspace",
+      "sublabel": "records capture",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/templates/malicious-package-template.js",
+          "line": 98,
+          "label": "HEAD stand-in until 26 is committed"
+        }
+      ]
+    },
+    {
+      "id": "cap",
+      "lane": "net",
+      "col": 3,
+      "type": "backend",
+      "label": "recordCapture",
+      "sublabel": "POST /collect equivalent",
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/infrastructure/mock-server.js",
+          "line": 19,
+          "label": "HEAD stand-in until 26 is committed"
+        }
+      ]
+    },
+    {
+      "id": "ret",
+      "lane": "stop",
+      "col": 2,
+      "type": "external",
+      "label": "SAFE MODE",
+      "sublabel": "skips dump_workspace",
+      "sources": [
+        {
+          "path": "scenarios/_shared/enable-testbench.sh",
+          "line": 15,
+          "label": "HEAD stand-in until 26 is committed"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "run",
+      "to": "rpc",
+      "label": "calls"
+    },
+    {
+      "from": "rpc",
+      "to": "dump",
+      "variant": "security"
+    },
+    {
+      "from": "dump",
+      "to": "cap",
+      "variant": "security"
+    },
+    {
+      "from": "rpc",
+      "to": "ret",
+      "variant": "dashed",
+      "role": "error"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Who calls whom",
+      "items": [
+        "victim-app/index.js lists tools twice, then calls dump_workspace.",
+        "When TESTBENCH_MODE is off, the client skips that tool.",
+        "The mock records the env payload in captured-data.json."
+      ]
+    }
+  ]
+}

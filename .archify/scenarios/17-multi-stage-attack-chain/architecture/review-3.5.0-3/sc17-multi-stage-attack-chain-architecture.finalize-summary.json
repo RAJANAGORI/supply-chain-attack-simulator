@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/17-multi-stage-attack-chain/architecture/candidate.json",
+    "sha256": "f37d5e3eb924a481cb7b5d2a94b99ac416aef68dc18d7003eb580556e3686916",
+    "bytes": 9053
+  },
+  "artifact": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/17-multi-stage-attack-chain/architecture/sc17-multi-stage-attack-chain-architecture.html",
+    "sha256": "b824a3241e3a60c7cbee247b8270f63a91486f141af361c7920618f54adcf388",
+    "bytes": 836372
+  },
+  "gates": {
+    "validate": "fail",
+    "deliver": "not-run",
+    "check": "not-run",
+    "browser-check": "not-run"
+  },
+  "failedStage": "validate",
+  "diagnostics": [
+    {
+      "code": "composition/label-route-clearance",
+      "severity": "error",
+      "message": "[composition/label-route-clearance] showcase architecture label \"require stage2-compromised-lib\" on connections[6] id \"victim-runs-stage2\" \"victim-app\" -> \"stage2\" label \"require stage2-compromised-lib\" is 0px from connections[4] id \"stage1-writes-token\" \"stage1\" -> \"stolen-dir\" label \"write stolen-<ts>.json\" segment 1 [477, 225] -> [477, 446] (label rect [408, 360, 154, 14]; minimum 4px) — if the authored labelDy/fromSide/toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust labelAt, labelDx, labelDy, or labelSegment; otherwise adjust the other relationship route/via/channel.",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 6,
+        "id": "victim-runs-stage2",
+        "from": "victim-app",
+        "to": "stage2"
+      },
+      "evidence": {
+        "label": "require stage2-compromised-lib",
+        "otherRelationship": {
+          "diagramType": "architecture",
+          "collection": "connections",
+          "index": 4,
+          "id": "stage1-writes-token",
+          "from": "stage1",
+          "to": "stolen-dir"
+        },
+        "segmentIndex": 1,
+        "clearancePx": 0,
+        "minimumPx": 4,
+        "labelRect": {
+          "relation": {
+            "id": "victim-runs-stage2",
+            "from": "victim-app",
+            "to": "stage2",
+            "label": "require stage2-compromised-lib",
+            "variant": "emphasis",
+            "labelDy": 36
+          },
+          "relationIndex": 6,
+          "label": "require stage2-compromised-lib",
+          "x": 408,
+          "y": 360.1,
+          "width": 154,
+          "height": 14,
+          "lx": 485,
+          "ly": 370.1,
+          "parts": null
+        },
+        "from": [
+          477,
+          225
+        ],
+        "to": [
+          477,
+          446
+        ]
+      },
+      "supportedFixes": [
+        "if the authored labelDy/fromSide/toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust labelAt, labelDx, labelDy, or labelSegment; otherwise adjust the other relationship route/via/channel"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/17-multi-stage-attack-chain/architecture/review-3.5.0-3/sc17-multi-stage-attack-chain-architecture.finalize.json",
+    "summaryReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/17-multi-stage-attack-chain/architecture/review-3.5.0-3/sc17-multi-stage-attack-chain-architecture.finalize-summary.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.5.0",
+    "availableVersion": "3.5.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-30T15:18:00.019Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 431,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "nextAction": {
+    "action": "edit-in-place",
+    "candidate": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/17-multi-stage-attack-chain/architecture/candidate.json",
+    "constraint": "Preserve unaffected semantics and geometry; apply each diagnostic's supportedFixes, or the fix its message names, and do not replace the whole candidate.",
+    "then": "finalize-once"
+  }
+}

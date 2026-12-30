@@ -2,7 +2,7 @@
 
 > [Documentation](../index.md) › [Integration guides](./index.md) › Floci
 
-Optional **local AWS emulator** track for **all 25 scenarios**. Uses [Floci](https://github.com/floci-io/floci) core on port **4566**. Labs work via **CLI/seed scripts** and via the **Floci web console** at `/_floci/ui` (spawns `floci-ui` on host port **4500** when the Docker socket is reachable).
+Optional **local AWS emulator** track for **all 30 scenarios**. Uses [Floci](https://github.com/floci-io/floci) core on port **4566**. Labs work via **CLI/seed scripts** and via the **Floci web console** at `/_floci/ui` (spawns `floci-ui` on host port **4500** when the Docker socket is reachable).
 
 **First-time install?** Start with [Full-stack setup](../getting-started/FULL_STACK_SETUP.md) (Parts 1-3 cover SCAS, Elasticsearch, and Floci together).
 
@@ -36,7 +36,7 @@ When a payload or a seed/verify script actually calls the Floci CLI, the termina
 
 | Layer | Role |
 |-------|------|
-| Mock server (`:3000`-`:3023`) | Primary exfil - always runs |
+| Mock server (`:3000`-`:3030`) | Primary exfil - always runs |
 | `floci-exfil.js` / `floci_exfil.py` | Opt-in dual-write when `SCAS_FLOCI_ENABLED=1` |
 | `scripts/floci/floci-bridge.sh` | S3, ECR, Secrets, SQS, SNS, EventBridge, STS, ECS, IAM, CodePipeline, Step Functions, Glue, SSM, CloudWatch Logs |
 | `detection-tools/floci/*` | Blue-team verify scripts |
@@ -108,7 +108,7 @@ Both paths use the same emulator:
 | CLI / scripts | `aws` / `awslocal` via `scripts/floci/floci-bridge.sh`, plus per-lab `infrastructure/floci/seed.sh` and `verify.sh` |
 | Web console | Open `http://127.0.0.1:4566/_floci/ui` (dashboard **Open UI**). First visit may pull `floci/floci-ui` and publish it on **:4500**. |
 
-Mock servers stay on **3000-3023**. Floci API stays on **4566**. The UI sidecar uses **4500**, which does not overlap those mocks.
+Mock servers stay on **3000-3030**. Floci API stays on **4566**. The UI sidecar uses **4500**, which does not overlap those mocks.
 
 If `/_floci/ui` shows `BindException: Permission denied`, recreate Floci so the Docker socket is usable:
 
@@ -122,7 +122,7 @@ If `/_floci/ui` shows `BindException: Permission denied`, recreate Floci so the 
 |------|------|
 | 4566 | Floci AWS API + `/_floci/health` + `/_floci/ui` entry |
 | 4500 | floci-ui sidecar (started on demand from `/_floci/ui`) |
-| 3000-3023 | SCAS scenario mock servers (unchanged) |
+| 3000-3030 | SCAS scenario mock servers (unchanged) |
 
 ## Scripts reference
 

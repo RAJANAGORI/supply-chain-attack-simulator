@@ -1,6 +1,7 @@
 # Detection Runbook: Scenario 11 (Registry Mirror Poisoning)
 
 ## IOCs
+
 - Corporate `.npmrc` sets `registry=http://localhost:4873/` (lab mirror; production: internal Nexus/Artifactory host).
 - `npm install` fetches package metadata and tarballs from poisoned mirror server, not upstream npmjs.com.
 - Mirror-served packages (`enterprise-utils`, `secure-lib`) contain `postinstall` scripts absent from upstream baseline.
@@ -9,11 +10,13 @@
 - Runtime/mock beacon events to `127.0.0.1:3000` with `attackType: registry-mirror-poisoning`.
 
 ## Sample Log Lines
+
 ```json
 {"scenario_id":"11","event_type":"mirror_poison_postinstall","package":"enterprise-utils","version":"1.0.0","attackType":"registry-mirror-poisoning","source":"compromised-mirror","destination":"127.0.0.1:3000","timestamp_utc":"2026-06-30T04:27:53.726Z"}
 ```
 
 ## Sigma (example)
+
 ```yaml
 title: Registry Mirror Serves Package With Unexpected Postinstall
 detection:
@@ -28,6 +31,7 @@ level: high
 ```
 
 ## YARA-like Text Rule (example)
+
 ```text
 rule Registry_Mirror_Poisoning_IOC {
   strings:
@@ -40,14 +44,15 @@ rule Registry_Mirror_Poisoning_IOC {
 ```
 
 ## EDR/SIEM What To Expect
+
 - Registry endpoint usage to internal mirror host (`:4873` in lab) during `npm install`.
 - Tarball download followed immediately by `postinstall` child process.
 - Hash/integrity mismatch between mirror artifact and trusted upstream origin.
 - Mirror validator flags `CRITICAL` postinstall drift vs `legitimate-packages/`.
 - Local capture output in `infrastructure/captured-data.json`.
 
-
 ## Floci (optional cloud track)
+
 - Unexpected `PutObject` under `s3://scas-sc11-artifacts/exfil/` when `SCAS_FLOCI_ENABLED=1`.
 - Verify: `./infrastructure/floci/verify.sh` or `detection-tools/floci/s3-exfil-check.sh 11`.
 

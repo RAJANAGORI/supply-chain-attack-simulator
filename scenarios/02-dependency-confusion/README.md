@@ -1,15 +1,6 @@
 # Scenario 2: Dependency Confusion Attack 🎯
 
-
-
-
 > **Live registry race mechanism:** `setup.sh` packs `@techcorp/auth-lib@999.999.999` into a real `.tgz` tarball and starts `infrastructure/registry-server.js` - a minimal npm registry server on port 4874. `corporate-app/.npmrc` sets `@techcorp:registry=http://localhost:4874/`, which is the *misconfigured* state (should point to the internal registry). npm resolves `@techcorp/auth-lib` from the attacker-controlled server, downloads `v999.999.999`, and the malicious `postinstall` fires - the authentic Alex Birsan-style registry race, locally reproduced.
-
-
-
-
-
-
 
 ## Table of Contents
 
@@ -35,9 +26,11 @@
 </div>
 
 ---
+
 ## 🎓 Learning Objectives
 
 By completing this scenario, you will learn:
+
 - How dependency confusion attacks exploit package resolution mechanisms
 - The difference between private and public package registries
 - Techniques to hijack private package names
@@ -51,12 +44,14 @@ By completing this scenario, you will learn:
 ### The Vulnerability
 
 Most package managers (npm, pip, etc.) check multiple registries when resolving dependencies:
+
 1. First checks public registries (npmjs.com, pypi.org)
 2. Then checks private/internal registries
 
 When a higher version exists on the public registry, it may take precedence!
 
-### Real-World Examples:
+### Real-World Examples
+
 - **Alex Birsan (2021)**: Earned $130,000+ in bug bounties by exploiting this in Apple, Microsoft, Tesla, and 30+ other companies
 - Compromised packages: `@microsoft/`, `@apple/`, `@tesla/` scoped packages
 - Impact: Remote code execution in internal build systems
@@ -72,6 +67,7 @@ When a higher version exists on the public registry, it may take precedence!
 ## 🔧 Setup
 
 ### Prerequisites
+
 - Node.js 16+ and npm installed
 - Repository root setup completed once (`./scripts/setup/setup.sh` from the repo root; see [SETUP.md](../../documentation/getting-started/SETUP.md))
 
@@ -158,6 +154,7 @@ The sections below expand on **Run the lab** with analysis, detection, and preve
    - `@techcorp/api-client` - Internal API client
 
 2. **Package Resolution Order**:
+
    ```bash
    # View npm registry configuration
    npm config get registry
@@ -167,6 +164,7 @@ The sections below expand on **Run the lab** with analysis, detection, and preve
    ```
 
 **Your Tasks**:
+
 - Examine the corporate application at `./corporate-app/`
 - Review the internal packages in `./internal-packages/`
 - Understand the dependency structure
@@ -177,6 +175,7 @@ The sections below expand on **Run the lab** with analysis, detection, and preve
 **Attacker Perspective**: How do attackers find internal package names?
 
 **Common Sources**:
+
 1. **Public Git Repositories**: Accidentally committed `package.json`
 2. **Job Postings**: Technical requirements listing internal tools
 3. **Public CI/CD Logs**: Build outputs showing package names
@@ -194,6 +193,7 @@ grep "@techcorp" leaked-data/package.json
 ```
 
 **Questions**:
+
 - Which internal packages did you discover?
 - What versions are they using?
 - How could this leak be prevented?
@@ -228,6 +228,7 @@ cd attacker-packages/@techcorp/auth-lib
 ```
 
 **Implementation Requirements**:
+
 1. Package must provide basic functionality (avoid detection)
 2. Include exfiltration mechanism
 3. Target build-time or runtime execution
@@ -305,6 +306,7 @@ node detection-tools/dependency-confusion-scanner.js ./corporate-app
 ```
 
 **What to Look For**:
+
 - Unexpected registry sources
 - Abnormally high version numbers (999.x, 9999.x)
 - Packages from public registry when private expected
@@ -482,6 +484,7 @@ major version or resolves under a maintainer that has not been seen before.
 ## ✅ Success Criteria
 
 You've completed this scenario when you can:
+
 - [ ] Successfully execute a dependency confusion attack
 - [ ] Explain the package resolution vulnerability
 - [ ] Detect malicious packages using multiple methods
@@ -513,17 +516,20 @@ You've completed this scenario when you can:
 ### Case Study: Alex Birsan's Discovery (2021)
 
 **Impact**:
+
 - 35+ companies affected
 - $130,000 in bug bounties
 - Microsoft, Apple, Tesla, Netflix, Uber affected
 
 **Attack Method**:
+
 1. Found leaked `package.json` files on GitHub
 2. Identified private package names (e.g., `@microsoft/...`)
 3. Published higher version numbers to public npm
 4. Companies' build systems automatically downloaded malicious packages
 
 **Microsoft's Response**:
+
 - Rapid patch deployment
 - Registry configuration updates
 - Mandatory scope restrictions
@@ -555,6 +561,7 @@ You've completed this scenario when you can:
 <summary>Hint 1: Why does the public package get installed?</summary>
 
 Package managers use **version resolution**. When checking multiple registries:
+
 1. Fetches available versions from all configured registries
 2. Selects the highest version that satisfies the dependency range
 3. If public registry has version 999.0.0 and private has 1.2.3, public wins!
@@ -572,6 +579,7 @@ Fix: Configure `.npmrc` to restrict scopes to specific registries.
 
 # This ensures @techcorp/* packages ONLY come from private registry
 ```
+
 </details>
 
 <details>
@@ -590,9 +598,9 @@ function checkDependencySource(packageName) {
   return true;
 }
 ```
+
 </details>
 
 ---
 
 **Next**: [Scenario 3: Compromised Package →](../03-compromised-package/README.md)
-

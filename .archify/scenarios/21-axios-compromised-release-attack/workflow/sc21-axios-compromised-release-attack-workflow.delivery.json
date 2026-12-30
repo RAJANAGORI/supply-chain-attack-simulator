@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "receiptId": "905582bc-eed1-48c4-a6f4-f7ef49a473cf",
+  "receiptId": "c19df035-d651-4b13-bbc6-19f594f490cc",
   "status": "current",
   "command": "deliver",
   "type": "workflow",
@@ -11,7 +11,7 @@
     "bytes": 2934
   },
   "artifact": {
-    "sha256": "f5cadc658f5df94ce91af1bf1097acf7193d6d6286e7ed4d2a524888bc11934a",
-    "bytes": 812085
+    "sha256": "05d922b84ecc23d9e7c7966b3fd8776114a9f815095b0bb37559cdc584441d9f",
+    "bytes": 863666
   }
 }

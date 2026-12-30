@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "4e373f12-d6e4-4680-adef-22b4148664c2",
+  "receiptId": "fd71455c-8848-4c5d-974b-1c5c501ed785",
   "status": "current",
   "command": "deliver",
   "type": "sequence",
-  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/sequence-sc10-git-submodule-attack-20261103-192118/candidate.json",
-  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/sequence-sc10-git-submodule-attack-20261103-192118/sc10-git-submodule-attack-sequence.html",
+  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/10-git-submodule-attack/sequence/candidate.json",
+  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/10-git-submodule-attack/sequence/sc10-git-submodule-attack-sequence.html",
   "specification": {
-    "sha256": "2cb1d0823952f8e7a668cca510e19d01e5fd1d37c9b5bf77ae300a8d1f85b3c6",
-    "bytes": 5603
+    "sha256": "a7faa2707a86fbb0bc0464e1eb861fa72b1ad41556e2b73dd27bf285260c4f0f",
+    "bytes": 5604
   },
   "artifact": {
-    "sha256": "efa89b0b31c4b6c2c487e7be6c78863689e88d73439bbe6550ae76d686e02bf5",
-    "bytes": 817701
+    "sha256": "041b2d4d1174c29e727ac035caade657d29f4a6caf950416e8c5f2b9d51ed9f2",
+    "bytes": 854222
   }
 }

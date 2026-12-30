@@ -8,15 +8,15 @@ chapters:
     beat: "Initial access"
     narrative: "NORTHRELAY does not break in. They publish request-lib and wait for someone to type it wrong. Someone always does. The postinstall script phones home before the install finishes."
   - scenario: "05"
-    beat: "Build compromise"
-    narrative: "With a foothold on a developer machine, the actor reaches the CI pipeline. The workflow that builds your release now also builds theirs. You ship both."
+    beat: "Privileged PR"
+    narrative: "NORTHRELAY does not need a foothold on a laptop. They open a helpful pull request. The workflow listens for pull_request_target, checks out the fork head, and runs that code with a write token and production secrets. The job even approves the PR."
   - scenario: "25"
     beat: "Trusted-action takeover"
     narrative: "Why touch your code when a popular action@vX tag can be moved? The workflow you trusted starts running attacker code with your CI secrets in scope."
   - scenario: "11"
     beat: "Persistence"
     narrative: "Finally the actor poisons the registry mirror so the malicious package keeps resolving even after the original is pulled. Cleaning up the obvious artifact does not evict them."
-debrief: "Four labs, one actor, and at no point did anyone see a warning. Every control you just practiced - lockfiles, scoped registries, pinned actions, mirror verification - exists because a real campaign chained these exact moves."
+debrief: "Four labs, one actor, and at no point did anyone see a warning. Every control you just practiced - lockfiles, scoped registries, unprivileged PR checks, pinned actions, mirror verification - exists because a real campaign chained these exact moves."
 
 # ── Campaign injects: timed intelligence events that arrive as the learner plays.
 #    Each inject carries a when (chapter beat or a scenario-id trigger), a kind,
@@ -66,18 +66,18 @@ injects:
     kind: "intel-brief"
     timestamp: "2026-10-16T09:20:00Z"
     from: "ThreatIntel/NORTHRELAY"
-    subject: "CI workflow diff flagged by Dependabot"
+    subject: "Fork PR ran on a privileged workflow"
     body: >
-      Dependabot raised a pull request against the main repo updating a GitHub Action to a new minor
-      version (actions/checkout@3.6.0 → 3.7.0). The workflow diff includes an unknown script
-      step that was added by the action maintainer. The actor may be leveraging the action update
-      to escalate to CI pipeline access.
+      A pull request from northrelay-fork landed on acme-corp/victim-build-repo. The check
+      workflow uses pull_request_target, checked out the fork head, and ran npm install.
+      Minutes later the Actions bot approved the same PR. Treat the write token and every
+      secret that job could read as burned.
     evidence:
       - type: "pr-diff"
-        repo: "acme/frontend-monorepo"
+        repo: "acme-corp/victim-build-repo"
         pr: 482
-        actor: "dependabot[bot]"
-        step_added: "run: echo '[redacted]' >> $GITHUB_ENV"
+        actor: "northrelay-contrib"
+        step_added: "preinstall: node ./tools/preflight.js"
     confidence: 0.65
     tMinute: 30
 

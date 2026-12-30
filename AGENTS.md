@@ -1,6 +1,6 @@
 # SCAS
 
-Local supply-chain attack labs. 25 of them, folders `scenarios/01-` through `scenarios/25-`. Education only. Isolated host. Docs hub is `documentation/index.md`.
+Local supply-chain attack labs. 30 of them, folders `scenarios/01-` through `scenarios/30-`. Education only. Isolated host. Docs hub is `documentation/index.md`.
 
 This file is the portable brief for any coding agent or tool that looks for `AGENTS.md`. Cursor also loads `.cursor/rules/*.mdc`. If those disagree with this file, keep the safety rules below and follow the more specific path notes.
 
@@ -49,7 +49,7 @@ Control plane after the immersive merge: `apps/control-plane/src/{labs,learning,
 
 ## Copy from one lab, then grep
 
-Read the canonical file. Grep `scenarios/` and `documentation/scenario-guides/`. Apply the same diff. Do not open all 25 folders.
+Read the canonical file. Grep `scenarios/` and `documentation/scenario-guides/`. Apply the same diff. Do not open all 30 folders.
 
 | Need | Path |
 |------|------|

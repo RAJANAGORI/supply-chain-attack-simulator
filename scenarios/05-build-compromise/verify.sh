@@ -18,11 +18,11 @@ echo "===> Triggering lab (bash ../run-ci.sh)"
 docker compose -f "$COMPOSE_FILE" exec -T victim \
   bash -lc 'cd /lab/05-build-compromise/victim-app && TESTBENCH_MODE=enabled GITHUB_TOKEN=x AWS_ACCESS_KEY_ID=x AWS_SECRET_ACCESS_KEY=y DATABASE_PASSWORD=z bash ../run-ci.sh' || true
 
-echo "===> Waiting for capture (grep: vendor/build-action)"
+echo "===> Waiting for capture (grep: pull_request_target)"
 ok=0
 for _ in $(seq 1 30); do
   DATA="$(curl -sf "$C2_URL/captured-data" 2>/dev/null || echo '{}')"
-  if echo "$DATA" | grep -q 'vendor/build-action'; then
+  if echo "$DATA" | grep -q 'pull_request_target'; then
     ok=1
     break
   fi

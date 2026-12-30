@@ -44,7 +44,7 @@
     {
       "id": "zero-to-hero",
       "title": "Zero to Hero walkthroughs",
-      "description": "Sequential learner guides \u2014 scenarios 01 through 25",
+      "description": "Sequential learner guides \u2014 scenarios 01 through 30",
       "sequential": true,
       "items": [
         {
@@ -177,6 +177,29 @@
           "path": "scenario-guides/zero-to-hero/ZERO_TO_HERO_SCENARIO_25.md",
           "title": "25 \u00b7 Compromised reusable GitHub Action",
           "badge": "Advanced"
+        },
+        {
+          "path": "scenario-guides/zero-to-hero/ZERO_TO_HERO_SCENARIO_26.md",
+          "title": "26 \u00b7 Malicious MCP tool server",
+          "badge": "Advanced"
+        },
+        {
+          "path": "scenario-guides/zero-to-hero/ZERO_TO_HERO_SCENARIO_27.md",
+          "title": "27 \u00b7 npm provenance bypass",
+          "badge": "Advanced"
+        },
+        {
+          "path": "scenario-guides/zero-to-hero/ZERO_TO_HERO_SCENARIO_28.md",
+          "title": "28 \u00b7 Go module confusion",
+          "badge": "Advanced"
+        },
+        {
+          "path": "scenario-guides/zero-to-hero/ZERO_TO_HERO_SCENARIO_29.md",
+          "title": "29 \u00b7 Unsafe ML model artifact"
+        },
+        {
+          "path": "scenario-guides/zero-to-hero/ZERO_TO_HERO_SCENARIO_30.md",
+          "title": "30 \u00b7 Forged Git history"
         }
       ]
     },
@@ -225,7 +248,7 @@
       "items": [
         {
           "path": "scenario-guides/CATALOG.md",
-          "title": "Full catalog (01-25)"
+          "title": "Full catalog (01-30)"
         },
         {
           "path": "scenario-guides/zero-to-hero/index.md",
@@ -236,12 +259,12 @@
           "title": "Quick reference index"
         }
       ],
-      "description": "Scenario catalog and quick-reference cards \u2014 01 through 25"
+      "description": "Scenario catalog and quick-reference cards \u2014 01 through 30"
     },
     {
       "id": "quick-ref",
       "title": "Quick reference cards",
-      "description": "Command cheat sheets per scenario \u2014 01 through 25",
+      "description": "Command cheat sheets per scenario \u2014 01 through 30",
       "items": [
         {
           "path": "scenario-guides/quick-reference/QUICK_REFERENCE_SCENARIO_01.md",
@@ -342,6 +365,26 @@
         {
           "path": "scenario-guides/quick-reference/QUICK_REFERENCE_SCENARIO_25.md",
           "title": "25 \u00b7 Compromised reusable GitHub Action"
+        },
+        {
+          "path": "scenario-guides/quick-reference/QUICK_REFERENCE_SCENARIO_26.md",
+          "title": "26 \u00b7 Malicious MCP tool server"
+        },
+        {
+          "path": "scenario-guides/quick-reference/QUICK_REFERENCE_SCENARIO_27.md",
+          "title": "27 \u00b7 npm provenance bypass"
+        },
+        {
+          "path": "scenario-guides/quick-reference/QUICK_REFERENCE_SCENARIO_28.md",
+          "title": "28 \u00b7 Go module confusion"
+        },
+        {
+          "path": "scenario-guides/quick-reference/QUICK_REFERENCE_SCENARIO_29.md",
+          "title": "29 \u00b7 Unsafe ML model artifact"
+        },
+        {
+          "path": "scenario-guides/quick-reference/QUICK_REFERENCE_SCENARIO_30.md",
+          "title": "30 \u00b7 Forged Git history"
         }
       ]
     },
@@ -434,7 +477,7 @@
     {
       "id": "modules",
       "title": "Teaching module cards",
-      "description": "Per-scenario instructor cards (01\u201323)",
+      "description": "Per-scenario instructor cards (01-30)",
       "items": [
         {
           "path": "modules/MODULE_INSTANCE_SCENARIO_01.md",
@@ -559,6 +602,31 @@
         {
           "path": "modules/MODULE_INSTANCE_SCENARIO_25.md",
           "title": "25 \u00b7 Compromised reusable GitHub Action",
+          "badge": "Advanced"
+        },
+        {
+          "path": "modules/MODULE_INSTANCE_SCENARIO_26.md",
+          "title": "26 \u00b7 Malicious MCP tool server",
+          "badge": "Advanced"
+        },
+        {
+          "path": "modules/MODULE_INSTANCE_SCENARIO_27.md",
+          "title": "27 \u00b7 npm provenance bypass",
+          "badge": "Advanced"
+        },
+        {
+          "path": "modules/MODULE_INSTANCE_SCENARIO_28.md",
+          "title": "28 \u00b7 Go module confusion",
+          "badge": "Advanced"
+        },
+        {
+          "path": "modules/MODULE_INSTANCE_SCENARIO_29.md",
+          "title": "29 \u00b7 Unsafe ML model artifact",
+          "badge": "Advanced"
+        },
+        {
+          "path": "modules/MODULE_INSTANCE_SCENARIO_30.md",
+          "title": "30 \u00b7 Forged Git history",
           "badge": "Advanced"
         }
       ]

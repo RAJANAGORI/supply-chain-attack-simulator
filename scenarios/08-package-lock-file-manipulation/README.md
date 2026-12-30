@@ -1,14 +1,5 @@
 # Scenario 8: Package Lock File Manipulation Attack 🎯
 
-
-
-
-
-
-
-
-
-
 ## Table of Contents
 
 <div class="doc-toc">
@@ -30,9 +21,11 @@
 </div>
 
 ---
+
 ## 🎓 Learning Objectives
 
 By completing this scenario, you will learn:
+
 - How package-lock.json manipulation attacks work
 - Why lock files are trusted by package managers
 - How to detect lock file tampering
@@ -76,6 +69,7 @@ By completing this scenario, you will learn:
 ## 🔧 Setup
 
 ### Prerequisites
+
 - Node.js 16+ and npm installed
 - Basic understanding of npm and lock files
 
@@ -157,12 +151,14 @@ The sections below expand on **Run the lab** with analysis, detection, and preve
 ### Part 1: Understanding Lock Files (15 minutes)
 
 **Lock File Purpose**:
+
 - Locks exact versions of all dependencies
 - Ensures reproducible installs
 - Includes transitive dependencies
 - Used by `npm ci` for clean installs
 
 **Your Tasks**:
+
 - Examine the legitimate app at `./legitimate-app/`
 - Review the victim app at `./victim-app/` (with packages installed)
 - Review the compromised app at `./compromised-app/` (pre-manipulated, ready to demonstrate)
@@ -187,6 +183,7 @@ cat package-lock.json | grep -A 10 "evil-utils"
 ```
 
 **Questions**:
+
 - Are the package.json files the same?
 - What's different in the package-lock.json files?
 - Why would npm install the malicious package?
@@ -196,6 +193,7 @@ cat package-lock.json | grep -A 10 "evil-utils"
 **Attacker Perspective**: How does the attack work?
 
 1. **Examine the Manipulation**:
+
    ```bash
    cd victim-app
    
@@ -207,12 +205,14 @@ cat package-lock.json | grep -A 10 "evil-utils"
    ```
 
 2. **Start the Mock Attacker Server**:
+
    ```bash
    # In a separate terminal
    node infrastructure/mock-server.js
    ```
 
 3. **Install from Manipulated Lock File**:
+
    ```bash
    cd victim-app
    
@@ -231,6 +231,7 @@ cat package-lock.json | grep -A 10 "evil-utils"
    - Check the mock server console for captured data
 
 **What Happens**:
+
 - `package.json` lists `express`, `lodash`, and `evil-utils` (file: - review whether that path is trusted)
 - `package-lock.json` contains `evil-utils` entry
 - `npm install` or `npm ci` installs `evil-utils` based on lock file
@@ -251,6 +252,7 @@ node detection-tools/lock-file-validator.js victim-app
 ```
 
 **What to Look For**:
+
 - Unexpected **`file:`** / tarball specifiers in `package.json`
 - Root lock entries under `packages[""].dependencies` (lockfile v3) vs what you expect
 - Postinstall scripts on local / `file:` packages
@@ -322,6 +324,7 @@ curl http://localhost:3000/captured-data
 ```
 
 **Detection Checklist**:
+
 - [ ] Compare package.json with package-lock.json (including lockfile v3 root)
 - [ ] Flag unexpected `file:` / tarball dependencies
 - [ ] Check for suspicious package names
@@ -389,6 +392,7 @@ cat infrastructure/captured-data.json | jq '.captures[].data.hostname'
 ```
 
 **Build Timeline**:
+
 - When was the lock file manipulated?
 - Who committed the change?
 - What data was exfiltrated?
@@ -453,12 +457,14 @@ node ../detection-tools/lock-file-validator.js .
 **Implement Multiple Layers**:
 
 1. **Lock File Validation in CI/CD**:
+
    ```bash
    # Add to CI/CD pipeline
    node detection-tools/lock-file-validator.js .
    ```
 
 2. **Git Hooks**:
+
    ```bash
    # .git/hooks/pre-commit
    #!/bin/bash
@@ -470,6 +476,7 @@ node ../detection-tools/lock-file-validator.js .
    ```
 
 3. **Package.json Verification**:
+
    ```bash
    # Verify all packages in lock file are in package.json
    node -e "
@@ -486,6 +493,7 @@ node ../detection-tools/lock-file-validator.js .
    ```
 
 4. **Lock File Checksums**:
+
    ```bash
    # Generate checksum of lock file
    sha256sum package-lock.json > package-lock.json.sha256
@@ -594,18 +602,21 @@ Never allow "file:", "link:", or "git+ssh" dependencies in production lockfiles 
 ## 🎓 Advanced Exercises
 
 ### Exercise 1: Automated Detection
+
 - Create a CI/CD pipeline check
 - Set up git hooks for validation
 - Implement automated alerts
 - Create monitoring outputs
 
 ### Exercise 2: Defense Implementation
+
 - Implement lock file validation
 - Set up git hooks
 - Create CI/CD checks
 - Document incident response procedures
 
 ### Exercise 3: Advanced Analysis
+
 - Analyze git history for lock file changes
 - Create lock file diff tool
 - Implement package integrity verification
@@ -632,4 +643,3 @@ Never allow "file:", "link:", or "git+ssh" dependencies in production lockfiles 
 **Remember**: Lock files are trusted completely by package managers. Always validate lock files and review changes carefully!
 
 🔐 Happy Learning!
-

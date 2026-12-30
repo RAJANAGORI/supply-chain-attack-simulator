@@ -6,15 +6,6 @@
 
 **Inspired by:** PyPI account compromise pattern with **import-time** vs **`.pth` startup** execution, as requested in [GitHub issue #4](https://github.com/RAJANAGORI/supply-chain-attack-simulator/issues/4). This lab uses a **fictional** package name `litellm_like` and **127.0.0.1**-only HTTP-no credential theft, no external exfiltration.
 
-
-
-
-
-
-
-
-
-
 ## Table of Contents
 
 <div class="doc-toc">
@@ -36,6 +27,7 @@
 </div>
 
 ---
+
 ## Learning objectives
 
 - Compare **malicious code on import** (modelled as `1.82.7`) vs **`.pth` hook at interpreter startup** (modelled as `1.82.8`).

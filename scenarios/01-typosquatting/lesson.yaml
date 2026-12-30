@@ -24,6 +24,15 @@ nist:
 remediates:
   - "lockfile-pinning"
   - "ignore-scripts"
+modes:
+  blind:
+    decoys:
+      - "axios-utils"
+      - "lodash-helper"
+      - "undici-types"
+    hintLimit: 1
+  team:
+    clockMinutes: 90
 drill:
   prompt: "A teammate opened this PR to add a helper to your app. The diff is the whole change. Merge it?"
   artifactType: diff

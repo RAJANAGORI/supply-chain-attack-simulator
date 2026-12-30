@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Scenario 28 Go module confusion lab architecture",
+    "subtitle": "replace + GOSUMDB=off loads logutil-malicious; init beacons to :3028",
+    "output": ".archify/scenarios/28-go-module-confusion/architecture/sc28-go-module-confusion-architecture.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/RAJANAGORI/supply-chain-attack-simulator.git",
+      "provider": "github",
+      "revision": "6b6ee6fae3724369ce22a75797ef19b1d83cbf5f"
+    },
+    "views": [
+      {
+        "id": "run-path",
+        "label": "go run replace path",
+        "focus": [
+          "control-center",
+          "victim-app",
+          "gomod-replace",
+          "logutil-malicious",
+          "mock-server"
+        ],
+        "note": "go.mod replace loads the lookalike tree before main runs"
+      },
+      {
+        "id": "evidence",
+        "label": "Evidence capture",
+        "focus": [
+          "logutil-malicious",
+          "mock-server",
+          "captured-data"
+        ],
+        "note": "init() POSTs to 127.0.0.1:3028/collect; mock also answers GOPROXY"
+      },
+      {
+        "id": "safety",
+        "label": "Safety gate",
+        "focus": [
+          "logutil-malicious"
+        ],
+        "note": "init beacon returns unless TESTBENCH_MODE=enabled"
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "control-center",
+      "type": "frontend",
+      "label": "Control Center",
+      "sublabel": ":3100 lab cockpit",
+      "tag": "Purple/Red/Blue",
+      "pos": [40, 220],
+      "size": [150, 70],
+      "sources": [
+        {
+          "path": "apps/control-plane/src/registry/scenarios.ts",
+          "line": 320,
+          "end_line": 339,
+          "label": "HEAD stand-in: last lab"
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "type": "backend",
+      "label": "setup.sh",
+      "sublabel": "writes malicious replace",
+      "pos": [40, 40],
+      "size": [150, 64],
+      "sources": [
+        {
+          "path": "scenarios/_shared/enable-testbench.sh",
+          "line": 1,
+          "end_line": 15,
+          "label": "TESTBENCH_MODE=enabled"
+        },
+        {
+          "path": "scenarios/01-typosquatting/setup.sh",
+          "line": 1,
+          "end_line": 11,
+          "label": "HEAD stand-in: setup"
+        }
+      ]
+    },
+    {
+      "id": "gomod-replace",
+      "type": "database",
+      "label": "go.mod replace",
+      "sublabel": "logutil -> malicious",
+      "tag": "GOSUMDB=off",
+      "pos": [320, 40],
+      "size": [180, 70],
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/victim-app/package.json",
+          "line": 12,
+          "end_line": 14,
+          "label": "HEAD stand-in: dep pin"
+        }
+      ]
+    },
+    {
+      "id": "victim-app",
+      "type": "backend",
+      "label": "victim-app",
+      "sublabel": "imports acme/logutil",
+      "tag": "go run .",
+      "pos": [320, 220],
+      "size": [160, 70],
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/victim-app/index.js",
+          "line": 1,
+          "end_line": 12,
+          "label": "HEAD stand-in: victim"
+        }
+      ]
+    },
+    {
+      "id": "logutil-malicious",
+      "type": "security",
+      "label": "logutil-malicious",
+      "sublabel": "init() beacon",
+      "tag": "TESTBENCH gate",
+      "pos": [620, 220],
+      "size": [190, 76],
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/templates/malicious-package-template.js",
+          "line": 33,
+          "end_line": 38,
+          "label": "HEAD stand-in: TESTBENCH gate"
+        },
+        {
+          "path": "scenarios/01-typosquatting/templates/malicious-package-template.js",
+          "line": 95,
+          "end_line": 100,
+          "label": "HEAD stand-in: load trigger"
+        }
+      ]
+    },
+    {
+      "id": "mock-server",
+      "type": "backend",
+      "label": "Mock GOPROXY",
+      "sublabel": ":3028 collect + proxy",
+      "pos": [940, 220],
+      "size": [180, 70],
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/infrastructure/mock-server.js",
+          "line": 10,
+          "end_line": 16,
+          "label": "HEAD stand-in: port + log"
+        },
+        {
+          "path": "scenarios/01-typosquatting/infrastructure/mock-server.js",
+          "line": 19,
+          "end_line": 25,
+          "label": "HEAD stand-in: POST /collect"
+        },
+        {
+          "path": "scenarios/01-typosquatting/infrastructure/mock-server.js",
+          "line": 75,
+          "end_line": 78,
+          "label": "HEAD stand-in: localhost listen"
+        }
+      ]
+    },
+    {
+      "id": "captured-data",
+      "type": "database",
+      "label": "captured-data.json",
+      "sublabel": "captures array",
+      "pos": [940, 380],
+      "size": [180, 70],
+      "sources": [
+        {
+          "path": "scenarios/01-typosquatting/infrastructure/mock-server.js",
+          "line": 13,
+          "end_line": 16,
+          "label": "HEAD stand-in: init captures"
+        },
+        {
+          "path": "scenarios/01-typosquatting/infrastructure/mock-server.js",
+          "line": 36,
+          "end_line": 42,
+          "label": "HEAD stand-in: append JSON"
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "127.0.0.1 lab only",
+      "wraps": [
+        "victim-app",
+        "gomod-replace",
+        "logutil-malicious",
+        "mock-server",
+        "captured-data"
+      ],
+      "pad": 28
+    },
+    {
+      "kind": "security-group",
+      "label": "TESTBENCH_MODE=enabled",
+      "wraps": [
+        "logutil-malicious"
+      ],
+      "pad": 18
+    }
+  ],
+  "connections": [
+    {
+      "id": "ui-starts-setup",
+      "from": "control-center",
+      "to": "setup",
+      "label": "Setup step",
+      "variant": "dashed",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "setup-writes-gomod",
+      "from": "setup",
+      "to": "gomod-replace",
+      "label": "writes replace",
+      "variant": "dashed"
+    },
+    {
+      "id": "ui-runs-app",
+      "from": "control-center",
+      "to": "victim-app",
+      "label": "go run .",
+      "variant": "emphasis"
+    },
+    {
+      "id": "victim-reads-gomod",
+      "from": "victim-app",
+      "to": "gomod-replace",
+      "label": "reads replace",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "replace-loads-malicious",
+      "from": "gomod-replace",
+      "to": "logutil-malicious",
+      "label": "loads lookalike",
+      "variant": "emphasis"
+    },
+    {
+      "id": "payload-beacon",
+      "from": "logutil-malicious",
+      "to": "mock-server",
+      "label": "POST /collect",
+      "variant": "security"
+    },
+    {
+      "id": "server-writes",
+      "from": "mock-server",
+      "to": "captured-data",
+      "label": "append JSON"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Go module confusion",
+      "items": [
+        "require still names example.com/acme/logutil v1.0.0",
+        "replace points that path at ../modules/logutil-malicious",
+        "GOSUMDB=off skips the checksum check on the swapped bits"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Mock GOPROXY and collector",
+      "items": [
+        ":3028 POST /collect stores the init beacon in captured-data.json",
+        "Same mock answers GOPROXY @v lookups and /sumdb/lookup",
+        "Default attack uses GOPROXY=off; the proxy is the second surface"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Defense and safety",
+      "items": [
+        "init() returns unless TESTBENCH_MODE=enabled",
+        "Beacon stays on 127.0.0.1:3028; mock binds that host",
+        "Rewrite replace to logutil-clean and the beacon stops"
+      ]
+    }
+  ]
+}

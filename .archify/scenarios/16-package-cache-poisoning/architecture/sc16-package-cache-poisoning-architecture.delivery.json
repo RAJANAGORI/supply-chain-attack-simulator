@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "ea974ded-524a-495a-9d74-33c427ab6a5c",
+  "receiptId": "63d8b7af-00be-484a-a2b3-64d97dc0d911",
   "status": "current",
   "command": "deliver",
   "type": "architecture",
-  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/architecture-sc16-package-cache-poisoning-20261103-192118/candidate.json",
-  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/architecture-sc16-package-cache-poisoning-20261103-192118/sc16-package-cache-poisoning-architecture.html",
+  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/16-package-cache-poisoning/architecture/candidate.json",
+  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/16-package-cache-poisoning/architecture/sc16-package-cache-poisoning-architecture.html",
   "specification": {
-    "sha256": "31e18fd7d19fc5c700217a24a6cd8210f4dc7d32a6f2fc56ae86cae216cf8ac5",
-    "bytes": 7630
+    "sha256": "1fd93a1d806a709ab6dd34ad5d19d5fc96523694f2998f139c8d8b48d7f37376",
+    "bytes": 8159
   },
   "artifact": {
-    "sha256": "4892cb7019e9a6667dbe878c8b8109503f6652b1a0a968553895a5ec0a5dbcca",
-    "bytes": 831195
+    "sha256": "e443ff26093105365b8d9924541ffb54727d2ff0dd6e0b958f3b8fcf791b5317",
+    "bytes": 874684
   }
 }

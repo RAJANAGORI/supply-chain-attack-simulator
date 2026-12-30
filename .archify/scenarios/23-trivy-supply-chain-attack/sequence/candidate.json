@@ -107,7 +107,7 @@
       "id": "start-ci",
       "from": "learner",
       "to": "ci",
-      "y": 160,
+      "y": 176,
       "label": "npm run ci (TESTBENCH on + env loaded)",
       "variant": "emphasis"
     },
@@ -115,7 +115,7 @@
       "id": "ci-loads-trivy",
       "from": "ci",
       "to": "trivy",
-      "y": 195,
+      "y": 204,
       "label": "require trivy-action-like",
       "variant": "emphasis"
     },
@@ -156,13 +156,13 @@
   "activations": [
     {
       "participant": "ci",
-      "from": 160,
+      "from": 176,
       "to": 350,
       "type": "backend"
     },
     {
       "participant": "trivy",
-      "from": 195,
+      "from": 204,
       "to": 325,
       "type": "security"
     },

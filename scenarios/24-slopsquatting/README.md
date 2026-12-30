@@ -1,12 +1,5 @@
 # Scenario 24: Slopsquatting (LLM-hallucinated Package Names)
 
-
-
-
-
-
-
-
 ## Table of Contents
 
 <div class="doc-toc">
@@ -26,6 +19,7 @@
 </div>
 
 ---
+
 ## Learning Objectives
 
 By completing this scenario, you will learn:

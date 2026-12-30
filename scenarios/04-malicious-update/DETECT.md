@@ -1,16 +1,19 @@
 # Detection Runbook: Scenario 04 (Malicious Update)
 
 ## IOCs
+
 - Dependency update introduces install/runtime script behavior not seen previously.
 - Lockfile/package diff shows suspicious new transitive path.
 - Beacon events to `127.0.0.1:3000`.
 
 ## Sample Log Lines
+
 ```json
 {"scenario_id":"04","event_type":"malicious_update_exec","source":"utils-helper","destination":"127.0.0.1:3000","timestamp_utc":"2026-04-20T12:15:00Z"}
 ```
 
 ## Sigma (example)
+
 ```yaml
 title: Dependency Update With New Script Execution
 detection:
@@ -22,6 +25,7 @@ level: medium
 ```
 
 ## YARA-like Text Rule (example)
+
 ```text
 rule Malicious_Update_Script {
   strings:
@@ -33,12 +37,13 @@ rule Malicious_Update_Script {
 ```
 
 ## EDR/SIEM What To Expect
+
 - Update event closely followed by new outbound behavior.
 - Script execution telemetry around dependency installation.
 - Captures stored in scenario mock server artifacts.
 
-
 ## Floci (optional cloud track)
+
 - Unexpected `PutObject` under `s3://scas-sc04-artifacts/exfil/` when `SCAS_FLOCI_ENABLED=1`.
 - Verify: `./infrastructure/floci/verify.sh` or `detection-tools/floci/s3-exfil-check.sh 04`.
 

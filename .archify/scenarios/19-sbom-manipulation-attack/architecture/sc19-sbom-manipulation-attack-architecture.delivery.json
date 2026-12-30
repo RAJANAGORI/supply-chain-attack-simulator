@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "144f0b12-4e69-405b-8e0c-fab2b0fad2de",
+  "receiptId": "200a9d20-0796-4da9-a907-6df67a7b2683",
   "status": "current",
   "command": "deliver",
   "type": "architecture",
-  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/architecture-sc19-sbom-manipulation-attack-20261103-192118/candidate.json",
-  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/architecture-sc19-sbom-manipulation-attack-20261103-192118/sc19-sbom-manipulation-attack-architecture.html",
+  "input": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/19-sbom-manipulation-attack/architecture/candidate.json",
+  "output": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/19-sbom-manipulation-attack/architecture/sc19-sbom-manipulation-attack-architecture.html",
   "specification": {
-    "sha256": "5d49673f32bf75f8a677d79213ff29807385eb69cb8f9d2aefe92e5c86ac331d",
-    "bytes": 8193
+    "sha256": "34c1220bb7490138796e22df9d907d9838cb64a40a9898917b8b7d8fa8300127",
+    "bytes": 8807
   },
   "artifact": {
-    "sha256": "52c8b47d26effb8ef1d0ef921efdb473c14bbe0bf9de90ea6b2ebc58e3990ac0",
-    "bytes": 832025
+    "sha256": "1ff952dd025d25faf6173cb5eed0e6987dd9bb56b515891ff36da734134bd4a5",
+    "bytes": 875579
   }
 }

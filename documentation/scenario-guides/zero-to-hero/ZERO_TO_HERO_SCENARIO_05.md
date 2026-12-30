@@ -1,36 +1,39 @@
-# 🚀 Zero to Hero: Scenario 5 - Build System Compromise
+# Zero to Hero: Scenario 5 - Untrusted PR on a privileged workflow
 
 ## 📚 What You'll Learn
 
 By the end of this guide, you will:
-- Understand CI/CD pipeline attacks
-- Learn how build systems get compromised
-- Execute a build compromise simulation (safely)
-- Detect and prevent build system attacks
-- Implement secure CI/CD practices
+- Explain why `pull_request_target` is privileged even for a fork PR
+- Run the local lab and watch a fork preinstall steal lookalike CI secrets
+- See the stolen token approve the same PR on the mock GitHub API
+- Detect the trigger, head checkout, write permissions, and environment
+- Split untrusted checks from privileged jobs
 
-- Apply the **Mitigation Playbook** from this guide and the scenario README
+- Apply the Mitigation Playbook from this guide and the scenario README
 ---
+
+
 
 ## Table of Contents
 
 <div class="doc-toc">
 
-- [Part 1: Understanding Build System Compromise (10 minutes)](#part-1-understanding-build-system-compromise-10-minutes)
-- [Part 2: Prerequisites Check (5 minutes)](#part-2-prerequisites-check-5-minutes)
-- [Part 3: Setting Up Scenario 5 (15 minutes)](#part-3-setting-up-scenario-5-15-minutes)
-- [Part 4: Understanding Build Systems (15 minutes)](#part-4-understanding-build-systems-15-minutes)
-- [Part 5: Executing the Attack (30 minutes)](#part-5-executing-the-attack-30-minutes)
-- [Part 6: Understanding What Happened (10 minutes)](#part-6-understanding-what-happened-10-minutes)
-- [Part 7: Detecting the Attack (25 minutes)](#part-7-detecting-the-attack-25-minutes)
-- [Part 8: Prevention and Mitigation (30 minutes)](#part-8-prevention-and-mitigation-30-minutes)
+- [Run this lab](#run-this-lab)
+- [Part 1: Understanding the pwn request](#part-1-understanding-the-pwn-request)
+- [Part 2: Prerequisites Check](#part-2-prerequisites-check)
+- [Part 3: Setting Up Scenario 5](#part-3-setting-up-scenario-5)
+- [Part 4: Reading the workflow and the fork PR](#part-4-reading-the-workflow-and-the-fork-pr)
+- [Part 5: Executing the Attack](#part-5-executing-the-attack)
+- [Part 6: Understanding What Happened](#part-6-understanding-what-happened)
+- [Part 7: Detecting the Attack](#part-7-detecting-the-attack)
+- [Part 8: Prevention and Mitigation](#part-8-prevention-and-mitigation)
 - [Code-level workflow](#code-level-workflow)
 - [Mitigation Playbook](#mitigation-playbook)
 - [Straightforward Implementation](#straightforward-implementation)
 - [Elasticsearch + Kibana observability (optional)](#elasticsearch--kibana-observability-optional)
-- [Part 9: Clean Up and Next Steps (5 minutes)](#part-9-clean-up-and-next-steps-5-minutes)
-- [📚 Additional Resources](#📚-additional-resources)
-- [⚠️ Important Reminders](#⚠️-important-reminders)
+- [Part 9: Clean Up and Next Steps](#part-9-clean-up-and-next-steps)
+- [Additional Resources](#additional-resources)
+- [Important Reminders](#important-reminders)
 
 </div>
 
@@ -46,381 +49,141 @@ Same attack either way. Pick a driver, then come back here for the teaching narr
 
 Detection still ends in [`DETECT.md`](../../../scenarios/05-build-compromise/DETECT.md). UI tour: [Command Center](../../getting-started/COMMAND_CENTER.md).
 
-## Part 1: Understanding Build System Compromise (10 minutes)
+Lab 25 is the mutable action tag story. This lab never force-pushes an action.
 
-### What is a Build System Compromise?
+## Part 1: Understanding the pwn request
 
-**Build System Compromise** occurs when attackers gain access to CI/CD pipelines, build servers, or deployment systems. This allows them to:
-- Inject malicious code during the build process
-- Modify build artifacts
-- Compromise deployment pipelines
-- Access sensitive build-time secrets
+### What is a pwn request?
+
+`pull_request` from a fork gets a read-only token and no secrets. `pull_request_target` runs in the base repo context, with secrets. If that job checks out `github.event.pull_request.head.sha` and runs `npm install`, the fork's code is now inside the privileged job.
+
+GitHub Security Lab named this in 2020. The attacker opens a helpful PR. They do not need a maintainer password.
 
 ### Why It's Dangerous
 
-- **High Privileges**: Build systems often have access to production secrets
-- **Wide Impact**: Compromised builds affect all deployments
-- **Stealth**: Malicious code injected during build appears legitimate
-- **Persistence**: Can persist across multiple deployments
+- Fork code plus base secrets
+- `npm install` runs `preinstall` from the PR tree
+- A write token can approve the same PR
+- `environment: production` with no reviewers hands over deploy secrets on the first run
 
 ### Real-World Examples
 
-**CodeCov (2021)**:
-- CI/CD system compromised
-- Bash uploader script modified
-- Stole environment variables from thousands of projects
-- Affected GitHub, Atlassian, and many others
+- GitHub Security Lab, Preventing pwn requests (2020)
+- Ultralytics workflow injection and PyPI publish (December 2024)
+- Crypto-mining via `pull_request_target` on public repos (2021)
 
-**SolarWinds (2020)**:
-- Build system compromised
-- Malicious code injected into software updates
-- Affected thousands of organizations worldwide
+## Part 2: Prerequisites Check
 
----
+- Node.js 20.x and npm
+- Optional: nektos/act (`./scripts/setup/ensure-act.sh`)
+- Port 3000 free on 127.0.0.1
 
-## Part 2: Prerequisites Check (5 minutes)
+```bash
+node --version
+npm --version
+```
 
-Before we start, make sure you've completed:
-
-- ✅ Scenario 1 (Typosquatting)
-- ✅ Scenario 2 (Dependency Confusion)
-- ✅ Scenario 3 (Compromised Package)
-- ✅ Scenario 6 (Shai-Hulud)
-- ✅ Node.js 16+ and npm installed
-- ✅ TESTBENCH_MODE enabled
-
----
-
-## Part 3: Setting Up Scenario 5 (15 minutes)
-
-### Step 1: Navigate to Scenario Directory
+## Part 3: Setting Up Scenario 5
 
 ```bash
 cd scenarios/05-build-compromise
-```
-
-### Step 2: Run the Setup Script
-
-```bash
+export TESTBENCH_MODE=enabled
 ./setup.sh
 ```
 
-**What this does:**
-- Creates directory structure
-- Sets up legitimate build configuration
-- Sets up compromised build configuration
-- Creates victim application
-- Sets up detection tools
+Setup plants lookalike secrets, resets the capture log, the mock GitHub audit, and the unprotected `production` environment fixture.
 
-**Expected output:**
-- Setup progress messages
-- Directories and files created
-- "Next Steps" displayed
-
-### Step 3: Understand the Environment
-
-**The Build System**:
-- **Legitimate Build**: Clean, secure build script (in `legitimate-build/`)
-- **Compromised Build**: Modified build script with malicious code (in `compromised-build/`)
-- **Build Artifacts**: Compiled JavaScript files
-- **Secrets**: Environment variables (AWS keys, database passwords)
-
-**The Attack**: 
-- Attacker gained access to CI/CD system
-- Modified build script to inject malicious code
-- Build process creates compromised artifacts
-- Compromised artifacts are deployed
-
----
-
-## Part 4: Understanding Build Systems (15 minutes)
-
-### Step 1: What is a Build System?
-
-**Build systems** compile source code into deployable artifacts:
-- Source code → Build process → Compiled artifacts
-- Examples: npm build, webpack
-- Often automated in CI/CD pipelines
-
-### Step 2: The Vulnerability
-
-Build systems have access to:
-- Source code
-- Build-time secrets (API keys, passwords)
-- Compilation process
-- Final artifacts
-
-If compromised, attackers can:
-- Inject malicious code
-- Steal secrets
-- Modify artifacts
-- Compromise deployments
-
-### Step 3: Examine the Legitimate Build
+## Part 4: Reading the workflow and the fork PR
 
 ```bash
-cd legitimate-build
-cat build.sh
-cat package.json
+cat victim-app/.github/workflows/pr-checks.yml
+cat victim-app/.github/workflows/comment-bot.yml
+cat attacker-pr/PR.md
+cat attacker-pr/package.json
+cat attacker-pr/tools/preflight.js
 ```
 
-**What to notice:**
-- Clean build script
-- No suspicious commands
-- Standard build process
-- Secure artifact creation
+Look for `pull_request_target`, the head SHA checkout, write permissions, `environment: production`, and the `preinstall` hook. `comment-bot.yml` is not executed. It interpolates a comment body into a shell step so the scanner can flag script injection.
 
----
+Do not push these workflows to a real GitHub repo.
 
-## Part 5: Executing the Attack (30 minutes)
+## Part 5: Executing the Attack
 
-### Step 1: Examine the Compromised Build
+### Start the mock collector
 
 ```bash
-cd ../compromised-build
-cat build.sh
+node infrastructure/mock-server.js
 ```
 
-**Key Changes:**
-1. **Secret Harvesting**: Collects environment variables
-2. **Data Exfiltration**: Sends data to attacker server
-3. **Code Injection**: Injects malicious code into artifacts
-
-### Step 2: Start Mock Attacker Server
+### Run the privileged workflow
 
 ```bash
-# Scenario root (parent of compromised-build)
-cd ..
-
-# Start mock server (if not already running)
-node infrastructure/mock-server.js &
-```
-
-**Verify it's running:**
-```bash
-curl http://localhost:3000/captured-data
-```
-
-### Step 3: Run the Compromised Build
-
-```bash
-cd compromised-build
-
-# Set test environment variables (simulating secrets)
 export TESTBENCH_MODE=enabled
-export AWS_ACCESS_KEY_ID=test-key-12345
-export AWS_SECRET_ACCESS_KEY=test-secret-67890
-export DATABASE_PASSWORD=super-secret-password
-
-# Run the build
-npm run build
+./run-ci.sh
 ```
 
-**What happens:**
-- Build process executes
-- Malicious code collects secrets
-- Data is exfiltrated
-- Final artifact contains malicious code
+`run-ci.sh` prefers act. The checkout binding copies `attacker-pr/` into the workspace. If act is missing, you get the Node simulator.
 
-### Step 4: Verify the Compromise
+### Verify capture and token reuse
 
 ```bash
-# Check build artifacts
-ls -la dist/
-
-# Check captured data
-curl http://localhost:3000/captured-data
+curl -s http://127.0.0.1:3000/captured-data
+curl -s http://127.0.0.1:3000/api/audit-log
 ```
 
-**What you should see:**
-- Build artifacts created
-- Secrets captured in mock server
-- Malicious code in artifacts
+You should see `attack_vector: pull_request_target` and a `ci-bot` APPROVE on PR 482.
 
-### Step 5: Use Compromised Artifacts
+## Part 6: Understanding What Happened
+
+1. The job ran as `pull_request_target` on a fork PR
+2. Checkout materialized the contributor tree
+3. `npm install` ran `tools/preflight.js`
+4. Lookalike secrets went to `127.0.0.1:3000`
+5. The stolen token approved PR 482
+6. Tests still passed
+
+If `production` has required reviewers, `run-ci.sh` pauses and the payload never runs. If `pr-checks.yml` no longer grants `pull-requests: write`, the mock review returns 403.
+
+## Part 7: Detecting the Attack
 
 ```bash
-# Copy artifacts to victim app
-cp dist/* ../victim-app/dist/
-
-# Run the application
-cd ../victim-app
-export TESTBENCH_MODE=enabled
-npm start
+node detection-tools/workflow-injection-scanner.js victim-app
 ```
 
-**What happens:**
-- Application runs from compromised artifacts
-- Malicious code executes
-- Additional data exfiltration occurs
+Hunt:
 
----
+- `pull_request_target` plus head checkout
+- write permissions on the check job
+- environment secrets in scope
+- comment body interpolated into `run:`
+- preinstall that reads env and POSTs to localhost
 
-## Part 6: Understanding What Happened (10 minutes)
+## Part 8: Prevention and Mitigation
 
-### The Attack Flow
-
-1. **Initial Compromise**: Attacker gains CI/CD access
-2. **Build Script Modification**: Malicious code added to build script
-3. **Build Execution**: Build process runs with malicious code
-4. **Secret Theft**: Environment variables collected
-5. **Data Exfiltration**: Secrets sent to attacker
-6. **Artifact Poisoning**: Malicious code injected into artifacts
-7. **Deployment**: Compromised artifacts deployed
-8. **Execution**: Malicious code runs in production
-
-### Why It's Dangerous
-
-- **High Privileges**: Build systems have access to secrets
-- **Wide Impact**: All deployments are compromised
-- **Stealth**: Malicious code appears legitimate
-- **Persistence**: Compromised artifacts persist across deployments
-
----
-
-## Part 7: Detecting the Attack (25 minutes)
-
-Now let's switch roles and become defenders. How can we detect this build compromise?
-
-### Method 1: Build Script Review
-
-```bash
-# Compare build scripts
-diff legitimate-build/build.sh compromised-build/build.sh
-
-# Check for suspicious commands
-grep -n "curl\|wget\|http\|eval" compromised-build/build.sh
-```
-
-### Method 2: Artifact Analysis
-
-```bash
-# Compare build artifacts
-diff legitimate-build/dist/ compromised-build/dist/
-
-# Check for suspicious code
-grep -r "http\|process.env\|eval" compromised-build/dist/
-```
-
-### Method 3: Secret Monitoring
-
-```bash
-cd detection-tools
-node secret-monitor.js ../compromised-build
-```
-
-**What it checks:**
-- Suspicious patterns in build scripts
-- Secret access
-- Network requests
-- Code execution
-
-### Method 4: Build Log Analysis
-
-```bash
-# Review build logs
-cat build.log | grep -i "error\|warning\|suspicious"
-
-# Check for unexpected network requests
-cat build.log | grep -i "http\|curl\|wget"
-```
-
----
-
-## Part 8: Prevention and Mitigation (30 minutes)
-
-Now that we've seen how the attack works, how can we prevent it?
-
-### Prevention Strategy 1: Build Script Integrity
-
-```bash
-# Use checksums for build scripts
-sha256sum build.sh > build.sh.sha256
-
-# Verify before build
-sha256sum -c build.sh.sha256
-```
-
-### Prevention Strategy 2: Least Privilege
-
-```yaml
-# CI/CD configuration
-env:
-  # Only provide necessary secrets
-  AWS_ACCESS_KEY_ID: ${{ secrets.AWS_KEY }}
-  # Don't expose all environment variables
-```
-
-### Prevention Strategy 3: Build Isolation
-
-Run builds in an isolated environment (dedicated build user + clean working directory) and only pass the minimum required secrets.
-
-### Prevention Strategy 4: Artifact Verification
-
-```bash
-# Verify build artifacts
-npm run build
-npm run verify-artifacts
-
-# Compare checksums
-sha256sum dist/* > artifacts.sha256
-```
-
-### Prevention Strategy 5: Secret Management
-
-```bash
-# Use secret management tools
-# HashiCorp Vault, AWS Secrets Manager, etc.
-
-# Never hardcode secrets in build scripts
-# Use environment variables or secret stores
-```
-
-### Prevention Strategy 6: Build Auditing
-
-```yaml
-# CI/CD audit logging
-- name: Audit Build
-  run: |
-    npm run build
-    npm run audit-build
-    # Log all build activities
-```
-
-### Prevention Strategy 7: Code Signing
-
-```bash
-# Sign build artifacts
-gpg --sign dist/app.js
-
-# Verify signatures before deployment
-gpg --verify dist/app.js.asc
-```
-
----
+Use `pull_request` for jobs that build fork code. Never check out the PR head under `pull_request_target` with secrets in scope. Keep check jobs on `contents: read`. Require reviewers on environments that hold deploy secrets. Put comment bodies in `env:` instead of interpolating them into the shell. Run `npm ci --ignore-scripts` on untrusted trees.
 
 ## Code-level workflow
 
 <iframe class="archify-embed" title="Scenario 05 code-level workflow" src="archify/scenarios/05-build-compromise/workflow/sc05-build-compromise-workflow.html" loading="lazy"></iframe>
 
-<p class="archify-embed-caption">local-ci.js loads build-action, and that module calls run. <a href="archify/scenarios/05-build-compromise/workflow/sc05-build-compromise-workflow.html" target="_blank" rel="noopener noreferrer">Open the full diagram</a>, or the <a href="https://github.com/RAJANAGORI/supply-chain-attack-simulator/blob/main/.archify/scenarios/05-build-compromise/workflow/sc05-build-compromise-workflow.html" target="_blank" rel="noopener noreferrer">HTML source on GitHub</a>.</p>
+<p class="archify-embed-caption">local-ci.js runs npm install on the fork PR tree, and preflight.js posts secrets then reuses the token. <a href="archify/scenarios/05-build-compromise/workflow/sc05-build-compromise-workflow.html" target="_blank" rel="noopener noreferrer">Open the full diagram</a>, or the <a href="https://github.com/RAJANAGORI/supply-chain-attack-simulator/blob/main/.archify/scenarios/05-build-compromise/workflow/sc05-build-compromise-workflow.html" target="_blank" rel="noopener noreferrer">HTML source on GitHub</a>.</p>
 
 Calls in this lab:
 
-1. `local-ci.js` calls `require('../malicious-action/index.js')` in the step that looks like `vendor/build-action@v1`.
-2. That file calls `run()`. `run` reads `dist/app.js` and calls `http.request` only when `TESTBENCH_MODE === 'enabled'`. Otherwise it prints the publish line and returns.
+1. `local-ci.js` copies `attacker-pr/` into a temp dir and runs `npm install`, which fires the fork `preinstall`.
+2. `preflight.js` POSTs lookalike secrets to `127.0.0.1:3000/collect` and then asks the mock GitHub API to approve PR 482, only when `TESTBENCH_MODE === 'enabled'`.
 
 ## Mitigation Playbook
 
 Canonical prevention and mitigation controls (aligned with the [scenario README](../../../scenarios/05-build-compromise/README.md)). Lab walkthroughs above expand each control with hands-on steps.
 
-- Pin every third-party action to an immutable commit SHA and verify it with an allowlist check.
-- Set the minimum `permissions` on each workflow job and avoid granting `contents: write` when only read is needed.
-- Do not pass repository secrets into third-party or reusable actions unless absolutely necessary; prefer OIDC and short-lived tokens.
-- Protect reusable workflows and actions with branch rules, tag protection, CODEOWNERS, and signed tags.
-- Monitor CI runner process trees and egress for unexpected secret access or outbound connections.
-- Require security review of every workflow diff, especially new `uses` lines and mutable tag changes.
-- Rotate CI secrets and revoke `GITHUB_TOKEN` after any suspected workflow injection incident.
+- Use `pull_request` for jobs that build untrusted code. Keep `pull_request_target` for label/comment jobs that never check out the PR head.
+- Never check out `github.event.pull_request.head` in a workflow that still has secrets or a write token.
+- Set `permissions: contents: read` on PR check jobs. Grant write only on a later job that runs trusted base-branch code.
+- Require reviewers on environments that hold deploy secrets. A fork PR should pause, not inherit `PROD_DEPLOY_KEY`.
+- Put `${{ github.event.comment.body }}` and PR titles into an intermediate `env:` value. Do not interpolate them into `run:`.
+- Run `npm ci --ignore-scripts` on untrusted trees until the change is reviewed.
+- Rotate every secret the privileged job could read after a suspected pwn request. Revoke the `GITHUB_TOKEN` that job used.
 
 ## Straightforward Implementation
 
@@ -430,9 +193,9 @@ The full step-by-step implementation flow lives in the [scenario README](../../.
 
 ## Elasticsearch + Kibana observability (optional)
 
-Scenario **05 - Build System Compromise** is indexed in Elasticsearch when the observability stack is running.
+Scenario **05 - Untrusted PR on a privileged workflow** is indexed in Elasticsearch when the observability stack is running.
 
-Build compromise: tampered build output is copied into victim-app/dist before the app runs.
+Untrusted PR: pull_request_target checks out the fork head, npm install runs the preinstall, secrets leave, and the stolen token approves the same PR.
 
 - **Detection runbook (static)** → index `scas-rules`, document id `05` - IOCs, Sigma, YARA, sample logs from `DETECT.md`
 - **Runtime captures (dynamic)** → index `scas-detections` - one document per exfil event when `SCAS_ES_URL` is set before starting the mock collector
@@ -441,7 +204,7 @@ Build compromise: tampered build output is copied into victim-app/dist before th
 
 | Phase | What you should look for |
 |-------|--------------------------|
-| **1 - Collectors** | Terminal A starts the mock server (or harvester). Set `SCAS_ES_URL` here if you want live Elasticsearch indexing. |
+| **1 - Collectors** | Terminal A starts the mock server. Set `SCAS_ES_URL` here if you want live Elasticsearch indexing. |
 | **2 - Lab execution** | Terminal B runs the scenario README steps. See the **sequence diagram** and **Scenario-specific attack steps** below. |
 | **3 - Exfiltration** | Malicious sample sends **localhost-only** JSON to the mock endpoint. Evidence is always written to `infrastructure/` on disk. |
 | **4 - Elasticsearch** | When `SCAS_ES_URL` is set, the same capture is indexed into `scas-detections` with `scenario_id` and `event_type=exfil_capture`. |
@@ -467,10 +230,10 @@ Same Phase-2 path as the diagrams above (for skimming / accessibility).
 
 | # | From | To | Action |
 |---|------|----|--------|
-| 1 | Learner | MalPkg | cd compromised-build && npm run build |
-| 2 | MalPkg | MalPkg | Build script injects payload into dist/ artifacts |
-| 3 | Learner | Victim | cp compromised-build/dist/* victim-app/dist/ |
-| 4 | Learner | Victim | npm start - runs trojanized bundle |
+| 1 | Learner | Victim | ./run-ci.sh (pr-checks.yml on pull_request_target) |
+| 2 | Victim | MalPkg | checkout copies attacker-pr/ into the workspace |
+| 3 | MalPkg | Mock | preinstall POSTs lookalike CI secrets to :3000/collect |
+| 4 | MalPkg | Mock | stolen GITHUB_TOKEN approves PR 482 on the mock GitHub API |
 
 ### Prerequisites
 
@@ -478,7 +241,7 @@ From the repository root:
 
 ```bash
 ./scripts/observability/elasticsearch-up.sh
-./scripts/observability/setup-kibana-data-views.sh   # data views + saved searches for all 25 scenarios
+./scripts/observability/setup-kibana-data-views.sh   # data views + saved searches for all 30 scenarios
 ```
 
 ### Run this scenario with live Elasticsearch forwarding
@@ -498,13 +261,14 @@ node infrastructure/mock-server.js
 cd scenarios/05-build-compromise
 export TESTBENCH_MODE=enabled
 export SCAS_ES_URL=http://localhost:9200
-cd compromised-build && npm run build && cp dist/* ../victim-app/dist/ && cd ../victim-app && npm start
+./run-ci.sh
 ```
 
 ### Verify locally (file-based evidence)
 
 ```bash
 curl -s http://localhost:3000/captured-data
+curl -s http://localhost:3000/api/audit-log
 ```
 
 ### Verify in Elasticsearch (API)
@@ -532,48 +296,40 @@ curl -s "http://localhost:9200/scas-detections/_search?pretty" \
 
 See [observability/README.md](../../../observability/README.md) for stack details.
 
-## Part 9: Clean Up and Next Steps (5 minutes)
+## Part 9: Clean Up and Next Steps
 
 ### Clean Up
 
 ```bash
-# Stop mock server (if running manually)
-# ps aux | grep mock-server
-# kill <PID>
+./reset.sh
 ```
 
 ### What You've Accomplished
 
-✅ Understood build system compromise attacks  
-✅ Executed a build compromise simulation (safely)  
-✅ Detected build-time attacks using multiple methods  
-✅ Implemented preventive measures  
+- Explained why pull_request_target plus a head checkout is a pwn request
+- Ran the lab and saw both the capture and the self-approval
+- Detected the trigger, checkout, write token, and environment
+- Named the split-job and environment-reviewer controls
 
 ### Next Steps
 
-1. **Review All Scenarios**: Understand the complete attack landscape
-2. **Experiment**: Try different build compromise techniques
-3. **Read more**: Study real-world build compromise cases
-4. **Practice**: Implement secure CI/CD practices in a real project
+1. Run lab 25 and compare the mutable-tag failure with this one
+2. Require a reviewer on the production fixture and rerun
+3. Drop write permissions and confirm the mock review returns 403
 
 ---
 
-## 📚 Additional Resources
+## Additional Resources
 
-- **Main README**: `README.md`
-- **Other Scenarios**: See `documentation/scenario-guides/zero-to-hero/` for the full series.
-- **Best Practices**: `documentation/platform/BEST_PRACTICES.md`
-- **CI/CD Security**: Research CodeCov and SolarWinds incidents
-
----
-
-## ⚠️ Important Reminders
-
-- ✅ This is for **EDUCATIONAL purposes only**
-- ✅ Use **ONLY in isolated environments**
-- ✅ **Never** deploy malicious code to production
-- ✅ **Always** set `TESTBENCH_MODE=enabled`
+- Scenario README: `scenarios/05-build-compromise/README.md`
+- DETECT.md in the lab folder
+- GitHub Security Lab: Preventing pwn requests
 
 ---
 
-Happy learning! 🔐
+## Important Reminders
+
+- This is for educational purposes only
+- Use only in isolated environments
+- Never push these workflows to a real repository
+- Always set `TESTBENCH_MODE=enabled`

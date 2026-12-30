@@ -12,7 +12,7 @@ Guide: [Zero-to-Hero Scenario 25](https://simulator.rajanagori.in/guide.html?p=s
 | Lab topology | [`architecture/sc25-compromised-github-action-architecture.html`](architecture/sc25-compromised-github-action-architecture.html) | Control Center, ci.yml workflow, force-pushed checkout@v3 action, CI secrets, mock server, optional Floci |
 | Attack sequence | [`sequence/sc25-compromised-github-action-sequence.html`](sequence/sc25-compromised-github-action-sequence.html) | CI run → uses action@v3 → scan env secrets → POST to C2 → decoy output |
 
-Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were re-finalized with Archify **3.2.0** (showcase validate, deliver, check, browser-check). Perceptual screenshot review was not requested. 3.2.0 receipts live under each folder's `review-3.2.0/`.
+Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were re-finalized with Archify **3.5.0** (showcase validate, deliver, check, browser-check). Perceptual screenshot review was not requested. 3.5.0 receipts live under each folder's `review-3.5.0/`.
 
 Candidates live next to each HTML as `candidate.json` if you need to re-render.
 
@@ -202,4 +202,4 @@ node "$ARCHIFY" finalize sequence \
   --repo-root . --quality showcase --json
 ```
 
-This completes the Archify 3.2.0 architecture + sequence diagram set for scenarios 21-25.
+This completes the Archify 3.5.0 architecture + sequence diagram set for scenarios 21-25.

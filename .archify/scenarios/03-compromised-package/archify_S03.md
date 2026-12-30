@@ -12,7 +12,7 @@ Guide: [Zero-to-Hero Scenario 03](https://simulator.rajanagori.in/guide.html?p=s
 | Lab topology | [`architecture/sc03-compromised-package-architecture.html`](architecture/sc03-compromised-package-architecture.html) | Control Center, victim app, v2.5.3 legit, v2.5.4 compromised, mock C2, capture |
 | Attack sequence | [`sequence/sc03-compromised-package-sequence.html`](sequence/sc03-compromised-package-sequence.html) | Before (clean validation) → after (validation + hidden exfiltration) |
 
-Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were finalized with Archify **3.2.0** (showcase validate, deliver, check, browser-check). Perceptual screenshot review was not requested. 3.2.0 receipts live under each folder.
+Open the HTML in a browser. Dark/light theme and source links are built in. Both diagrams were finalized with Archify **3.5.0** (showcase validate, deliver, check, browser-check). Perceptual screenshot review was not requested. 3.5.0 receipts live under each folder.
 
 Candidates live next to each HTML as `candidate.json` if you need to re-render.
 

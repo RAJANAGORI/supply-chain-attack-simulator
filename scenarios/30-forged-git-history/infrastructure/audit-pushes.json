@@ -1,0 +1,11 @@
+{
+  "pushes": [
+    {
+      "event": "git.push",
+      "ref": "refs/heads/main",
+      "received_at": "2026-12-30T14:47:43Z",
+      "actor": "random-user",
+      "note": "Server-side receive time. Git author date is not this field."
+    }
+  ]
+}

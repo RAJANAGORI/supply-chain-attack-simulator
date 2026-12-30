@@ -35,7 +35,7 @@ The clock below is the T+ shown on the Classroom page. Wall time and T+ line up,
 | 14 | Ask for the answer, then let Eng click it. | Short argument is fine. The goto jumps to `detect`. |
 | 18 | Ask Eng to open the collector capture and read the field names, never values. | Comms and Legal check the card for `decision-notify-typosquat` and answer it. |
 | 22 | Stop. Ask each seat for one action in the next 10 minutes. | IC picks owners. Write them on the board. |
-| 30 | Press **Release next inject**. Read the Dependabot CI workflow diff. | Eng looks at lab 05 (or just the diff). Legal: do we owe anyone notice because CI secrets might be in scope? |
+| 30 | Press **Release next inject**. Read the fork PR that ran on pull_request_target. | Eng looks at lab 05 (or just the PR). Legal: do we owe anyone notice because CI secrets might be in scope? |
 | 40 | Press **+5 min** twice if the room is still arguing, otherwise skip. | Comms drafts a 3-line internal update. Read it aloud. |
 | 55 | Press **Release next inject**. Read the mirror hash divergence. | This is persistence. IC decides: eviction plan or keep watching? Eng names the control that would have caught it (hash pinning, scoped registry). |
 | 60 | Press **Freeze & discuss**. Open the Campaign page. | Debrief against the remediation checklist and the campaign debrief text. |

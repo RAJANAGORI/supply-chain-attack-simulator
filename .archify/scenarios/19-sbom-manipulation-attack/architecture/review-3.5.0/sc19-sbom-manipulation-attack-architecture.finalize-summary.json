@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/19-sbom-manipulation-attack/architecture/candidate.json",
+    "sha256": "34c1220bb7490138796e22df9d907d9838cb64a40a9898917b8b7d8fa8300127",
+    "bytes": 8807
+  },
+  "artifact": {
+    "path": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/19-sbom-manipulation-attack/architecture/sc19-sbom-manipulation-attack-architecture.html",
+    "sha256": "1ff952dd025d25faf6173cb5eed0e6987dd9bb56b515891ff36da734134bd4a5",
+    "bytes": 875579
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [
+    {
+      "code": "architecture/outline-run",
+      "severity": "warning",
+      "message": "The \"create truth oracle\" line runs 12 px from the left edge of \"127.0.0.1 lab only\" for 32 px (closest of 2 runs).",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 1,
+        "id": "setup-plants-truth",
+        "from": "setup",
+        "to": "truth-oracle",
+        "path": "/connections/1"
+      },
+      "evidence": {
+        "runs": [
+          {
+            "frameLabel": "127.0.0.1 lab only",
+            "frameKind": "region",
+            "frameIndex": 0,
+            "side": "left",
+            "segmentIndex": 2,
+            "distancePx": 12,
+            "overlapLengthPx": 32
+          },
+          {
+            "componentId": "setup",
+            "side": "bottom",
+            "segmentIndex": 1,
+            "distancePx": 24,
+            "overlapLengthPx": 41.47999999999999
+          }
+        ],
+        "thresholdPx": 24,
+        "minimumOverlapPx": 12
+      },
+      "supportedFixes": [
+        "If the line is hard to follow, leave more space between the cards you can move."
+      ]
+    },
+    {
+      "code": "architecture/outline-run",
+      "severity": "warning",
+      "message": "The \"npm install + run\" line runs 24 px from the bottom edge of \"victim-app\" for 66 px (closest of 2 runs).",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 2,
+        "id": "ui-install",
+        "from": "control-center",
+        "to": "victim-app",
+        "path": "/connections/2"
+      },
+      "evidence": {
+        "runs": [
+          {
+            "componentId": "victim-app",
+            "side": "bottom",
+            "segmentIndex": 1,
+            "distancePx": 24,
+            "overlapLengthPx": 66
+          },
+          {
+            "componentId": "control-center",
+            "side": "bottom",
+            "segmentIndex": 1,
+            "distancePx": 24,
+            "overlapLengthPx": 55.480000000000004
+          }
+        ],
+        "thresholdPx": 24,
+        "minimumOverlapPx": 12
+      },
+      "supportedFixes": [
+        "If the line is hard to follow, leave more space between the cards you can move."
+      ]
+    },
+    {
+      "code": "architecture/outline-run",
+      "severity": "warning",
+      "message": "The \"POST sbom-exfil\" line runs 10 px from the bottom edge of \"TESTBENCH_MODE=enabled\" for 21.2 px.",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 6,
+        "id": "gen-exfils",
+        "from": "sbom-gen",
+        "to": "mock-c2",
+        "path": "/connections/6"
+      },
+      "evidence": {
+        "runs": [
+          {
+            "frameLabel": "TESTBENCH_MODE=enabled",
+            "frameKind": "security-group",
+            "frameIndex": 1,
+            "side": "bottom",
+            "segmentIndex": 1,
+            "distancePx": 10,
+            "overlapLengthPx": 21.200000000000045
+          }
+        ],
+        "thresholdPx": 24,
+        "minimumOverlapPx": 12
+      },
+      "supportedFixes": [
+        "If the line is hard to follow, leave more space between the cards you can move."
+      ]
+    },
+    {
+      "code": "architecture/outline-run",
+      "severity": "warning",
+      "message": "The \"optional PutObject\" line runs 3 px from the top edge of \"Omitted dependency\" for 70 px (closest of 2 runs).",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 8,
+        "id": "optional-floci",
+        "from": "sbom-gen",
+        "to": "floci",
+        "path": "/connections/8"
+      },
+      "evidence": {
+        "runs": [
+          {
+            "componentId": "omitted-dep",
+            "side": "top",
+            "segmentIndex": 1,
+            "distancePx": 3,
+            "overlapLengthPx": 70
+          },
+          {
+            "componentId": "floci",
+            "side": "left",
+            "segmentIndex": 2,
+            "distancePx": 24,
+            "overlapLengthPx": 18
+          }
+        ],
+        "thresholdPx": 24,
+        "minimumOverlapPx": 12
+      },
+      "supportedFixes": [
+        "If the line is hard to follow, leave more space between the cards you can move."
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 4,
+    "shown": 4,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/19-sbom-manipulation-attack/architecture/review-3.5.0/sc19-sbom-manipulation-attack-architecture.finalize.json",
+    "summaryReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/19-sbom-manipulation-attack/architecture/review-3.5.0/sc19-sbom-manipulation-attack-architecture.finalize-summary.json",
+    "browserCheckReceipt": "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/19-sbom-manipulation-attack/architecture/review-3.5.0/sc19-sbom-manipulation-attack-architecture.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "71a87109b510ca824ad5077975365ea4659c6597",
+    "count": 9
+  },
+  "codeAnalysisOffer": {
+    "action": "offer-code-analysis",
+    "reason": "Archify’s built-in Architecture Diagnosis adds component findings, a radial star map, and a rotatable 3D view of repository dependencies.",
+    "instruction": "Use the referenced pitch once per repository and wait for consent before starting.",
+    "dependencies": "installed",
+    "diagramButton": true,
+    "quality": "showcase",
+    "start": {
+      "argv": [
+        "/Users/rajanagori/.nvm/versions/node/v22.15.0/bin/node",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.agents/skills/archify/bin/archify.mjs",
+        "start",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator",
+        "--ir",
+        "/Users/rajanagori/Documents/vault/Projects/supply-chain-attack-simulator/.archify/scenarios/19-sbom-manipulation-attack/architecture/candidate.json",
+        "--quality",
+        "showcase"
+      ]
+    },
+    "reference": "references/delivery-contract.md#architecture-diagnosis-offer"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.5.0",
+    "availableVersion": "3.5.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-30T15:18:00.019Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2462,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "routesOverSuggestedBends": 2
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [],
+      "detours": [
+        {
+          "relationship": {
+            "id": "setup-plants-truth",
+            "from": "setup",
+            "to": "truth-oracle",
+            "label": "create truth oracle",
+            "collectionIndex": 1,
+            "artifactIndex": 2
+          },
+          "bends": 3,
+          "stretch": 1.314
+        },
+        {
+          "relationship": {
+            "id": "optional-floci",
+            "from": "sbom-gen",
+            "to": "floci",
+            "label": "optional PutObject",
+            "collectionIndex": 8,
+            "artifactIndex": 9
+          },
+          "bends": 3,
+          "stretch": 1
+        }
+      ],
+      "truncated": false
+    },
+    "hints": [
+      "setup → truth-oracle needs 3 bends. If the detour is confusing, move node setup or truth-oracle to align their centers on one row or column.",
+      "sbom-gen → floci needs 3 bends. If the detour is confusing, move node sbom-gen or floci to align their centers on one row or column."
+    ],
+    "repair": "Trace each path to its arrowhead at desktop size. Keep clear paths and user-fixed geometry. Only if a path is hard to follow in an editable draft, try one placement repair from references/architecture-layout-repair.md and rerun finalize."
+  }
+}
