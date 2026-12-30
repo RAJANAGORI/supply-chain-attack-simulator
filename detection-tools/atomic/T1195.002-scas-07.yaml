@@ -18,9 +18,7 @@ atomic_tests:
         trap 'kill ${mock_pid}' EXIT
         sleep 1
         cd victim-app
-        rm -rf node_modules package-lock.json
         npm install
-        cp -r ../compromised-packages/data-processor node_modules/data-processor
-        node node_modules/data-processor/postinstall.js
+        bash ../swap-transitive.sh
         npm start
         curl -sf http://127.0.0.1:3000/captured-data
