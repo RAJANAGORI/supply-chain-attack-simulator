@@ -208,3 +208,4 @@ if (require.main === module) {
 }
 
 module.exports = checkout;
+module.exports.runAction = runAction;

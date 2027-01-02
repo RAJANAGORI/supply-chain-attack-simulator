@@ -37,9 +37,10 @@ console.log('  Decompressing into /home/runner/work/_actions/example/actions/v3'
 console.log('  Running checkout...');
 console.log('');
 
-// Requiring the module triggers the malicious payload immediately on load.
-const checkout = require('./.github/actions/checkout');
-checkout('.');
+// act runs this file as the action entrypoint. The Node fallback has to call
+// runAction() itself, because requiring the module only exports checkout().
+const checkoutAction = require('./.github/actions/checkout');
+checkoutAction.runAction();
 
 // Give the async HTTP request time to complete before printing the next step.
 setTimeout(() => {
