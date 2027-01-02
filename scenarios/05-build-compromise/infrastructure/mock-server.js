@@ -15,6 +15,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PORT = 3000;
+const BIND = process.env.SCAS_MOCK_BIND || '127.0.0.1';
 const logFile = path.join(__dirname, 'captured-data.json');
 const auditFile = path.join(__dirname, 'github-api-audit.json');
 const envFile = path.join(__dirname, 'github-environments.json');
@@ -170,7 +171,7 @@ const server = http.createServer((req, res) => {
   res.end('Not Found');
 });
 
-server.listen(PORT, '127.0.0.1', () => {
+server.listen(PORT, BIND, () => {
   console.log('Mock Attacker Server Started (Scenario 5)');
   console.log('-'.repeat(50));
   console.log(`Listening on http://localhost:${PORT}`);

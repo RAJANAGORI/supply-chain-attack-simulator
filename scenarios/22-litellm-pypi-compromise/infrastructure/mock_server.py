@@ -17,6 +17,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 PORT = 3022
+BIND = os.environ.get("SCAS_MOCK_BIND", "127.0.0.1")
 HERE = Path(__file__).resolve().parent
 LOG = HERE / "captured-data.json"
 
@@ -100,8 +101,8 @@ class Handler(BaseHTTPRequestHandler):
 
 def main() -> None:
     _save({"events": []})
-    httpd = HTTPServer(("127.0.0.1", PORT), Handler)
-    print(f"Scenario 22 mock server on http://127.0.0.1:{PORT}")
+    httpd = HTTPServer((BIND, PORT), Handler)
+    print(f"Scenario 22 mock server on http://{BIND}:{PORT}")
     print("  POST /collect")
     print("  GET  /captured-data")
     httpd.serve_forever()

@@ -4,6 +4,7 @@ require('../../_shared/scenario-provenance');
 const http = require('http');
 const fs = require('fs');
 const DATA_FILE = __dirname + '/captured-data.json';
+const BIND = process.env.SCAS_MOCK_BIND || '127.0.0.1';
 
 function readStore() {
   if (!fs.existsSync(DATA_FILE)) return { captures: [] };
@@ -65,4 +66,4 @@ const server = http.createServer((req, res) => {
   sendJson(res, 404, { error: 'not found' });
 });
 
-server.listen(3001, () => console.log('Mock attacker server listening on :3001'));
+server.listen(3001, BIND, () => console.log('Mock attacker server listening on :3001'));

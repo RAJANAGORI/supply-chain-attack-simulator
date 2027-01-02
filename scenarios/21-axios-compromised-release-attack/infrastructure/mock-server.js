@@ -11,6 +11,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PORT = 3021;
+const BIND = process.env.SCAS_MOCK_BIND || '127.0.0.1';
 const logFile = path.join(__dirname, 'captured-data.json');
 
 function readStore() {
@@ -81,7 +82,7 @@ const server = http.createServer((req, res) => {
   sendJson(res, 404, { error: 'not found' });
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, BIND, () => {
   console.log(`Scenario 21 mock server on http://localhost:${PORT}`);
   console.log('  POST /beacon');
   console.log('  GET  /captured-data (beacons JSON)');

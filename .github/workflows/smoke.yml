@@ -25,6 +25,14 @@ jobs:
         with:
           python-version: 3.11.9
 
+      - name: Install workspace dependencies
+        run: npm ci
+
+      - name: Control plane typecheck and tests
+        run: |
+          npm run typecheck -w @scas/control-plane
+          npm test -w @scas/control-plane
+
       - name: Check public info consistency
         run: node scripts/docs/check-info-consistency.js
 
@@ -33,6 +41,9 @@ jobs:
 
       - name: Check ES forward hooks in mocks and setup.sh
         run: node scripts/docs/check-es-forward-hooks.js
+
+      - name: Check hygiene invariants
+        run: node scripts/docs/check-hygiene.js
 
       - name: Check lesson.yaml files
         run: node scripts/docs/check-lesson-yaml.js

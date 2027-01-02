@@ -13,183 +13,61 @@ async function api<T>(path: string, init?: RequestInit): Promise<T> {
   return res.json() as Promise<T>;
 }
 
-export type LessonAudience = 'attack' | 'detect' | 'both';
+import {
+  CLASSROOM_ROLES,
+  LESSON_MODES,
+  type ClassroomRole,
+  type DecisionChoice,
+  type DecisionEffect,
+  type DecisionResult,
+  type DiffWorkbenchFile,
+  type DiffWorkbenchFileStatus,
+  type DiffWorkbenchPayload,
+  type LessonAudience,
+  type LessonDecision,
+  type LessonDefinition,
+  type LessonDiffWorkbench,
+  type LessonDrill,
+  type LessonMode,
+  type LessonModes,
+  type LessonPrTriage,
+  type LessonQuizQuestion,
+  type LessonReversal,
+  type LessonReversalVariant,
+  type LessonStep,
+  type LessonTriagedPR,
+  type LessonVerify,
+  type ProgressState,
+  type ScenarioProgressEntry,
+} from '../../../control-plane/src/registry/lesson-types';
 
-export type LessonVerify =
-  | { type: 'exit-zero' }
-  | { type: 'service-listening' }
-  | { type: 'capture-count'; min: number };
-
-export interface LessonStep {
-  id: string;
-  registry: string | null;
-  audience: LessonAudience;
-  title: string;
-  teaching: string;
-  hint?: string;
-  verify: LessonVerify;
-}
-
-/** Where a decision choice sends the learner. */
-export interface DecisionEffect {
-  /** Step id to jump to when this choice is picked. */
-  goto?: string;
-  /** Points delta for this choice (negative = wrong path). */
-  score?: number;
-  /** Flag keys set on progress (stored in flags[]). */
-  flag?: string | string[];
-  /** Shown to the learner immediately after choosing. */
-  feedback?: string;
-}
-
-/** A single choice button inside a LessonDecision. */
-export interface DecisionChoice {
-  /** Unique within this decision block. */
-  id: string;
-  /** Shown as a button label. */
-  label: string;
-  /** Where this choice leads. */
-  effects: DecisionEffect;
-}
-
-export const CLASSROOM_ROLES = ['IC', 'Eng', 'Comms', 'Legal'] as const;
-export type ClassroomRole = (typeof CLASSROOM_ROLES)[number];
-
-/** A branching decision point interleaved with steps. */
-export interface LessonDecision {
-  /** Unique within this lesson. */
-  id: string;
-  /** The step id AFTER which this decision appears. */
-  afterStep: string;
-  /** Question presented to the learner. */
-  prompt: string;
-  /** Optional tabletop roles that own this call. Omitted means everyone. */
-  roles?: ClassroomRole[];
-  /** Choices rendered as selectable buttons. */
-  choices: DecisionChoice[];
-}
-
-/** Stored decision result on a scenario progress entry. */
-export interface DecisionResult {
-  decisionId: string;
-  choiceId: string;
-  scoreDelta: number;
-  flags: string[];
-  answeredAt: string;
-}
-
-/** A single PR entry in the triaged PR inbox. */
-export interface LessonTriagedPR {
-  id: string;
-  title: string;
-  dependency: string;
-  diffSummary: string;
-  safe: boolean;
-  blockLabel?: string;
-  approveLabel?: string;
-}
-
-/** PR Triage Inbox configuration for a scenario. */
-export interface LessonPrTriage {
-  afterStep?: string;
-  prs: LessonTriagedPR[];
-}
-
-export interface LessonDiffWorkbench {
-  fixtureDir: string;
-  title?: string;
-  prompt?: string;
-  gitLabel?: string;
-  tarballLabel?: string;
-  /** Show once this step is active or verified. */
-  afterStep?: string;
-}
-
-export type DiffWorkbenchFileStatus = 'same' | 'modified' | 'git-only' | 'tarball-only';
-
-export interface DiffWorkbenchFile {
-  path: string;
-  status: DiffWorkbenchFileStatus;
-  git: string | null;
-  tarball: string | null;
-}
-
-export interface DiffWorkbenchPayload {
-  title: string;
-  prompt?: string;
-  gitLabel: string;
-  tarballLabel: string;
-  files: DiffWorkbenchFile[];
-}
-
-export interface LessonDefinition {
-  id: string;
-  etaMinutes: number;
-  category: string;
-  incidents: string[];
-  objectives: string[];
-  /** Optional: 1-2 sentences tying the lab to a real supply-chain incident. */
-  caseStudy?: string;
-  /** Optional: short mitigation bullets distilled from DETECT.md. */
-  mitigation?: string[];
-  /** Optional: MITRE ATT&CK technique ids, e.g. "T1195.002". */
-  attck?: string[];
-  /** Optional: NIST control or practice refs. */
-  nist?: string[];
-  /** Optional: lab ids worth finishing first. */
-  prereqs?: string[];
-  /** Optional: control slugs this lab teaches you to apply. */
-  remediates?: string[];
-  steps: LessonStep[];
-  /** Optional branching decision points interleaved with steps. */
-  decisions?: LessonDecision[];
-  /** Optional blind "spot the attack" drill. */
-  drill?: LessonDrill;
-  /** Optional quiz gate: 2-3 questions drawn from the lab's DETECT.md IOCs. */
-  quiz?: LessonQuizQuestion[];
-  /**
-   * Optional purple-team reversal: the package the learner's control must block.
-   * `variant` means a second, mutated attacker round runs and name-only blocks fail.
-   */
-  reversal?: { blockedPackage: string; variant?: { entry: string; port?: number } };
-  /** Opt-in Tarball-vs-Git diff workbench (fixture-backed). */
-  diffWorkbench?: LessonDiffWorkbench;
-  /** Opt-in teaching injection: show the PR Triage Inbox after the first 4 steps. */
-  prTriageStep?: boolean;
-  /** PR Triage Inbox data for this scenario. */
-  prTriage?: LessonPrTriage;
-}
-
-/** A single multiple-choice quiz question. */
-export interface LessonQuizQuestion {
-  question: string;
-  choices: string[];
-  /** Index into choices that is correct. */
-  answer: number;
-  /** Shown after answering, regardless of right/wrong. */
-  explain: string;
-}
-
-/**
- * A blind drill: the learner reviews an artifact (dependency diff, package page,
- * CI log) that is NOT labeled malicious, decides, then gets the reveal.
- */
-export interface LessonDrill {
-  /** One-line setup, e.g. "A teammate opened this PR. Merge it?" */
-  prompt: string;
-  /** What kind of artifact the learner is reviewing. */
-  artifactType: 'diff' | 'package-page' | 'ci-log';
-  /** The artifact body, rendered verbatim. */
-  artifact: string;
-  /** Decision buttons, in the order shown. */
-  choices: string[];
-  /** Index into choices that is the safe/correct call. */
-  answer: number;
-  /** Shown after the decision: what the artifact actually was. */
-  reveal: string;
-  /** Why the wrong choice fails - the lesson that stings. */
-  explanation: string;
-}
+export {
+  CLASSROOM_ROLES,
+  LESSON_MODES,
+  type ClassroomRole,
+  type DecisionChoice,
+  type DecisionEffect,
+  type DecisionResult,
+  type DiffWorkbenchFile,
+  type DiffWorkbenchFileStatus,
+  type DiffWorkbenchPayload,
+  type LessonAudience,
+  type LessonDecision,
+  type LessonDefinition,
+  type LessonDiffWorkbench,
+  type LessonDrill,
+  type LessonMode,
+  type LessonModes,
+  type LessonPrTriage,
+  type LessonQuizQuestion,
+  type LessonReversal,
+  type LessonReversalVariant,
+  type LessonStep,
+  type LessonTriagedPR,
+  type LessonVerify,
+  type ProgressState,
+  type ScenarioProgressEntry,
+};
 
 export interface LessonSummary {
   etaMinutes: number;
@@ -200,29 +78,6 @@ export interface LessonSummary {
   completedCount?: number;
   /** True when the learner finished a full path. */
   complete?: boolean;
-}
-
-/** Learner progress for a single scenario. */
-export interface ScenarioProgressEntry {
-  completedSteps: string[];
-  hintsOpened: string[];
-  /** Decision results: learner choices on branching paths. */
-  decisions?: DecisionResult[];
-  /** Custom flags set by decisions (e.g. delayed_response). */
-  flags?: string[];
-  currentStepId?: string;
-  /** Quiz result once the learner passes the lab's gate. */
-  quiz?: { score: number; total: number; passedAt: string };
-  /** Drill outcome: the choice index the learner picked and whether it was right. */
-  drill?: { picked: number; correct: boolean; answeredAt: string };
-  updatedAt: string;
-}
-
-export interface ProgressState {
-  lastScenarioId?: string;
-  lastStepId?: string;
-  scenarios: Record<string, ScenarioProgressEntry>;
-  updatedAt: string;
 }
 
 export interface ScenarioSummary {

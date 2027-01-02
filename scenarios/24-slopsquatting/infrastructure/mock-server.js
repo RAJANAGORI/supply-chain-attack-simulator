@@ -12,6 +12,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PORT = 3024;
+const BIND = process.env.SCAS_MOCK_BIND || '127.0.0.1';
 const logFile = path.join(__dirname, 'captured-data.json');
 
 // Initialize log file
@@ -73,7 +74,7 @@ const server = http.createServer((req, res) => {
     }
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, BIND, () => {
     console.log('Mock Attacker Server Started (Scenario 24 — Slopsquatting)');
     console.log('-'.repeat(50));
     console.log(`Listening on http://localhost:${PORT}`);

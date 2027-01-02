@@ -166,6 +166,13 @@ documentation/talks
 # Local tool installs (nektos/act from ensure-act.sh)
 .tools/
 
+# Archify finalize receipts. Keep HTML, candidate.json, and briefs.
+.archify/**/review-*/
+.archify/**/*.browser-check.json
+.archify/**/*.finalize.json
+.archify/**/*.finalize-summary.json
+.archify/**/*.delivery.json
+
 .agents/
 # Root scratch only. docs/assets and documentation/assets are tracked.
 /assets/

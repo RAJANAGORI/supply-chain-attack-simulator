@@ -8,6 +8,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PORT = 3029;
+const BIND = process.env.SCAS_MOCK_BIND || '127.0.0.1';
 const logFile = path.join(__dirname, 'captured-data.json');
 const ART = path.join(__dirname, '../artifacts');
 
@@ -79,7 +80,7 @@ const server = http.createServer((req, res) => {
   res.writeHead(404); res.end('Not Found');
 });
 
-server.listen(PORT, '127.0.0.1', () => {
+server.listen(PORT, BIND, () => {
   console.log('Scenario 29 mock model host + collector');
   console.log('Listening on http://127.0.0.1:' + PORT);
 });

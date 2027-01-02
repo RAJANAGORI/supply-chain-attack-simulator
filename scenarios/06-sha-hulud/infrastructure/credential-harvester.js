@@ -10,6 +10,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PORT = 3001;
+const BIND = process.env.SCAS_MOCK_BIND || '127.0.0.1';
 const logFile = path.join(__dirname, 'captured-credentials.json');
 
 if (!fs.existsSync(logFile)) {
@@ -67,7 +68,7 @@ const server = http.createServer((req, res) => {
   }
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, BIND, () => {
   console.log('Credential Harvester Started');
   console.log('-'.repeat(50));
   console.log(`Listening on http://localhost:${PORT}`);

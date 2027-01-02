@@ -1,8 +1,10 @@
+require('../../_shared/scenario-provenance');
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
 const PORT = 3000;
+const BIND = process.env.SCAS_MOCK_BIND || '127.0.0.1';
 const logFile = path.join(__dirname, 'captured-data.json');
 
 if (!fs.existsSync(logFile)) {
@@ -60,7 +62,7 @@ const server = http.createServer((req, res) => {
   }
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, BIND, () => {
   console.log('🎭 Mock Attacker Server Started');
   console.log(`Listening on http://localhost:${PORT}`);
   console.log('Waiting for data...\n');

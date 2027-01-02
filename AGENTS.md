@@ -93,6 +93,7 @@ Open the matching skill. The files are ordinary Markdown, so any agent can read 
 | README / DETECT / mitigation / new-lab docs | `.cursor/skills/scas-scenario-docs/SKILL.md` |
 | `lesson.yaml`, campaigns, classroom, CTF | `.cursor/skills/scas-immersive-lessons/SKILL.md` |
 | Archify pack under `.archify/scenarios/NN-slug/` | `.cursor/skills/scas-archify-scenario-pack/SKILL.md` |
+| Hygiene, sanitization, unused-code cleanup | `.cursor/skills/scas-hygiene/SKILL.md` |
 
 Path-scoped Cursor rules, same content in shorter form:
 
@@ -110,6 +111,7 @@ Run the ones that match the change. Smoke CI enforces the starred ones.
 node scripts/docs/check-info-consistency.js      # * after add/remove a lab
 node scripts/docs/check-lesson-yaml.js           # * after lesson.yaml edits
 node scripts/docs/check-markdown-watermarks.js   # * after Markdown / .mdc edits
+node scripts/docs/check-hygiene.js               # * collectors, routes, types, npm, Archify receipts
 node scripts/diagrams/check-diagram-assets.js    # * after diagram asset edits
 ```
 

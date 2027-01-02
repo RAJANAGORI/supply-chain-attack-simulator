@@ -13,6 +13,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PORT = 3023;
+const BIND = process.env.SCAS_MOCK_BIND || '127.0.0.1';
 const logFile = path.join(__dirname, 'captured-data.json');
 
 // Initialize log file
@@ -74,7 +75,7 @@ const server = http.createServer((req, res) => {
     }
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, BIND, () => {
     console.log('\uD83C\uDFAD Mock C2 Server Started (Scenario 23 — Trivy Supply Chain Attack)');
     console.log('\u2500'.repeat(50));
     console.log(`Listening on http://localhost:${PORT}`);

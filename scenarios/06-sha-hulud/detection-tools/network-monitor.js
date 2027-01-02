@@ -15,6 +15,7 @@ const path = require('path');
 const { spawn } = require('child_process');
 
 const PORT = 3005;
+const BIND = process.env.SCAS_MOCK_BIND || '127.0.0.1';
 const logFile = path.join(__dirname, 'network-monitor.json');
 
 if (!fs.existsSync(logFile)) {
@@ -117,7 +118,7 @@ function startNetworkMonitor() {
     }
   });
 
-  monitorServer.listen(PORT, () => {
+  monitorServer.listen(PORT, BIND, () => {
     console.log('[net-monitor] Network monitor active on port ' + PORT);
     console.log('[net-monitor] Safe ports: ' + SAFE_PORTS.join(', '));
     console.log('[net-monitor] Monitor suspicious ports: ' + SUSPICIOUS_PORTS.join(', '));

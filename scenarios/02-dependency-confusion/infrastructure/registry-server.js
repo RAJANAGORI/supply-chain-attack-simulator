@@ -25,6 +25,7 @@ const fs   = require('fs');
 const path = require('path');
 
 const PORT      = 4874;
+const BIND      = process.env.SCAS_MOCK_BIND || '127.0.0.1';
 const WORK_DIR  = path.join(__dirname, '../work');
 const TARBALLS  = path.join(WORK_DIR, 'tarballs');
 const META_FILE = path.join(WORK_DIR, 'registry-meta.json');
@@ -80,7 +81,7 @@ const server = http.createServer((req, res) => {
   res.end(JSON.stringify({ error: 'Not found' }));
 });
 
-server.listen(PORT, '127.0.0.1', () => {
+server.listen(PORT, BIND, () => {
   console.log('');
   console.log('☠️   Fake Public npm Registry — Scenario 02 (Dependency Confusion)');
   console.log('─'.repeat(60));

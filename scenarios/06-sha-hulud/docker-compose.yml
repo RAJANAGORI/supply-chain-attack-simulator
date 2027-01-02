@@ -13,6 +13,7 @@ services:
       - ../../detection-tools:/detection-tools:ro
     environment:
       SCAS_ES_URL: "${SCAS_ES_URL:-http://host.docker.internal:9200}"
+      SCAS_MOCK_BIND: "0.0.0.0"
     extra_hosts:
       - "host.docker.internal:host-gateway"
     command: ["node", "infrastructure/credential-harvester.js"]
@@ -43,6 +44,8 @@ services:
       - ../_shared:/scenarios/_shared:ro
       - ../../detection-tools:/detection-tools:ro
     command: ["node", "infrastructure/github-actions-simulator.js"]
+    environment:
+      SCAS_MOCK_BIND: "0.0.0.0"
     depends_on:
       credential-harvester:
         condition: service_healthy
@@ -57,6 +60,8 @@ services:
       - ../_shared:/scenarios/_shared:ro
       - ../../detection-tools:/detection-tools:ro
     command: ["node", "infrastructure/mock-registry.js"]
+    environment:
+      SCAS_MOCK_BIND: "0.0.0.0"
     depends_on:
       credential-harvester:
         condition: service_healthy

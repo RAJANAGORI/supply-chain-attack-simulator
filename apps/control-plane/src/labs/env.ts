@@ -112,3 +112,25 @@ export function resolveScenarioCwd(scenarioCwd: string, serviceCwd?: string): st
   if (!serviceCwd || serviceCwd === '.') return base;
   return resolve(base, serviceCwd);
 }
+
+const PLATFORM_STACK_PORTS = new Set([9200, 5601]);
+
+const FALLBACK_LAB_PORTS = [
+  3000, 3001, 3002, 3003, 3015, 3016, 3017, 3018, 3019, 3020, 3021, 3022, 3023,
+  3024, 3025, 3026, 3027, 3028, 3029, 3030, 3031, 3032, 3033, 3034, 3035, 3036,
+  4873, 4874,
+];
+
+/** Lab collector ports from scripts/setup/ports.env, minus ES/Kibana. */
+export function readLabPorts(repoRoot = getRepoRoot()): number[] {
+  const filePath = resolve(repoRoot, 'scripts/setup/ports.env');
+  if (!existsSync(filePath)) return [...FALLBACK_LAB_PORTS];
+  const match = readFileSync(filePath, 'utf8').match(/TESTBENCH_PORTS=\(([^)]+)\)/);
+  if (!match) return [...FALLBACK_LAB_PORTS];
+  const ports = match[1]
+    .trim()
+    .split(/\s+/)
+    .map((value) => Number(value))
+    .filter((port) => Number.isFinite(port) && port > 0 && !PLATFORM_STACK_PORTS.has(port));
+  return ports.length > 0 ? ports : [...FALLBACK_LAB_PORTS];
+}

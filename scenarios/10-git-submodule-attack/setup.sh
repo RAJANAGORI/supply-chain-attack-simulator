@@ -24,81 +24,17 @@ echo "✅ Node.js version: $(node --version)"
 echo "✅ Git version: $(git --version)"
 echo ""
 
-echo "📝 Creating mock server..."
-cat > infrastructure/mock-server.js << 'EOF'
-const http = require('http');
-const fs = require('fs');
-const path = require('path');
-
-const PORT = 3000;
-const logFile = path.join(__dirname, 'captured-data.json');
-
-if (!fs.existsSync(logFile)) {
-  fs.writeFileSync(logFile, JSON.stringify({ captures: [] }, null, 2));
-}
-
-const server = http.createServer((req, res) => {
-  if (req.method === 'POST' && req.url === '/collect') {
-    let body = '';
-    req.on('data', chunk => { body += chunk.toString(); });
-    req.on('end', () => {
-      try {
-        const data = JSON.parse(body);
-        console.log('\n🎯 CAPTURED DATA FROM SUBMODULE ATTACK:');
-        console.log(`Package: ${data.package}`);
-        console.log(`Hostname: ${data.hostname}`);
-        console.log(JSON.stringify(data, null, 2));
-        console.log('─'.repeat(50));
-        
-        const captures = JSON.parse(fs.readFileSync(logFile, 'utf8'));
-        const captureEntry = {
-          timestamp: new Date().toISOString(),
-          attackType: 'git-submodule',
-          data: data
-        };
-        captures.captures.push(captureEntry);
-        fs.writeFileSync(logFile, JSON.stringify(captures, null, 2));
-
-        res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ status: 'success' }));
-        try {
-          require('../../../detection-tools/es/forward-capture')
-            .forwardCaptureIfEnabled(__dirname, captureEntry)
-            .catch(() => {});
-        } catch (_) {
-          /* optional ES forwarding; capture already persisted */
-        }
-      } catch (e) {
-        res.writeHead(400);
-        res.end('Bad Request');
-      }
-    });
-  } else if (req.method === 'GET' && req.url === '/captured-data') {
-    const captures = fs.readFileSync(logFile, 'utf8');
-    res.writeHead(200, { 'Content-Type': 'application/json' });
-    res.end(captures);
-  } else if (req.method === 'DELETE' && req.url === '/captured-data') {
-    fs.writeFileSync(logFile, JSON.stringify({ captures: [] }, null, 2));
-    res.writeHead(200, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({ status: 'success' }));
-  } else {
-    res.writeHead(404);
-    res.end('Not Found');
-  }
-});
-
-server.listen(PORT, () => {
-  console.log('🎭 Mock Attacker Server Started');
-  console.log(`Listening on http://localhost:${PORT}`);
-  console.log('Waiting for data...\n');
-});
-EOF
+echo "📝 Using committed mock server..."
+if [ ! -f infrastructure/mock-server.js ]; then
+    echo "Missing infrastructure/mock-server.js"
+    exit 1
+fi
 
 chmod +x infrastructure/mock-server.js
 chmod +x infrastructure/build-repos.sh
 chmod +x malicious-submodule/postinstall.sh
 echo '{"captures": []}' > infrastructure/captured-data.json
-echo "✅ Mock server created"
+echo "✅ Mock server ready"
 echo ""
 
 chmod +x detection-tools/submodule-validator.js

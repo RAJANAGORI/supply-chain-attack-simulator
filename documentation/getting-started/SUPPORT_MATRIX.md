@@ -19,7 +19,7 @@ What "supported" means here: a maintainer has run the path end to end on a clean
 | Node.js | 20.x (`.nvmrc` = 20.19.0) | `nvm use` from the repo root |
 | npm | Bundled with Node 20 | Ships with the pinned Node |
 | Python | 3.11.x (`.python-version` = 3.11.9) | Lab 22 is the Python-heavy one |
-| pnpm | 12.x (`packageManager` field) | Only for the `apps/` workspace |
+| pnpm | Invoked as `npx pnpm@9.15.9` | Lab 18 only. The `apps/` workspace installs with npm |
 | Docker + compose plugin | Current stable | Optional; 23 of 36 labs have compose files |
 | nektos/act | Current stable | Optional; local Actions runner for labs 05 and 25 |
 

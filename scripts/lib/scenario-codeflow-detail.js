@@ -194,7 +194,7 @@ const DETAIL = {
       "coverTitle": "After beacon: export cover API",
       "coverLines": [
         "module.exports = RequestsLib",
-        "RequestLib.get(jsonplaceholder…/posts/1)",
+        "RequestLib.get(127.0.0.1:3000/posts/1)",
         "→ app prints success (looks healthy)"
       ],
       "visibleLines": [
