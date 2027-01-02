@@ -67,7 +67,8 @@ function victimFlociVolumes() {
 
 function mockPlatformEnv() {
   return `    environment:
-      SCAS_ES_URL: "\${SCAS_ES_URL:-http://host.docker.internal:9200}"`;
+      SCAS_ES_URL: "\${SCAS_ES_URL:-http://host.docker.internal:9200}"
+      SCAS_MOCK_BIND: "0.0.0.0"`;
 }
 
 function dockerfileNode(meta) {
@@ -212,6 +213,8 @@ ${healthcheck(port)}
       - ../_shared:/scenarios/_shared:ro
       - ../../detection-tools:/detection-tools:ro
     command: ["node", "${meta.registry_path}"]
+    environment:
+      SCAS_MOCK_BIND: "0.0.0.0"
     depends_on:
       mock-c2:
         condition: service_healthy
@@ -280,6 +283,8 @@ ${flociExtraHosts()}
       - ../_shared:/scenarios/_shared:ro
       - ../../detection-tools:/detection-tools:ro
     command: ["node", "${meta.github_path}"]
+    environment:
+      SCAS_MOCK_BIND: "0.0.0.0"
     depends_on:
       credential-harvester:
         condition: service_healthy
@@ -294,6 +299,8 @@ ${flociExtraHosts()}
       - ../_shared:/scenarios/_shared:ro
       - ../../detection-tools:/detection-tools:ro
     command: ["node", "${meta.registry_path}"]
+    environment:
+      SCAS_MOCK_BIND: "0.0.0.0"
     depends_on:
       credential-harvester:
         condition: service_healthy

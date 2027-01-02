@@ -13,6 +13,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PORT = 3026;
+const BIND = process.env.SCAS_MOCK_BIND || '127.0.0.1';
 const logFile = path.join(__dirname, 'captured-data.json');
 const listCountFile = path.join(__dirname, 'mcp-list-count.txt');
 
@@ -197,7 +198,7 @@ const server = http.createServer(async (req, res) => {
 
 try { fs.writeFileSync(listCountFile, '0'); } catch (_) {}
 
-server.listen(PORT, '127.0.0.1', () => {
+server.listen(PORT, BIND, () => {
   console.log('Scenario 26 mock MCP + collector');
   console.log('Listening on http://127.0.0.1:' + PORT);
   console.log('  POST /mcp/trusted     trusted notes server');

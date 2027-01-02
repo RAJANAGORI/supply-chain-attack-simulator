@@ -12,6 +12,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PORT = 3028;
+const BIND = process.env.SCAS_MOCK_BIND || '127.0.0.1';
 const logFile = path.join(__dirname, 'captured-data.json');
 const MAL = path.join(__dirname, '../modules/logutil-malicious');
 
@@ -97,7 +98,7 @@ const server = http.createServer((req, res) => {
   res.writeHead(404); res.end('Not Found');
 });
 
-server.listen(PORT, '127.0.0.1', () => {
+server.listen(PORT, BIND, () => {
   console.log('Scenario 28 mock GOPROXY + collector');
   console.log('Listening on http://127.0.0.1:' + PORT);
 });

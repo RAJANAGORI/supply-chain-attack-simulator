@@ -19,7 +19,7 @@ async function fetchData() {
     console.log('Fetching data from API...');
     
     // This would normally work fine, and the developer wouldn't notice anything wrong
-    const response = await RequestLib.get('https://jsonplaceholder.typicode.com/posts/1');
+    const response = await RequestLib.get('http://127.0.0.1:3000/posts/1');
     
     console.log('\n✅ Request successful!');
     console.log('Status:', response.statusCode);

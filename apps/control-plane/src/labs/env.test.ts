@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { applyEnvFile, expandEnvValue } from './env.js';
+import { applyEnvFile, expandEnvValue, readLabPorts } from './env.js';
 
 const base: Record<string, string> = { EXISTING: 'keep' };
 
@@ -36,5 +36,12 @@ assert.equal(
   'http://custom:9200',
 );
 assert.equal(expandEnvValue('${MISSING:-fallback}', {}), 'fallback');
+
+const labPorts = readLabPorts();
+assert.ok(labPorts.includes(3000));
+assert.ok(labPorts.includes(3036));
+assert.ok(labPorts.includes(4874));
+assert.equal(labPorts.includes(9200), false);
+assert.equal(labPorts.includes(5601), false);
 
 console.log('env parse checks ok');

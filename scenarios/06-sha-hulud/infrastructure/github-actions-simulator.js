@@ -13,6 +13,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PORT = 3002;
+const BIND = process.env.SCAS_MOCK_BIND || '127.0.0.1';
 const prLogFile = path.join(__dirname, 'backdoor-prs.json');
 const repoLogFile = path.join(__dirname, 'repo-logs.json');
 const ciLogFile = path.join(__dirname, 'ci-audit-trail.json');
@@ -226,7 +227,7 @@ const server = http.createServer((req, res) => {
   }
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, BIND, () => {
   console.log('GitHub Actions Simulator Started (enhanced)');
   console.log('-'.repeat(50));
   console.log(`Listening on http://localhost:${PORT}`);

@@ -3,11 +3,14 @@
  * Receives and logs exfiltrated data from malicious packages
  */
 
+require('../../_shared/scenario-provenance');
+
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
 const PORT = 3000;
+const BIND = process.env.SCAS_MOCK_BIND || '127.0.0.1';
 const logFile = path.join(__dirname, 'captured-data.json');
 
 // Initialize log file
@@ -56,6 +59,10 @@ const server = http.createServer((req, res) => {
                 res.end('Bad Request');
             }
         });
+    } else if (req.method === 'GET' && req.url === '/posts/1') {
+        // Local stand-in for the victim app's "normal" HTTP GET. Keeps lab 01 offline.
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ id: 1, title: 'scas lab post', body: 'localhost fixture' }));
     } else if (req.method === 'GET' && req.url === '/captured-data') {
         // Endpoint to view captured data
         const captures = fs.readFileSync(logFile, 'utf8');
@@ -72,13 +79,14 @@ const server = http.createServer((req, res) => {
     }
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, BIND, () => {
     console.log('🎭 Mock Attacker Server Started');
     console.log('─'.repeat(50));
-    console.log(`Listening on http://localhost:${PORT}`);
+    console.log(`Listening on http://${BIND}:${PORT}`);
     console.log('');
     console.log('Endpoints:');
     console.log(`  POST   /collect        - Receive exfiltrated data`);
+    console.log(`  GET    /posts/1        - Local victim fixture`);
     console.log(`  GET    /captured-data  - View captured data`);
     console.log(`  DELETE /captured-data  - Clear captured data`);
     console.log('─'.repeat(50));

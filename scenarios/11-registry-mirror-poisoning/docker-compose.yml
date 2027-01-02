@@ -13,6 +13,7 @@ services:
       - ../../detection-tools:/detection-tools:ro
     environment:
       SCAS_ES_URL: "${SCAS_ES_URL:-http://host.docker.internal:9200}"
+      SCAS_MOCK_BIND: "0.0.0.0"
     extra_hosts:
       - "host.docker.internal:host-gateway"
     command: ["node", "mock-server.js"]
@@ -42,6 +43,8 @@ services:
       - ../_shared:/scenarios/_shared:ro
       - ../../detection-tools:/detection-tools:ro
     command: ["node", "infrastructure/registry-server.js"]
+    environment:
+      SCAS_MOCK_BIND: "0.0.0.0"
     depends_on:
       mock-c2:
         condition: service_healthy

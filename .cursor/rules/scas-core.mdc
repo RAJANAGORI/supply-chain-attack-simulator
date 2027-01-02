@@ -49,6 +49,7 @@ Shared-pattern edits: implement in **01** (or exception), `grep` `scenarios/` + 
 **Public-count drift:** after adding/removing a lab, run `node scripts/docs/check-info-consistency.js` (CI-enforced in `smoke.yml`).
 **Lessons:** after `lesson.yaml` edits, run `node scripts/docs/check-lesson-yaml.js`.
 **Diagrams:** what to draw lives in `scripts/lib/diagram-specs.js`; validate with `node scripts/diagrams/check-diagram-assets.js`.
+**Hygiene:** collectors, route split, shared lesson types, npm lockfile, Archify receipts. Skill: `.cursor/skills/scas-hygiene/SKILL.md`. CI: `node scripts/docs/check-hygiene.js`.
 
 ## Exploration
 

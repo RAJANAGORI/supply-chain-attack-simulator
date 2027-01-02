@@ -14,6 +14,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PORT = 3027;
+const BIND = process.env.SCAS_MOCK_BIND || '127.0.0.1';
 const logFile = path.join(__dirname, 'captured-data.json');
 const PKG_ROOT = path.join(__dirname, '../packages');
 
@@ -114,7 +115,7 @@ const server = http.createServer((req, res) => {
   res.writeHead(404); res.end('Not Found');
 });
 
-server.listen(PORT, '127.0.0.1', () => {
+server.listen(PORT, BIND, () => {
   console.log('Scenario 27 mock provenance registry + collector');
   console.log('Listening on http://127.0.0.1:' + PORT);
 });

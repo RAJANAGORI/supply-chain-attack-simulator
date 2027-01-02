@@ -19,6 +19,7 @@ services:
       - ../../detection-tools:/detection-tools:ro
     environment:
       SCAS_ES_URL: "${SCAS_ES_URL:-http://host.docker.internal:9200}"
+      SCAS_MOCK_BIND: "0.0.0.0"
     extra_hosts:
       - "host.docker.internal:host-gateway"
     command: ["node", "mock-server.js"]

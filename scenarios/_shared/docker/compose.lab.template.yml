@@ -17,6 +17,8 @@ services:
     volumes:
       - ./infrastructure/mock-server.js:/app/server.js:ro
     command: ["node", "server.js"]
+    environment:
+      SCAS_MOCK_BIND: "0.0.0.0"
     ports:
       - "3000:3000"
     healthcheck:

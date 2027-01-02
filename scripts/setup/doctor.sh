@@ -157,7 +157,7 @@ check_commands() {
     else
       case "$cmd" in
         act)  result warn command "act (optional)" "missing; labs 05 and 25 run local GitHub Actions with it (scripts/setup/ensure-act.sh)" ;;
-        pnpm) result warn command "pnpm (optional)" "missing; root workspace packageManager is pnpm (corepack enable)" ;;
+        pnpm) result warn command "pnpm (optional)" "missing; lab 18 calls pnpm through npx, host pnpm is optional" ;;
         *)    result warn command "$cmd (optional)" "missing" ;;
       esac
     fi

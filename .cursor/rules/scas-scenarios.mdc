@@ -29,6 +29,7 @@ Also register the lab in `apps/control-plane/src/registry/scenarios.ts` (ports, 
 
 ## TESTBENCH wiring
 
+- Collectors bind `SCAS_MOCK_BIND` (default `127.0.0.1`). Hygiene harness: `node scripts/docs/check-hygiene.js`
 - Shell: `enable-testbench.sh` (via `setup.sh`)
 - Node: `npm start` with `-r ../../_shared/testbench-env.js`
 - Python (22): import `testbench_env.py`
